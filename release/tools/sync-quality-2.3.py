@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import runpy
 import subprocess
+import time
 from pathlib import Path
 
 
@@ -195,11 +196,12 @@ def timeliness(issue, priority, start, finish, due):
 def update_fields(project_id, changes):
     # Bound request size. Each mutation sets an absolute value; a retry can
     # safely reconcile a partially applied batch from the current issue data.
-    for offset in range(0, len(changes), 24):
+    batch_size = 6
+    for offset in range(0, len(changes), batch_size):
         variables = {}
         declarations = []
         mutations = []
-        for index, (item_id, field_id, value) in enumerate(changes[offset:offset + 24]):
+        for index, (item_id, field_id, value) in enumerate(changes[offset:offset + batch_size]):
             key = f"input{index}"
             payload = {"projectId": project_id, "itemId": item_id, "fieldId": field_id}
             if value is None:
@@ -211,8 +213,15 @@ def update_fields(project_id, changes):
             declarations.append(f"${key}:{input_type}!")
             mutations.append(f"field{index}:{op}(input:${key}){{projectV2Item{{id}}}}")
         query = "mutation(" + ",".join(declarations) + "){" + " ".join(mutations) + "}"
-        subprocess.run(["gh", "api", "graphql", "--input", "-"], check=True, text=True,
-                       input=json.dumps({"query": query, "variables": variables}), stdout=subprocess.DEVNULL)
+        body = json.dumps({"query": query, "variables": variables})
+        for attempt in range(3):
+            response = subprocess.run(["gh", "api", "graphql", "--input", "-"], text=True,
+                                      input=body, capture_output=True)
+            if response.returncode == 0:
+                break
+            if attempt == 2 or not any(code in response.stderr for code in ("HTTP 502", "HTTP 503", "HTTP 504")):
+                raise RuntimeError(response.stderr)
+            time.sleep(2 ** (attempt + 1))
 
 
 def main():
