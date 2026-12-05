@@ -1,8 +1,10 @@
 """Reconcile FlagOS 2.3 quality issues with organization project 13."""
 
+from datetime import datetime, timedelta, timezone
 import json
 import runpy
 import subprocess
+import time
 from pathlib import Path
 
 
@@ -65,13 +67,21 @@ def project_items():
       organization(login:$owner){projectV2(number:$number){
         items(first:50,after:$cursor,archivedStates:[ARCHIVED,NOT_ARCHIVED]){
           nodes{id isArchived
-            content{... on Issue{id url state stateReason assignees{totalCount}
+            content{... on Issue{id url state stateReason createdAt closedAt
+              timelineItems(first:1,itemTypes:[ASSIGNED_EVENT]){nodes{...on AssignedEvent{createdAt}}}
+              assignees{totalCount}
               labels(first:100){nodes{name}}
               closedByPullRequestsReferences(first:50,includeClosedPrs:true){nodes{PR_FIELDS}}
             }}
             linked:fieldValueByName(name:"Linked pull requests"){
               ... on ProjectV2ItemFieldPullRequestValue{pullRequests(first:50){nodes{PR_FIELDS}}}
             }
+            filed:fieldValueByName(name:"提单时间（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
+            due:fieldValueByName(name:"解决截止（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
+            elapsed:fieldValueByName(name:"已用小时"){...on ProjectV2ItemFieldNumberValue{number}}
+            overdue:fieldValueByName(name:"超时小时"){...on ProjectV2ItemFieldNumberValue{number}}
+            resolution:fieldValueByName(name:"Resolution SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+            owner:fieldValueByName(name:"Owner SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
             status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
             priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
           } pageInfo{hasNextPage endCursor}
@@ -115,10 +125,109 @@ def desired_status(item, branches):
     return "Confirmed" if current in (None, "Triage", "Done") else current
 
 
+# Mainland China public holidays and make-up workdays during this release cycle.
+# https://www.gov.cn/zhengce/zhengceku/202411/content_6986383.htm
+# https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm
+# https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm
+DAYS_OFF = set("""
+2025-01-01 2025-01-28 2025-01-29 2025-01-30 2025-01-31 2025-02-03 2025-02-04 2025-04-04
+2025-05-01 2025-05-02 2025-05-05 2025-06-02 2025-10-01 2025-10-02 2025-10-03 2025-10-06
+2025-10-07 2025-10-08 2026-01-01 2026-01-02 2026-02-16 2026-02-17 2026-02-18 2026-02-19
+2026-02-20 2026-02-23 2026-04-06 2026-05-01 2026-05-04 2026-05-05 2026-06-19 2026-09-25
+2026-10-01 2026-10-02 2026-10-05 2026-10-06 2026-10-07 2027-01-01 2027-02-05 2027-02-08
+2027-02-09 2027-02-10 2027-02-11 2027-02-12 2027-04-05 2027-05-03 2027-05-04 2027-05-05
+2027-06-09 2027-09-15 2027-10-01 2027-10-04 2027-10-05 2027-10-06 2027-10-07
+""".split())
+WORKING_WEEKENDS = set("""
+2025-01-26 2025-02-08 2025-04-27 2025-09-28 2025-10-11 2026-01-04 2026-02-14 2026-02-28
+2026-05-09 2026-09-20 2026-10-10 2027-01-31 2027-02-14 2027-05-08 2027-09-26 2027-10-09
+""".split())
+BEIJING = timezone(timedelta(hours=8))
+
+
+def local_time(timestamp):
+    return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(BEIJING)
+
+
+def after_workdays(start, count):
+    due = start
+    while count:
+        due += timedelta(days=1)
+        day = due.date().isoformat()
+        if day in WORKING_WEEKENDS or (due.weekday() < 5 and day not in DAYS_OFF):
+            count -= 1
+    return due
+
+
+def deadline(start, priority):
+    if priority == "P0":
+        return start + timedelta(hours=24)
+    if priority in ("P1", "P2"):
+        return after_workdays(start, 3 if priority == "P1" else 5)
+    return None
+
+
+def timeliness(issue, priority, start, finish, due):
+    if due is None:
+        return None, None
+    if issue["closedAt"]:
+        resolution = "按期解决" if finish <= due else "超时解决"
+    else:
+        resolution = "时限内" if finish <= due else "已超时"
+    if priority == "P2":
+        return resolution, None
+
+    # P1 should be assigned on the filing date, including weekend filings.
+    def within_owner_target(when):
+        if priority == "P0":
+            return when <= start + timedelta(hours=2)
+        return when.date() == start.date()
+
+    assignments = issue["timelineItems"]["nodes"]
+    if assignments:
+        owner = "按时认领" if within_owner_target(local_time(assignments[0]["createdAt"])) else "超时认领"
+    elif issue["assignees"]["totalCount"]:
+        owner = "无认领时间"
+    else:
+        owner = "待认领" if within_owner_target(finish) else "超时未认领"
+    return resolution, owner
+
+
+def update_fields(project_id, changes):
+    # Bound request size. Each mutation sets an absolute value; a retry can
+    # safely reconcile a partially applied batch from the current issue data.
+    batch_size = 6
+    for offset in range(0, len(changes), batch_size):
+        variables = {}
+        declarations = []
+        mutations = []
+        for index, (item_id, field_id, value) in enumerate(changes[offset:offset + batch_size]):
+            key = f"input{index}"
+            payload = {"projectId": project_id, "itemId": item_id, "fieldId": field_id}
+            if value is None:
+                op, input_type = "clearProjectV2ItemFieldValue", "ClearProjectV2ItemFieldValueInput"
+            else:
+                op, input_type = "updateProjectV2ItemFieldValue", "UpdateProjectV2ItemFieldValueInput"
+                payload["value"] = value
+            variables[key] = payload
+            declarations.append(f"${key}:{input_type}!")
+            mutations.append(f"field{index}:{op}(input:${key}){{projectV2Item{{id}}}}")
+        query = "mutation(" + ",".join(declarations) + "){" + " ".join(mutations) + "}"
+        body = json.dumps({"query": query, "variables": variables})
+        for attempt in range(3):
+            response = subprocess.run(["gh", "api", "graphql", "--input", "-"], text=True,
+                                      input=body, capture_output=True)
+            if response.returncode == 0:
+                break
+            if attempt == 2 or not any(code in response.stderr for code in ("HTTP 502", "HTTP 503", "HTTP 504")):
+                raise RuntimeError(response.stderr)
+            time.sleep(2 ** (attempt + 1))
+
+
 def main():
     project = graphql("""query($owner:String!, $number:Int!){
       organization(login:$owner){projectV2(number:$number){id closed fields(first:50){nodes{
-        ...on ProjectV2SingleSelectField{id name options{id name}}
+        ...on ProjectV2FieldCommon{id name dataType} ...on ProjectV2SingleSelectField{options{id name}}
       }}}}
     }""", owner=OWNER, number=PROJECT)["organization"]["projectV2"]
     if project["closed"]:
@@ -127,7 +236,8 @@ def main():
     fields = {f["name"]: f for f in project["fields"]["nodes"] if "name" in f}
     issues = labeled_issues()
     items = project_items()
-    added = restored = updated = 0
+    added = restored = 0
+    changes = []
     for issue in sorted(issues):
         if issue not in items:
             graphql("""mutation($project:ID!, $issue:ID!){
@@ -143,25 +253,45 @@ def main():
         items = project_items()
 
     branches = rc_branches()
+    now = datetime.now(BEIJING)
     for issue in sorted(issues):
         item = items[issue]
         labels = {label["name"] for label in item["content"]["labels"]["nodes"]}
         if LABEL not in labels:
             continue
         priority = next((p for p in ("P0", "P1", "P2") if p in labels), None)
-        for field, wanted in (("Status", desired_status(item, branches)), ("Priority", priority)):
-            if (item[field.lower()] or {}).get("name") == wanted:
+        status = desired_status(item, branches)
+        updates = [("Status", "status", status), ("Priority", "priority", priority)]
+        if status != "Deferred":
+            content = item["content"]
+            start = local_time(content["createdAt"])
+            finish = local_time(content["closedAt"]) if content["closedAt"] else now
+            due = deadline(start, priority)
+            resolution, owner = timeliness(content, priority, start, finish, due)
+            elapsed_hours = round((finish - start).total_seconds() / 3600, 2)
+            overdue_hours = round(max(0, (finish - due).total_seconds()) / 3600, 2) if due else None
+            updates.extend([
+                ("Resolution SLA", "resolution", resolution), ("Owner SLA", "owner", owner),
+                ("提单时间（北京时间）", "filed", start.strftime("%Y-%m-%d %H:%M")),
+                ("解决截止（北京时间）", "due", due.strftime("%Y-%m-%d %H:%M") if due else None),
+                ("已用小时", "elapsed", elapsed_hours), ("超时小时", "overdue", overdue_hours),
+            ])
+        for field_name, key, wanted in updates:
+            field = fields[field_name]
+            kind = field["dataType"]
+            property_name = {"SINGLE_SELECT": "name", "NUMBER": "number", "TEXT": "text"}[kind]
+            if (item[key] or {}).get(property_name) == wanted:
                 continue
-            command = ["gh", "project", "item-edit", "--project-id", project["id"],
-                       "--id", item["id"], "--field-id", fields[field]["id"]]
-            if wanted is None:
-                command.append("--clear")
-            else:
-                option = next(o for o in fields[field]["options"] if o["name"] == wanted)
-                command.extend(["--single-select-option-id", option["id"]])
-            subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
-            updated += 1
-    print(f"Matched {len(issues)} issues. Added {added}, restored {restored}, updated {updated} fields.")
+            value = None
+            if wanted is not None:
+                if kind == "SINGLE_SELECT":
+                    option = next(o for o in field["options"] if o["name"] == wanted)
+                    value = {"singleSelectOptionId": option["id"]}
+                else:
+                    value = {property_name: wanted}
+            changes.append((item["id"], field["id"], value))
+    update_fields(project["id"], changes)
+    print(f"Matched {len(issues)} issues. Added {added}, restored {restored}, updated {len(changes)} fields.")
 
 
 if __name__ == "__main__":
