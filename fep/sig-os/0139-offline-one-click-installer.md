@@ -1,4 +1,4 @@
-# FEP: Offline One-Click Installer for FlagOS (Runtime + App)
+# FEP-0139: Offline One-Click Installer for FlagOS Runtime and App
 
 **Status:** `Provisional`
 
@@ -14,242 +14,132 @@
 
 ## Summary
 
-A self-extracting offline bundle that installs the FlagOS **runtime + app
-Python layer** — the `torch` stack, compilers, `flag_gems`, and the application
-stack (for vLLM: the repacked `vllm+flagos` wheel, `vllm-plugin-fl`, app deps,
-and the `vllm-serve` launcher) — on a host with **no network access**, with one
-command. The bundle carries the shared runtime layer once and the app layer for
-**every supported vLLM version** (today 0.20.2 and 0.24.0; 0.28.0 when its line
-lands), and the installer selects one at install time. It is built from the
-same `configs.yaml` pins and internal indexes the runtime and app images use, so
-the installed result is a bare-metal equivalent of the chosen app image, minus
-the vendor SDK/driver (which the host must preinstall) and the model weights.
-The first deliverable targets the vLLM app on the generic/NVIDIA backend; other
-apps and domestic vendors follow the same mechanism.
-
-This FEP is the implementation plan for the self-extracting offline bundle that
-[FEP-19](0019-unified-package-integration.md) and the build-infra
-[packaging-channels](https://github.com/flagos-ai/build-infra/blob/main/docs/content/en/usage/packaging-channels.md)
-page already reserve as a future layer. It lives in the
-[build-infra](https://github.com/flagos-ai/build-infra) repository.
+Provide an offline archive from [build-infra](https://github.com/flagos-ai/build-infra) that installs the FlagOS runtime and application Python layers without network access. The first target is vLLM on Linux x86_64 with the NVIDIA CUDA 12.8 backend. The host supplies the compatible driver and model weights.
 
 ## Motivation
 
-FlagOS currently reaches non-container users only through the deb/rpm and PyPI
-channels ([FEP-19](0019-unified-package-integration.md)), both of which resolve
-dependencies from a repository at install time. Datacenter hosts are frequently
-air-gapped or restricted to domestic links, so any install that touches
-`resource.flagos.net`, a CN mirror, or PyPI.org at runtime is unusable there.
-
-The pieces already exist to fix this:
-
-- `configs.yaml` pins the exact Python layer per backend (`deps`, `flagtree`,
-  `triton`, `flag_gems`, `runtime_prereqs`, `deps_app`).
-- Those wheels live on FlagOS-internal indexes, so the full closure can be
-  gathered at build time.
-- The runtime `Containerfile` already embeds a hermetic Python (uv-managed
-  standalone CPython from `flagos-filestore`), proving the toolchain for a
-  no-host-Python install.
-- The app `Containerfile` (vLLM) adds only a fixed, enumerable set on top:
-  `vllm==<version>+flagos`, `vllm-plugin-fl`, `flagcx`, and `deps_app`.
-
-What is missing is a build step that freezes the runtime + app closure into a
-file and a one-command installer that consumes it without the network.
+Hosts without package-index access need a complete local dependency set, a Python runtime and an application launcher. Reusing the runtime/application build configuration keeps the offline distribution aligned with the container stack defined by [FEP-0019](0019-unified-package-integration.md).
 
 ### Goals
 
-- Produce a self-extracting tarball per (app, vendor, backend) that installs
-  the runtime + app Python layer offline with a single command, with the app
-  version selectable at install time.
-- Guarantee the bundle's wheel set is byte-identical to what the runtime and
-  app images install, by reusing `configs.yaml` as the single source of truth.
-- Record provenance (every wheel's filename, sha256, source index) in a
-  machine-readable `MANIFEST`.
-- Verify in CI that the bundle installs and imports with the network disabled.
-- Start with vLLM on the generic/NVIDIA backend; the mechanism is app- and
-  vendor-agnostic.
+- **G1:** Build a runtime/app archive and install one bundled application version into a selected prefix without network access or host Python.
+- **G2:** Record wheel provenance and hashes; verify the required dependency set and artifact integrity for each supported application version.
+- **G3:** Provide compiler selection, vendor environment files and the application launcher, and verify actual device execution.
+- **G4:** Verify offline installation and a local-model inference request on the target platform.
 
 ### Non-Goals
 
-- The bundle does **not** carry vendor SDKs or drivers (several are not
-  redistributable — the FEP-19 constraint). The host preinstalls them.
-- No deb/rpm native packages in the first cut; the bundle is pip-layer only.
-  Per-suite native mixing stays on the FEP-19 deb/rpm track.
-- No automatic SDK/driver probing or installation on the host.
-- No model weights or datasets; no app config (served model, port) — the user
-  supplies those at serve time.
-- Container-format extras (the vendor env baked into `/etc/profile.d` and the
-  `vllm-serve` exec wrapper) are reproduced in bare-metal form as sourced env
-  files and a shell shim, not as image config.
+Bundling vendor drivers/SDKs, model weights or datasets; installing native deb/rpm packages; automatic support for additional vendors or arbitrary vLLM versions.
 
 ## Proposal
 
-A user on an air-gapped host does:
+Extract the archive, then run its installer:
 
 ```bash
 tar xzf flagos-vllm-nvidia-cuda12.8-2.3.0.tar.gz
 cd flagos-vllm-nvidia-cuda12.8-2.3.0
-sudo ./install.sh --prefix /opt/flagos --vllm-version 0.24.0
+./install.sh --prefix "$INSTALL_PREFIX" --app-version 0.24.0
 ```
 
-The same bundle installs any supported vLLM version — `--vllm-version` picks
-which `requirements-<version>.txt` the install consumes; the runtime layer is
-shared across all of them and stored once.
-
-`install.sh` then, with no network:
-
-1. unpacks the embedded standalone CPython (matching the backend's Python
-   version) into `$PREFIX` and creates a venv;
-2. installs the runtime wheel closure plus the selected vLLM version's delta
-   from the embedded `wheelhouse/` using `pip install --no-index --find-links
-   -r requirements-<version>.txt`;
-3. installs the compiler (FlagTree, and Triton when configured) to its side
-   dir and writes the `compiler` shim, mirroring the runtime image layout;
-4. writes the vendor env to `$PREFIX/etc/profile.d/` and a `vllm-serve` shim,
-   mirroring the app image's env + launcher;
-5. runs a smoke test (`import torch; import flag_gems; import triton; import
-   vllm`) and fails loudly with a diagnostic if the preinstalled SDK/driver is
-   missing or mismatched.
-
-The result is a bare-metal `/opt/flagos` that behaves like the app image's
-Python layer. The tarball is built in CI, never by hand.
+The prefix must be writable by the installing user. The installer consumes the local wheelhouse and embedded Python payload, selects one bundled app version and creates environment files and `vllm-serve` under the prefix. The artifact is a regular `tar.gz`, not a self-extracting executable.
 
 ## Design Details
 
-### Bundle layout
+### G1–G2: Bundle construction and integrity
 
-```
-flagos-<app>-<vendor>-<backend>-<version>/
-├── install.sh             # the only entry point (self-contained bash)
-├── MANIFEST               # wheel list: filename, sha256, source index, version
-├── requirements.txt       # the runtime-layer == pins (shared by all app versions)
-├── requirements-0.20.2.txt / requirements-0.24.0.txt / ...
-│                          # per app version: the version-specific delta pins
-├── wheelhouse/            # pip --no-index --find-links source, de-duplicated
-│                          # across runtime + every app version
-└── python/                # standalone CPython tarball + uv (hermetic, no host Python)
-```
+Resolve the runtime from `configs.yaml` and application pins from `packaging/vllm/app-versions.yaml`. Include only versions also present in the backend's matching `deps_app` entries. The current application manifest contains vLLM 0.24.0; additional versions require explicit pins and independent offline validation.
 
-`install.sh` doubles as the tarball's self-extraction front: the payload
-(`wheelhouse/`, `python/`, `MANIFEST`, the `requirements-*.txt` files) is
-appended after a marker line, so the single `.tar.gz` is also the installer.
+The archive contains `install.sh`, `meta.env`, `MANIFEST`, runtime and per-version requirements, `wheelhouse/` and Python/bootstrap payloads. `MANIFEST` records each wheel's filename, SHA-256 and source index. Reuse a shared wheel only when its hash matches; matching filenames or package pins alone do not prove artifact identity.
 
-The wheelhouse is **de-duplicated across versions**: a wheel shared by 0.20.2
-and 0.24.0 (and 0.28.0 when it lands) is stored once. vLLM releases share the
-bulk of their dependency closure — `torch`, the compiler, `flag_gems`,
-`vllm-plugin-fl`, most of vLLM's own deps — and differ mainly in the `vllm`
-wheel itself and a handful of version-bumped transitive deps, so packing
-several versions does not multiply the bundle size. `pip download`'s
-flat directory naturally coalesces identical filenames; the per-version
-requirements files then select from the shared pool. One bundle holds several
-versions; **one install installs exactly one** — `--vllm-version` chooses which.
+Compare the selected runtime/app requirements and resolved artifacts with the corresponding image build. Top-level name/version coverage does not establish transitive dependency or byte equality. Preserve the resolved dependency and hash records needed to check those properties.
 
-### Where the wheels come from
+### G1, G3: Installed layout
 
-The wheelhouse is gathered at build time by `pip download` against the same
-indexes and in the same order the runtime `Containerfile` uses
-(`configs.yaml` `pypi_base` → `pypi_daily` → `mirror`), so vendor wheels
-(`torch==2.10.0+cu128`, `flagcx==0.14.0rc2.post2+cuda12.8`) are the same files
-the image installs. No wheel is fetched from PyPI.org directly.
+Install the environment under `$INSTALL_PREFIX`, with compiler packages in `$INSTALL_PREFIX/flagtree` and `$INSTALL_PREFIX/triton`. The managed CPython is installed under the installing user's `$HOME/.local/share/uv/python`; the environment depends on that location and is not independently relocatable.
 
-The closure is the backend's `deps:` plus `flagtree:`/`triton:` plus
-`flag_gems` plus `runtime_prereqs` (shared, written once to
-`requirements.txt`), plus, per app version, the version-specific delta
-(`vllm==<version>+flagos`, `vllm-plugin-fl`, `deps_app` for that version),
-written to `requirements-<version>.txt`. All read from `configs.yaml` by the
-same resolution logic `scripts/build_runtime.py` and the app `Containerfile`
-use. One source of truth, multiple consumers (image builds, bundle build) —
-they can only drift if the resolver logic does.
+Source the prefix's profile scripts to select the compiler in the current shell. The `compiler` shell function updates `PYTHONPATH`; running the standalone compiler shim cannot modify its parent shell. The application launcher sources the profile scripts before starting the vLLM API server.
 
-The app wheel (`vllm+flagos`) is the repacked wheel from the vendor PyPI, so it
-carries no `torch`/`triton` requirements that would perturb the runtime pin
-(the repack's `remove_torch_chain` / `remove_cuda_only` rules). This is what
-lets `pip install --no-index --find-links wheelhouse/ -r requirements.txt -r
-requirements-<version>.txt` reproduce the chosen app image's Python layer
-without pip ever resolving against a live index.
+Vendor drivers/SDKs remain host prerequisites. Import checks validate Python loading; a device operation and compiled kernel must also execute to validate the runtime path.
 
-### Hermetic Python
+### G4: Version changes
 
-The bundle embeds the uv-managed standalone CPython for the backend's
-`python:` version, staged from `flagos-filestore/utils/uv-*` and the
-`UV_PYTHON_INSTALL_MIRROR` already used by the runtime build. A host with no
-matching system Python (or none at all) still installs cleanly.
+Qualify each application version in a fresh prefix. Retain the previous prefix and its managed Python installation for rollback. In-place migration and prefix relocation are outside this proposal's acceptance contract.
 
-### Compiler layout
-
-Compilers install to side dirs (`$PREFIX/opt/flagtree`, `$PREFIX/opt/triton`),
-not site-packages, with a `compiler` shim — the same contract as
-`runtime/zz-compiler.sh`, so a bare-metal install and a container switch
-compilers identically.
-
-### SDK/driver boundary
-
-The bundle declares, per backend, the SDK and driver the host must already
-have (for `nvidia-cuda12.8`: the NVIDIA driver only — `torch+cu128` bundles
-the CUDA runtime). This is recorded in `MANIFEST` and asserted at install time
-by the smoke test, not by installing anything.
-
-### Build & publish
-
-- New script `scripts/build_offline_bundle.py <app> <vendor>-<backend> [--push]`:
-  resolve from `configs.yaml` → `pip download` the runtime closure plus every
-  supported app version's delta → stage standalone CPython + uv → write
-  `MANIFEST` (sha256 per wheel) + `requirements.txt` +
-  `requirements-<version>.txt` per version → assemble the self-extracting
-  tarball.
-- New workflow `offline-bundle.yml` (manual, per app + backend): build, run the
-  offline verify, upload to `flagos-filestore/offline/`.
-- The published URL is the single distribution point, like the existing
-  source-tarball and wheel URLs.
+**TBD:** Complete dependency/hash comparison and collision rejection; release artifact URL; local-model serving case and output criteria; verified host/driver matrix.
 
 ## Packaging
 
-**Supported vendors:** generic (NVIDIA) first; domestic vendors follow the
-same mechanism with the SDK preinstalled on the host.
+**Target vendor/platform:** NVIDIA CUDA 12.8, Linux x86_64. The verification workflow uses Ubuntu 22.04 as its host-library baseline.
 
-**Can this feature be packaged as a wheel (`.whl`)?** No — the deliverable is a
-self-extracting tarball, not a Python package. It is built by
-`scripts/build_offline_bundle.py` in build-infra and uploaded to
-`flagos-filestore/offline/` as
-`flagos-<app>-<vendor>-<backend>-<version>.tar.gz`.
+**Wheel packaging:** No. The deliverable is `flagos-<app>-<vendor>-<backend>-<version>.tar.gz`, containing wheels and bootstrap assets.
 
-- Platform requirements: Linux x86_64 (aarch64 for Ascend later); Python
-  version, torch/triton/flagtree pins all from `configs.yaml`.
-- Build command: `python scripts/build_offline_bundle.py vllm nvidia-cuda12.8 --push`.
+Build in build-infra:
+
+```bash
+python scripts/build_bundle.py vllm nvidia-cuda12.8 --dry-run
+python scripts/build_bundle.py vllm nvidia-cuda12.8
+```
+
+The `.github/workflows/bundle.yml` workflow builds and publishes bundles under `flagos-filestore/bundle/`. Record the source revision, resolved pins, manifest and archive digest with the artifact.
 
 ## Test Plan
 
-For vLLM on the generic/NVIDIA backend, on a clean Ubuntu host (or container)
-with the NVIDIA driver preinstalled and the network disabled:
+### T1 — G1, G2: Contents and offline installation
 
-- **Bundle build**: `python scripts/build_offline_bundle.py vllm
-  nvidia-cuda12.8` produces a tarball whose `MANIFEST` lists every wheel with a
-  sha256 and a source index, and one `requirements-<version>.txt` per supported
-  vLLM version (0.20.2 and 0.24.0).
-- **Offline install, one version at a time**: in a network-disabled container,
-  `./install.sh --prefix /opt/flagos --vllm-version 0.20.2` completes without
-  any network attempt (asserted by denying egress, not just by not observing
-  it); installing 0.24.0 into a fresh prefix with the same bundle likewise
-  succeeds.
-- **Closure equality**: `MANIFEST` wheel set equals the runtime + app images'
-  installed set for the same backend and version (diffed against
-  `scripts/build_runtime.py --dry-run` output and the app `Containerfile`
-  args).
-- **Smoke test**: `import torch; import flag_gems; import triton; import vllm`
-  succeeds; a host with no driver fails with a clear diagnostic.
-- **Compiler toggle**: `compiler triton` switches to `/opt/triton` and back,
-  matching `runtime/zz-compiler.sh` semantics.
-- **Serve**: `vllm-serve --model <path>` starts and serves a request, matching
-  the app image's launcher.
+Set `BUNDLE` to the built archive and run from build-infra:
+
+```bash
+python scripts/verify_bundle.py "$BUNDLE" --check-wheels
+bash scripts/verify_bundle.sh "$BUNDLE" --app-version 0.24.0
+```
+
+Expected: required top-level wheel names/versions are present, installation succeeds inside the network-disabled container, and the device/compiled-kernel smoke checks pass. Repeat for every bundled application version. The current verifier does not establish complete dependency/hash equality; that G2 check remains TBD.
+
+### T2 — G3: Compiler selection and execution
+
+On the installed target, with the build-infra smoke script available, run in Bash:
+
+```bash
+set -e
+for profile in "$INSTALL_PREFIX"/etc/profile.d/*.sh; do source "$profile"; done
+for selected_compiler in triton flagtree; do
+  compiler "$selected_compiler"
+  "$INSTALL_PREFIX/bin/python" -c \
+    'import pathlib,sys,triton; assert pathlib.Path(triton.__file__).resolve().is_relative_to(pathlib.Path(sys.argv[1]).resolve())' \
+    "$INSTALL_PREFIX/$selected_compiler"
+  "$INSTALL_PREFIX/bin/python" "$BUILD_INFRA/scripts/bundle/smoke.py"
+done
+```
+
+Expected: each bundled compiler resolves from its selected directory and completes the device and `torch.compile` execution checks. A printed compiler name or successful import alone is insufficient.
+
+### T3 — G4: Serve a local model offline
+
+With external network access disabled and model/tokenizer files already present, start the launcher:
+
+```bash
+"$INSTALL_PREFIX/bin/vllm-serve" --model "$MODEL_PATH" \
+  --served-model-name offline-model --host 127.0.0.1 --port 8000
+```
+
+After readiness, send a request from a second shell:
+
+```bash
+curl --fail-with-body http://127.0.0.1:8000/v1/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"offline-model","prompt":"Hello","max_tokens":8,"temperature":0}'
+```
+
+Expected: the server loads the local model, executes on the selected device and returns a valid completion matching the case's agreed output criteria without remote downloads. A `--help` response is not serving acceptance. The model and numerical/output criteria remain TBD.
+
+### Release acceptance
+
+For every bundled version, require dependency/integrity checks, T1–T3 results and the tested host/driver configuration. Missing hardware, compiler or model-serving evidence remains incomplete.
 
 ## Related PRs
 
-- [ ] flagos-ai/community#139 — this FEP
-- [x] flagos-ai/build-infra#1348 — `scripts/build_offline_bundle.py` + `offline-bundle.yml` + offline verify
-
-## Implementation History
-
-- 2026-10-14: Initial draft. Scoped to the runtime + app Python layer (vLLM
-  first), one bundle carrying all supported vLLM versions with a single
-  version installed per run, generic/NVIDIA backend, SDK preinstalled on the
-  host; targeted FlagOS 2.3.
+| Goals | PR / source | Scope and state | Acceptance |
+|---|---|---|---|
+| G1–G4 | [build-infra #1348](https://github.com/flagos-ai/build-infra/pull/1348) | Merged initial bundle builder, installer, workflow and offline verification into `main`. | Does not establish complete dependency/hash equality or model serving. |
+| G1, G3, G4 | [Current bundle implementation](https://github.com/flagos-ai/build-infra/tree/bbb26b07167e8ef5e2302e6a2497d51cb40dcbfa/scripts/bundle) | Mainline installer and device/compiled-kernel smoke checks, with subsequent fixes. | T1–T3 release runs pending. |
+| G2 | TBD | Complete dependency/hash comparison and same-filename collision checks. | Pending. |
