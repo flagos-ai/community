@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TODO: @github-username
+**Owner:** TBD
 
 **SIG:** sig-framework
 
@@ -14,21 +14,17 @@
 
 ## Summary
 
-Add ViT Colocated training support to Megatron-LM-FL and validate the applicable CSA/HCA/DSA paths in the selected multimodal workloads. The release covers placement, data exchange, training correctness and efficiency.
-
-Repository: [Megatron-LM-FL](https://github.com/flagos-ai/Megatron-LM-FL).
+Support ViT colocated training in [Megatron-LM-FL](https://github.com/flagos-ai/Megatron-LM-FL) and [FlagScale](https://github.com/flagos-ai/FlagScale), including module placement, activation/gradient exchange, applicable CSA/HCA/DSA integration and checkpoint save/resume.
 
 ## Motivation
 
-Megatron-LM-FL already contains a [MIMO colocated communicator](https://github.com/flagos-ai/Megatron-LM-FL/blob/df6fb45deedfae958e1226e49ff2fcbf10404fec/megatron/core/models/mimo/comm/colocated_communicator.py) and gradient-correctness tests. The communicator connects modules on the same rank set with different TP/DP layouts. [FEP-0086](0086-megatron-lm-fl-flagos-2.2-new-features.md) records earlier attention work and leaves colocated training acceptance unresolved.
-
-The 2.3 ViT workload needs an explicit placement configuration and model/platform acceptance matrix.
+Vision and language modules have different compute and batching requirements. Colocated execution needs module-specific parallel groups and correct gradient scaling to improve utilization without changing the training result.
 
 ### Goals
 
-- **G1:** Implement the selected Colocated configuration, including module placement, parallel groups, data exchange and memory behavior.
-- **G2:** Validate applicable CSA/HCA/DSA forward/backward paths under that configuration and identify any required integration changes.
-- **G3:** Validate multimodal training and checkpoint save/resume; compare throughput, memory and scaling against the baseline configuration.
+- **G1:** Provide the selected ViT/language placement, parallel groups, batching and data-exchange configuration.
+- **G2:** Validate the applicable CSA/HCA/DSA forward/backward paths and their integration with colocated execution.
+- **G3:** Validate multimodal training and checkpoint save/resume, and compare throughput, memory and scaling with the baseline.
 
 ### Non-Goals
 
@@ -36,58 +32,74 @@ New attention algorithms and model/attention combinations outside the selected m
 
 ## Proposal
 
-Users select a Colocated configuration in a multimodal training recipe. The runtime checks module placement, parallel groups and attention compatibility before training. The baseline configuration remains available.
+Users select a colocated training recipe with explicit vision/language parallelism and batch sizes. The runtime validates the supported layout and batch relationships. The baseline recipe remains available for numerical and performance comparison.
 
 ## Design Details
 
-**Placement definition — pending:** Identify the colocated modules and rank/device mapping, and confirm whether the existing MIMO communicator is the implementation base. Specify each module's TP/DP layout and the baseline used for comparison.
+### G1: Placement and scheduling
 
-The existing communicator requires matching rank spans and offsets, evenly divisible DP sizes, and PP/CP dimensions of one. Its input is replicated across source TP ranks. These are constraints of the current implementation; any extension needs separate tests.
+Keep the implementation choices distinct:
 
-Define activation transfer, gradient scaling, activation lifetime, recomputation and checkpoint state for the selected configuration. Map each attention implementation to the models that use it. Compare outputs, gradients and optimizer updates before measuring performance.
+- The Megatron `ColocatedBridgeCommunicator` connects modules with matching rank counts and offsets, TP/DP dimensions and one DP size dividing the other. PP and CP, when present, must be one. Inputs must be replicated across source TP ranks; this precondition is not fully checked by the communicator.
+- The candidate FlagScale colocated path uses macro/micro-batch scheduling and delayed ViT backward. Its constraints include vision TP=1, CP=1, compatible vision/language PP grids and language EP dividing language DP. The ViT batch factor must satisfy the scheduler's divisibility rules. Its checkpoint path currently requires `torch` format.
 
-The minimal acceptance workload must fix one multimodal model, input batch, colocated/baseline layouts and device group. Its model and configuration remain pending.
+Select and qualify the release path before freezing recipes. Do not apply one implementation's constraints or test results to the other. Specify activation lifetime, recomputation, gradient normalization and optimizer state ownership for that path.
 
-**Dependencies:** The selected placement/communication implementation, applicable TE/attention kernels and FlagScale integration where required.
+### G2–G3: Model integration
 
-**Open decisions:** Placement definition; implementation base; model and minimal workload; public configuration; attention applicability; devices/parallelism; numerical and efficiency limits.
+Map CSA, HCA and DSA to the selected models and layers; do not require an attention algorithm in a model that does not use it. Compare outputs, gradients and optimizer updates with the baseline using identical weights, samples and global batch semantics. Save model, optimizer, RNG and data-progress state, then compare resumed training with an uninterrupted run.
+
+Measure steady-state throughput and peak memory separately from initialization. Scaling comparisons must identify device count and topology.
+
+**TBD:** Release implementation and ViT/model revisions; public recipes; per-model attention applicability; devices/layouts; numerical tolerances; run length and efficiency targets.
 
 ## Packaging
 
-**Supported vendors:** Pending for the selected Colocated configurations.
+**Target vendors:** TBD for the selected model/layout matrix.
 
-**Can this feature be packaged as a wheel (`.whl`)?** Yes.
-
-Use the Megatron-LM-FL build entry `python -m build`. Include configuration schemas, example recipes and separately versioned TE/operator dependencies. Package a FlagScale recipe where that integration is required.
-
-**Build record:** Pin Python/PyTorch, framework, operator/compiler libraries, SDK/driver and native ABI as applicable. Record source revisions, build configuration and artifact digest.
-
-At Feature Freeze, provide the module rc0 branch and tag with matching tag, manifest and package-metadata versions.
+**Wheel packaging:** Yes. Build Megatron-LM-FL with `python -m build --wheel`. Distribute matching FlagScale recipes with their source revision; pin TE, communication libraries, operators, compiler and vendor runtime separately.
 
 ## Test Plan
 
-Tests marked Proposed remain to be implemented. Run each case against the specified artifact and matrix configuration, and retain its command and results.
+### User acceptance
 
-### G1: Proposed acceptance test
+| Test | Goals | Operation | Pass criteria |
+|---|---|---|---|
+| T1 | G1 | Launch the selected colocated recipe, then invalid layout/batch variants. | Supported placement and exchange execute; invalid configurations fail with a diagnostic. |
+| T2 | G2 | Run each applicable attention path in the selected model and compare with its numerical reference. | Outputs, gradients and updates meet the agreed tolerances. |
+| T3 | G3 | Run baseline, colocated and interrupted/resumed training on the same workload. | Numerical and resume checks pass; throughput, peak memory and scaling are reported against the agreed baseline. |
 
-```bash
-python -m pytest tests/acceptance_flagos23/test_vit_colocated_placement.py -v
-```
-
-**Expected result:** Valid placement/group configurations execute; invalid device or attention combinations fail before training.
-
-### G2: Proposed mode-specific regression test
+On the candidate [FlagScale #1292](https://github.com/flagos-ai/FlagScale/pull/1292) revision, the Qwen3.5-4B example can exercise T1 after supplying checkpoint/data paths and device settings:
 
 ```bash
-python -m pytest tests/acceptance_flagos23/test_colocated_attention.py -v
+python -m flagscale.run \
+  --config-path "$PWD/examples/qwen35/conf" --config-name train \
+  train=4b_mimo
 ```
 
-**Expected result:** Every applicable CSA/HCA/DSA row passes forward and backward comparisons at the approved tolerances.
+Expected: the colocated scheduler executes the configured vision and language work. This example is a candidate integration case; the release matrix and T2–T3 comparison commands remain TBD.
 
-### G3: Proposed acceptance driver
+### Supporting tests
+
+Run in the Megatron-LM-FL test environment on eight GPUs:
 
 ```bash
-python tests/acceptance_flagos23/evaluate_colocated_training.py --matrix acceptance/flagos23/colocated-training.yaml
+python -m torch.distributed.run --nproc_per_node=8 -m pytest \
+  tests/unit_tests/models/test_mimo_colocated_communicator.py \
+  tests/unit_tests/models/test_mimo_colocated_correctness.py \
+  tests/unit_tests/models/test_mimo_checkpoint.py -v -s
 ```
 
-**Expected result:** Paired runs meet numerical limits, verify checkpoint save/resume against uninterrupted training, and report throughput, memory and scaling under fixed model/data/batch/topology.
+Expected: communicator, gradient-scaling/post-step weight and MIMO checkpoint assertions pass. These component tests do not establish acceptance of a specific ViT model or the separate FlagScale scheduler. Skipped cases do not count as supported configurations.
+
+### Release acceptance
+
+T1–T3 must pass for the selected model/attention/device matrix, including real save/resume and the implementation actually used by each recipe.
+
+## Related PRs
+
+| Goals | PR / source | Scope and state | Acceptance |
+|---|---|---|---|
+| G1, G3 | [Megatron colocated communicator](https://github.com/flagos-ai/Megatron-LM-FL/blob/da209536e8ab01e75e98fac6a5705c161d053e3a/megatron/core/models/mimo/comm/colocated_communicator.py) | Existing mainline communication primitive and associated MIMO tests. | Supporting tests; model acceptance pending. |
+| G1, G3 | [FlagScale #1292](https://github.com/flagos-ai/FlagScale/pull/1292) | Open against `main`; Qwen3.5 MIMO, colocated scheduling and separate grid layout. | Candidate T1 recipe; T1–T3 pending. |
+| G2 | [Megatron-LM-FL #218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218), [#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225), [#240](https://github.com/flagos-ai/Megatron-LM-FL/pull/240) | Merged attention prerequisites: DSA THD/CP, CSA/DeepSeek-V4 hybrid and packed THD/CP paths. | Colocated applicability and T2 pending. |
