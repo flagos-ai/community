@@ -149,7 +149,7 @@ T5 covers upgrade, performance regression and rollback for these scenarios where
 
 **Procedure:**
 
-1. Install the candidate and all required application dependencies following the supplied guide. Use the application's Python outside the source checkout.
+1. Install the candidate and all required application dependencies following the supplied guide. Use the application's Python outside the source checkout. Record the physical chip model and SDK/driver versions using the guide's vendor diagnostics; a compiler target identifier alone does not establish the installed chip model.
 2. Run the following check, setting `FEP_DIST_NAME` if the distribution name differs from `flagtree`. If the guide requires a runtime extension, set `FEP_RUNTIME_MODULE` to its import name (for example, `torch_ifwa` or `torch_lpu`) so it is imported in the probe process. Compare the output with the expected version and target:
 
 ```bash
@@ -176,7 +176,7 @@ PYTEST
 
 3. Run `python3 -m pip check`, then the applicable T2 operator example. Repeat the environment check and example in a fresh process. Test editable installation separately where offered.
 
-**Pass and evidence:** dependencies are consistent, the loaded compiler matches the expected artifact after application dependencies are installed, the intended device/backend is selected, and the operator's reference assertions pass. No manual `site-packages` changes are needed. Save the check output and operator results.
+**Pass and evidence:** dependencies are consistent, the loaded compiler matches the expected artifact after application dependencies are installed, the recorded physical chip and selected backend match the test configuration, and the operator's reference assertions pass. No manual `site-packages` changes are needed. Save the environment checks, device information and operator results.
 
 #### T2 — Compile and execute existing Triton operators (G1–G2, G4.2)
 
@@ -270,14 +270,16 @@ The input shapes come from the existing [softmax tests](https://github.com/flago
 
 ```bash
 cd tools/adaptation-gate-cases
-MODEL_PATH=/models/Qwen3.6-27B PORT=8000 TENSOR_PARALLEL_SIZE=2 \
+VLLM_PLUGINS=fl MODEL_PATH=/models/Qwen3.6-27B \
+  SERVED_MODEL_NAME=Qwen3.6-27B PORT=8000 TENSOR_PARALLEL_SIZE=2 \
   ./run_serve_eager.sh
 ```
 
 2. In a second terminal, enter the same directory, set `FEP_MODEL_RESULT_DIR` to a new absolute results directory and send the requests:
 
 ```bash
-MODEL_PATH=/models/Qwen3.6-27B PORT=8000 \
+MODEL_PATH=/models/Qwen3.6-27B SERVED_MODEL_NAME=Qwen3.6-27B \
+  PORT=8000 BASE_URL=http://127.0.0.1:8000/v1 \
   RESULTS_DIR="$FEP_MODEL_RESULT_DIR" ./run_test.sh
 ```
 
@@ -291,7 +293,7 @@ MODEL_PATH=/models/Qwen3.6-27B PORT=8000 \
 | Submit concurrent image questions | 8 | Expected terms for colors, shapes, counts and visible text, in the required order. |
 | Submit text and image questions together | 8 | Each of four text and four image requests passes its checks. |
 
-4. Stop the foreground service and repeat for the MoE model. Where graph mode is supported, run `run_serve_graph.sh` with `PORT=8001` and the platform's graph settings (`GRAPH_COMPILATION_CONFIG` where required), then repeat `run_test.sh` with the same port. Use separate result directories for every model/mode and confirm actual graph capture and execution through the supplied log checks.
+4. Stop the foreground service and repeat for the MoE model, changing both the model path and served name in the server and client commands. Where graph mode is supported, run `run_serve_graph.sh` with `VLLM_PLUGINS=fl`, `PORT=8001` and the platform's graph settings (`GRAPH_COMPILATION_CONFIG` where required), then repeat `run_test.sh` with the same served name, port and `BASE_URL=http://127.0.0.1:8001/v1`. Use separate result directories for every model/mode and confirm actual graph capture and execution through the supplied log checks.
 5. Execute the developer-provided API coverage cases and check their coverage evidence. Run the framework's agreed task-accuracy suite; its dataset, command and tolerance must be supplied before that check can be accepted.
 
 **Pass and evidence:** the FL plugin and candidate compiler are active, the request tests exit successfully, and every request result has `passed: true`, including the existing empty, malformed and repetitive-output checks. Required API cases actually execute and pass, with no API, JIT, device-launch or applicable graph-capture errors. Task accuracy meets the agreed limits. Save server logs, request reports and API coverage results. Successful imports or startup alone do not establish compatibility; the 26 requests alone do not establish full API coverage or task accuracy.
