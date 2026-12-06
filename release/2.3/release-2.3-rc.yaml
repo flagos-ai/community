@@ -1,6 +1,6 @@
 # FlagOS 2.3 RC 分支与 tag 计划（待创建）
 # release-stage: rc
-# 25 个仓库 / 30 个候选版本线条目；version 为拟创建的 RC tag，尚未创建或验收。
+# 25 个仓库 / 29 个版本线条目；version 为拟创建的 RC tag，尚未创建或验收。
 # 普通模块首轮用 rc0.post1；12 月 7 日每条线只切一次 RC，后续固定分支递增 postK。
 # 模块版本独立编号；分支不带 v，普通模块 tag 带 v；同仓库各版本线单独命名。
 # 执行前确认候选范围、同步版本文件并检查重名；tag 建立后核验，再用于 vcs import。
@@ -26,21 +26,12 @@ repositories:
     # 基线分支: triton_v3.5.x
     # 分支: 0.7.2-rc0-triton3.5
 
-  flagtree-triton3.3:
+  flagtree-triton3.7:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: 0.7.2rc0.post1+triton3.3
-    # 基线分支: triton_v3.3.x
-    # 分支: 0.7.2-rc0-triton3.3
-    # 当前源码与已发布快照相同；是否重新交付待确认。
-
-  flagtree-triton3.8:
-    type: git
-    url: https://github.com/flagos-ai/FlagTree.git
-    version: 0.7.2rc0.post1+triton3.8
-    # 基线分支: triton_v3.8.x
-    # 分支: 0.7.2-rc0-triton3.8
-    # 云天励飞版本线，是否纳入待确认。
+    version: 0.7.2rc0.post1+triton3.7
+    # 基线分支: triton_v3.7.x
+    # 分支: 0.7.2-rc0-triton3.7
 
   flagtree-cpu:
     type: git
