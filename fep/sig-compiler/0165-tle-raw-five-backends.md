@@ -19,7 +19,7 @@ Complete [FlagTree](https://github.com/flagos-ai/FlagTree) TLE Raw integration o
 | Goal | Deliverable |
 |---|---|
 | G1 — Backend integration | Compile/link vendor device code into Triton/TLE kernels, pass arguments and return or write results through the backend interfaces below. Package and run the resulting kernels on all five named targets. |
-| G2 — Operator use | Validate Raw in operator-team workloads that need it to supplement TLE, prioritizing Hygon. Check correctness and compare performance with a vendor-native or agreed reference. The workload list is pending confirmation with the operator teams. |
+| G2 — Operator use | Validate Raw in selected operator workloads that need vendor device code, prioritizing Hygon. Check correctness and compare performance with a vendor-native or agreed reference. The workload list remains TBD. |
 
 | Backend / target | Source branch | Raw functionality |
 |---|---|---|
@@ -29,13 +29,11 @@ Complete [FlagTree](https://github.com/flagos-ai/FlagTree) TLE Raw integration o
 | Hygon BW1000 | `main` | HIP/MLIR device code through `call`/`call_smem`; shared-memory buffers and eager/deferred compilation. |
 | Kunlunxin P800 | `main` | XPU3 device code with pointer/scalar arguments; source or precompiled object payloads linked through the XPU backend. |
 
-[TLE Raw vendor integration examples](https://jwolpxeehx.feishu.cn/wiki/Ipvbwa1WYintOwkmNzUchJJun0c)
-
 ## Design Details
 
 Register vendor code with `dialect`, invoke it through the backend's Raw call interface, and compile/link it into the surrounding Triton/TLE kernel. Argument lowering and output aliasing must match the backend ABI; `call_smem` keeps results in shared buffers where supported. Eager/deferred here describes when Raw code is compiled, not eager/graph execution. The table defines each backend's interface scope rather than requiring identical capabilities across backends.
 
-Raw supplements TLE where a workload needs vendor-native code. This proposal does not add a separate layout/pipeline optimization target or the distributed-operator count/performance targets of FEP-0164. The G2 workload matrix, reference choices and acceptance criteria remain TBD with the operator teams.
+Raw supplements TLE where a workload needs vendor-native code. Separate layout/pipeline optimization is outside scope. The G2 workload matrix, reference choices and acceptance criteria remain TBD.
 
 ## Packaging
 
@@ -46,7 +44,7 @@ python3 -m pip wheel . \
   --no-deps --no-build-isolation --wheel-dir dist
 ```
 
-Record the compiler/runtime dependencies with each artifact: TOPS/`topscc` for Enflame, CoreX for Iluvatar, CANN/`ccec`/`llvm-link` and `torch_npu` for Ascend, and DTK/HIP plus the matching MLIR bindings for Hygon. XPU source compilation requires the vendor toolchain and backend components; a precompiled `.o` path still requires compatible linking/runtime components and the payload itself. Confirm the delivered XPU package's contents rather than assuming a source checkout or generic image supplies them.
+Record the compiler/runtime dependencies with each artifact: TOPS/`topscc` for Enflame, CoreX for Iluvatar, CANN/`ccec`/`llvm-link` and `torch_npu` for Ascend, and DTK/HIP plus the matching MLIR bindings for Hygon. XPU source compilation requires the vendor toolchain and backend components; a precompiled `.o` path still requires compatible linking/runtime components and the payload itself. Verify that the delivered XPU package and its declared dependencies supply the required components.
 
 ## Test Plan
 
@@ -111,7 +109,7 @@ TRITON_XPU_ARCH=3 python3 -m pytest -q \
 
 ### G2: operator use
 
-Select workloads with the operator teams, prioritizing Hygon and the vendor-provided Iluvatar/Enflame scenarios. Existing candidates with correctness and timing entry points are:
+Select workloads prioritizing Hygon and the vendor-provided Iluvatar/Enflame scenarios. Existing candidates with correctness and timing entry points are:
 
 ```bash
 # Hygon: FP16/BF16 sorting, then a PyTorch latency comparison.
@@ -122,7 +120,7 @@ python3 third_party/iluvatar/python/tutorials/tle/raw/cuda/05-sort-iluvatar.py
 GCU_ARCH=gcu400 python3 third_party/enflame/python/test/tle/raw/tops/04-topk-mradix.py --bench
 ```
 
-**Check:** Sorting values and indices match the stable PyTorch reference for ascending/descending cases. TopK values and their associated indices pass the script's checks, including ties and unaligned K. Each benchmark reports reference and Raw latency. Use nontrivial inputs that reach a Raw call; trivial fast paths do not establish coverage. These examples are candidates, not a confirmed operator-team workload list or device acceptance results.
+**Check:** Sorting values and indices match the stable PyTorch reference for ascending/descending cases. TopK values and their associated indices pass the script's checks, including ties and unaligned K. Each benchmark reports reference and Raw latency. Use nontrivial inputs that reach a Raw call; trivial fast paths do not establish coverage. The final workload selection and device acceptance remain pending.
 
 For each agreed workload, record the Raw call site, inputs, dtype, accuracy tolerance and reproducible commands. Compare complete operator latency with the vendor-native implementation or agreed reference on the same device and runtime environment, after correctness passes. Separate compilation from steady-state timing and report both latencies. This FEP sets no numerical speedup threshold for G2.
 

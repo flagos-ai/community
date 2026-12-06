@@ -41,7 +41,7 @@ cd flagos-vllm-nvidia-cuda12.8-2.3.0
 ./install.sh --prefix "$INSTALL_PREFIX" --app-version 0.24.0
 ```
 
-The prefix must be writable by the installing user. The installer consumes the local wheelhouse and embedded Python payload, selects one bundled app version and creates environment files and `vllm-serve` under the prefix. The artifact is a regular `tar.gz`, not a self-extracting executable.
+The prefix must be writable by the installing user. The installer consumes the local wheelhouse and embedded Python payload, selects one bundled app version and creates environment files and `vllm-serve` under the prefix. The artifact is a regular `tar.gz` archive.
 
 ## Design Details
 
@@ -63,7 +63,7 @@ Vendor drivers/SDKs remain host prerequisites. Import checks validate Python loa
 
 ### G4: Version changes
 
-Qualify each application version in a fresh prefix. Retain the previous prefix and its managed Python installation for rollback. In-place migration and prefix relocation are outside this proposal's acceptance contract.
+Qualify each application version in a fresh prefix. Retain the previous prefix and its managed Python installation for rollback. In-place migration and prefix relocation are outside scope.
 
 **TBD:** Complete dependency/hash comparison and collision rejection; release artifact URL; local-model serving case and output criteria; verified host/driver matrix.
 

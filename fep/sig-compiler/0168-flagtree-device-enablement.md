@@ -67,7 +67,7 @@ Each platform must define its supported operator list, shapes, dtypes and layout
 
 #### G3 — Unified backend specialization
 
-The migration scope follows the [main-branch specialization checklist](https://jwolpxeehx.feishu.cn/docx/DBZ9dg9yvocw7bxYOj8ctfBQnre) for the ten backends in G3. The 100% target applies to those planned migration items, including their documented exceptions; checklist marks alone do not establish release acceptance.
+Maintain the item-level migration checklist and documented exceptions for the ten G3 backends in [#189](https://github.com/flagos-ai/community/issues/189). The 100% target applies to those planned migration items; each requires build and regression evidence.
 
 | ID | Function | Required behavior |
 |---|---|---|
@@ -131,7 +131,7 @@ This produces the EVAS wheel in `dist/`, including compiler/runtime modules and 
 
 ## Test Plan
 
-Acceptance follows the three user scenarios. For each test configuration, developers provide the candidate package or image, its installation guide and matching dependencies, and the required case list with runnable commands, supported inputs and existing reference checks. Framework and backend-specific prerequisites are listed below. Testers execute these workflows and retain the environment checks, commands and results. Missing required artifacts, case lists or acceptance limits leave the affected check pending; configurations outside the declared support scope are not applicable.
+Each test configuration requires the candidate package or image, installation guide, matching dependencies, and a case list with runnable commands, supported inputs and reference checks. Retain environment checks, commands and results. Missing required artifacts, cases or acceptance limits leave the affected check pending; configurations outside the declared support scope are not applicable.
 
 | User scenario | Functional coverage | Test workflow |
 |---|---|---|
@@ -180,7 +180,7 @@ PYTEST
 
 #### T2 — Compile and execute existing Triton operators (G1–G2, G4.2)
 
-**Prerequisites:** T1's environment checks pass; the developer provides the backend's required native-operator cases, shapes, dtypes, layouts and reference tolerances. On NVIDIA, also prepare an independent upstream Triton 3.6 environment on the same device for G4.2. New backends do not require a previous FlagTree version on that device.
+**Prerequisites:** T1's environment checks pass; the backend's required native-operator cases, shapes, dtypes, layouts and reference tolerances are available. On NVIDIA, also prepare an independent upstream Triton 3.6 environment on the same device for G4.2. New backends do not require a previous FlagTree version on that device.
 
 **Procedure:**
 
@@ -221,7 +221,7 @@ The example imports `torch_lpu`, launches an FP32 masked add on `lpu` with 1,000
 
 ### Scenario 2 — Upgrade the serving framework while retaining existing operators
 
-**Prerequisites:** T3 requires declared FlagGems operator support; T4 requires a supported vLLM-Plugin-FL deployment with vLLM 0.32.0 and its model/mode configuration. For T4, developers provide the required Triton API list mapped to framework callers and executable cases, with a way to verify that each API was exercised. APIs not covered by model requests need focused compiled cases. The final API mapping and unconfirmed platform configurations remain TBD.
+**Prerequisites:** T3 requires declared FlagGems operator support; T4 requires a supported vLLM-Plugin-FL deployment with vLLM 0.32.0 and its model/mode configuration. T4 requires the Triton API list mapped to framework callers and executable cases, with invocation checks for each API. APIs not covered by model requests need focused compiled cases. The final API mapping and unconfirmed platform configurations remain TBD.
 
 Run T1 in the final application environment. Retain existing NVIDIA Triton 3.6 compatibility by executing T2 on NVIDIA. Then perform T3 and T4 within the platform's declared scope.
 
@@ -255,9 +255,9 @@ for x, output, reference in zip(inputs, outputs, references):
     assert_close(output.cpu(), reference, torch.float32)
 ```
 
-The input shapes come from the existing [softmax tests](https://github.com/flagos-ai/FlagGems/blob/4d584c59fc5cff365473695663c7b0ca64e46868/tests/test_softmax.py). The checks reuse [FlagGems' dtype-specific tolerances](https://github.com/flagos-ai/FlagGems/blob/4d584c59fc5cff365473695663c7b0ca64e46868/src/flag_gems/testing/__init__.py), with CPU references computed before FlagGems is enabled.
+Use [FlagGems' dtype-specific tolerances](https://github.com/flagos-ai/FlagGems/blob/4d584c59fc5cff365473695663c7b0ca64e46868/src/flag_gems/testing/__init__.py), with independent CPU references computed before FlagGems is enabled.
 
-3. Inspect `./flaggems-softmax.log` for actual invocation. The [generic implementation](https://github.com/flagos-ai/FlagGems/blob/4d584c59fc5cff365473695663c7b0ca64e46868/src/flag_gems/ops/softmax.py) logs `GEMS SOFTMAX`; for vendor implementations, use the developer-provided call marker or device-trace check.
+3. Inspect `./flaggems-softmax.log` for actual invocation. The [generic implementation](https://github.com/flagos-ai/FlagGems/blob/4d584c59fc5cff365473695663c7b0ca64e46868/src/flag_gems/ops/softmax.py) logs `GEMS SOFTMAX`; for vendor implementations, use the documented call marker or device-trace check.
 4. Run the platform's complete supported FlagGems operator suite through its supplied command or workflow, using the supporting-test rules below.
 
 **Pass and evidence:** application and operator implementations remain unchanged between compiler versions; results have the expected device, shape, dtype and values; and invocation evidence confirms FlagGems executed. All required operator cases pass. Save the invocation log or trace and the full results. Registration or a single softmax pass alone is insufficient.
@@ -294,7 +294,7 @@ MODEL_PATH=/models/Qwen3.6-27B SERVED_MODEL_NAME=Qwen3.6-27B \
 | Submit text and image questions together | 8 | Each of four text and four image requests passes its checks. |
 
 4. Stop the foreground service and repeat for the MoE model, changing both the model path and served name in the server and client commands. Where graph mode is supported, run `run_serve_graph.sh` with `VLLM_PLUGINS=fl`, `PORT=8001` and the platform's graph settings (`GRAPH_COMPILATION_CONFIG` where required), then repeat `run_test.sh` with the same served name, port and `BASE_URL=http://127.0.0.1:8001/v1`. Use separate result directories for every model/mode and confirm actual graph capture and execution through the supplied log checks.
-5. Execute the developer-provided API coverage cases and check their coverage evidence. Run the framework's agreed task-accuracy suite; its dataset, command and tolerance must be supplied before that check can be accepted.
+5. Execute the documented API coverage cases and check their coverage evidence. Run the framework's agreed task-accuracy suite; its dataset, command and tolerance must be supplied before that check can be accepted.
 
 **Pass and evidence:** the FL plugin and candidate compiler are active, the request tests exit successfully, and every request result has `passed: true`, including the existing empty, malformed and repetitive-output checks. Required API cases actually execute and pass, with no API, JIT, device-launch or applicable graph-capture errors. Task accuracy meets the agreed limits. Save server logs, request reports and API coverage results. Successful imports or startup alone do not establish compatibility; the 26 requests alone do not establish full API coverage or task accuracy.
 
@@ -302,12 +302,12 @@ MODEL_PATH=/models/Qwen3.6-27B SERVED_MODEL_NAME=Qwen3.6-27B \
 
 #### T6 — Build and use the specialized backend package (G3.1–G3.2)
 
-**Prerequisites:** the candidate source and previous working package for each planned `main` backend, its Python/C++ specialization checklist and documented exceptions, and regression entries that verify backend override selection and reuse of code that is not overridden. Developers provide these entries and expected evidence; the XPU host tests below cover only their stated scope. Remaining backend-specific entries are TBD.
+**Prerequisites:** the candidate source and previous working package for each planned `main` backend, its Python/C++ specialization checklist and documented exceptions, and regression entries that verify backend override selection and reuse of code that is not overridden. Each regression entry must specify its expected result; the XPU host tests below cover only their stated scope. Remaining backend-specific entries are TBD.
 
 **Procedure:**
 
 1. Run the backend's existing operator cases using T2 and, where FlagGems is supported, T3 in the previous working environment. Save the baseline results.
-2. Acting as a backend maintainer, build the candidate wheel using Packaging's command and the backend's documented environment. Retain the build output.
+2. Build the candidate wheel using Packaging's command and the backend's documented environment. Retain the build output.
 3. Execute the supplied Python specialization regressions. For each required C++ override, compare the build log's `SPEC: <relative source> -> <target>` entries and compilation commands with the checklist. Verify selection of the backend implementation and reuse of the remaining shared sources.
 4. Install the built wheel into a clean environment and perform T1. Repeat the operator cases from step 1 on the same device, keeping sources, inputs and reference tolerances unchanged, and compare with the baseline results. Verify editable installation separately where offered.
 5. Record the build, selection and execution results against each planned migration item, including documented exceptions. If dependencies must change, identify the comparison as a full-stack upgrade.
@@ -316,7 +316,7 @@ MODEL_PATH=/models/Qwen3.6-27B SERVED_MODEL_NAME=Qwen3.6-27B \
 
 ### T5 — Upgrade, assess regressions and restore the previous environment (G1–G4)
 
-**Prerequisites:** a previous working deployment on the tested device and the applicable scenario's baseline results. Developers provide performance/stability commands, workloads, run duration and acceptance limits. A first-time backend or device without a supported baseline uses reference-based correctness checks; rollback is not applicable to a nonexistent deployment. Unconfirmed limits remain TBD.
+**Prerequisites:** a previous working deployment on the tested device and the applicable scenario's baseline results. Performance/stability commands, workloads, run duration and acceptance limits must be specified. A first-time backend or device without a supported baseline uses reference-based correctness checks; rollback is not applicable to a nonexistent deployment. Unconfirmed limits remain TBD.
 
 **Procedure:**
 
@@ -370,7 +370,3 @@ Baseline: [FEP-0098](https://github.com/flagos-ai/community/blob/main/fep/sig-co
 | G4.2–G4.3 | Existing examples and FlagGems tests linked in T2/T3; additional compatibility-fix PRs TBD. | T2/T3/T5 and full operator regression pending for the agreed release configurations. |
 
 Test infrastructure: [#1443](https://github.com/flagos-ai/FlagTree/pull/1443) and [#1647](https://github.com/flagos-ai/FlagTree/pull/1647), merged, provide the shared FlagGems CI assets and FlagGems-vllm test integration. [#1874](https://github.com/flagos-ai/FlagTree/pull/1874), open, restores EVAS build/test CI; it is separate from the merged backend and device acceptance.
-
-## Implementation History
-
-- 2026-11-05: Initial proposal opened as [community PR #168](https://github.com/flagos-ai/community/pull/168).

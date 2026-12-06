@@ -24,9 +24,9 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) TLE distributed primiti
 
 ## Design Details
 
-**G1:** FlagTree lowers TLE communication and synchronization operations and links the backend's FlagCX device library. [FEP-0177](https://github.com/flagos-ai/community/blob/main/fep/sig-network/0177-flagcx-flagos-2.3.md) covers FlagCX Device API and runtime delivery; this FEP covers the compiler integration and consuming operators. The DAMO ACADEMY device path remains TBD: existing Thrive chiplet sharding and inter-die primitives do not establish the planned TLE/FlagCX path.
+**G1:** FlagTree lowers TLE communication and synchronization operations and links the backend's FlagCX device library. [FEP-0177](https://github.com/flagos-ai/community/blob/main/fep/sig-network/0177-flagcx-flagos-2.3.md) covers FlagCX Device API and runtime delivery; this FEP covers the compiler integration and consuming operators. The DAMO ACADEMY TLE/FlagCX device integration remains TBD.
 
-**G2:** Select the operator/workload matrix per backend before acceptance, including model origin, shapes, dtypes and performance aggregation. Shape variants do not increase the operator count. The examples below are implementation candidates, not evidence that all four backends already meet the target.
+**G2:** Select the operator/workload matrix per backend before acceptance, including model origin, shapes, dtypes and performance aggregation. Shape variants do not increase the operator count.
 
 **G3:** Use `flagtree.tune.autotune` with an initialized `autotune_pg`. All participating ranks evaluate their common candidates in the same order; selection uses maximum rank latency, and group rank 0 coordinates cache lookup and broadcasts the selected configuration. Callers define the workload key, restore mutable inputs between evaluations and change `cache_version` when topology changes. A graph workflow must tune before capture and replay the selected configuration with correct communication state; graph integration and executable multi-rank acceptance cases remain TBD.
 
@@ -43,7 +43,7 @@ Publish the matching source, distributed-operator tutorials and autotuning docum
 
 ## Test Plan
 
-Use identical development and QA images and source revisions per backend. Record device model, card count, interconnect, SDK/driver, Python/PyTorch/FlagTree, FlagCX and vendor communication-library versions. Each case records its model origin, shape, input/output and accumulation dtypes, reference revision, agreed accuracy tolerance and execution mode.
+Use the same pinned image and source revisions for implementation and acceptance on each backend. Record device model, card count, interconnect, SDK/driver, Python/PyTorch/FlagTree, FlagCX and vendor communication-library versions. Each case records its model origin, shape, input/output and accumulation dtypes, reference revision, agreed accuracy tolerance and execution mode.
 
 Run commands from the matching FlagTree checkout. Before device tests, verify that generated FlagCX calls link against the selected bitcode and vendor device libraries.
 
@@ -146,7 +146,7 @@ Add executable multi-rank eager/graph cases using G2 operators and `autotune_pg`
 
 Compare tuned execution with `autotune=False` on identical workloads, using the maximum latency across ranks. Record the selected configuration, tuning time, per-rank latency and cache state. Executable commands for these multi-rank cases remain TBD.
 
-**Release acceptance:** Deliver usable packages and pass G1 on all four backends; meet G2's per-backend operator/performance target; pass G3 eager/graph cases for the agreed operator/backend matrix. Resolve the stated TBDs and retain hardware evidence in the tracking issue before advancing to `Implemented`; merged PRs and skipped tests do not establish acceptance.
+**Release acceptance:** Deliver usable packages and pass G1 on all four backends; meet G2's per-backend operator/performance target; pass G3 eager/graph cases for the agreed operator/backend matrix. Resolve the stated TBDs and retain hardware evidence in the tracking issue before advancing to `Implemented`. Required device cases must execute and pass.
 
 ## Related PRs
 

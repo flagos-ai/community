@@ -38,12 +38,12 @@ Users select a colocated training recipe with explicit vision/language paralleli
 
 ### G1: Placement and scheduling
 
-Keep the implementation choices distinct:
+Two implementation paths have different scheduling and layout constraints:
 
 - The Megatron `ColocatedBridgeCommunicator` connects modules with matching rank counts and offsets, TP/DP dimensions and one DP size dividing the other. PP and CP, when present, must be one. Inputs must be replicated across source TP ranks; this precondition is not fully checked by the communicator.
 - The candidate FlagScale colocated path uses macro/micro-batch scheduling and delayed ViT backward. Its constraints include vision TP=1, CP=1, compatible vision/language PP grids and language EP dividing language DP. The ViT batch factor must satisfy the scheduler's divisibility rules. Its checkpoint path currently requires `torch` format.
 
-Select and qualify the release path before freezing recipes. Do not apply one implementation's constraints or test results to the other. Specify activation lifetime, recomputation, gradient normalization and optimizer state ownership for that path.
+Select and qualify the release path before freezing recipes, using its own constraints and tests. Specify activation lifetime, recomputation, gradient normalization and optimizer state ownership for that path.
 
 ### G2–G3: Model integration
 

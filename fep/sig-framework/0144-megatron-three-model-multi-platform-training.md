@@ -18,7 +18,7 @@ Qualify Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base training on thre
 
 ## Motivation
 
-Model implementations and reduced-size regression cases do not establish full-model training on each target platform. Release qualification needs fixed model/data inputs, compatible kernels and communication, and reproducible training and recovery behavior.
+Full-model training across platforms requires fixed model/data inputs, compatible kernels and communication, and reproducible training and recovery behavior.
 
 ### Goals
 

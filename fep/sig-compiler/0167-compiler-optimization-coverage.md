@@ -16,7 +16,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) compiler optimizations 
 
 ## Motivation
 
-The optimization directions covered by [FEP-0097](https://github.com/flagos-ai/community/blob/main/fep/sig-compiler/0097-flagtree-compiler-optimization.md) need broader coverage of model operators and domestic accelerators. Extend that coverage while retaining each selected operator's numerical and synchronization semantics.
+Compiler optimizations need broader coverage of model operators and domestic accelerators while preserving numerical and synchronization semantics.
 
 ### Goals
 
@@ -38,12 +38,12 @@ Operator developers use the selected compiler optimizations through their Triton
 
 Count each operator/device pair once, regardless of the number of shapes, tuning variants or optimizations. The twenty-pair target is cumulative, not twenty new pairs in 2.3. Distinguish existing coverage from 2.3 additions and revalidate the retained pairs with the release build. The five-vendor scope does not require every optimization on every vendor.
 
-The Owner must confirm the twenty-pair list, its Qwen/DeepSeek workload sources, concrete device models and per-function coverage. Exact SVT cases, commands, tolerances and performance thresholds remain to be agreed with the test team.
+The Owner must confirm the twenty-pair list, its Qwen/DeepSeek workload sources, concrete device models and per-function coverage. Release acceptance cases, commands, tolerances and performance thresholds remain TBD.
 
 ## Design Details
 
 - **G1:** `triton.flagtune.flagtune` ranks configurations through a model identified by platform, operator, variant and dtype. Model contracts define legal parameters and inputs; package and child-model versions are distinct. Ranking must retain the selected runtime configurations' launch parameters, kernel arguments and hooks. Explicitly enabled native tuning propagates model/configuration errors; disabling prediction uses normal Triton autotuning. FlagGems LibTuner has its own mode and failure policy, which must be recorded for that integration.
-- **G2:** extend layout-conversion removal and layout selection within backend constraints. The NVIDIA enhanced removal pass resolves related values together and respects explicit TLE layouts; it is controlled by `FLAGTREE_RLC_ENHANCE`. This implementation does not establish the planned coverage on domestic accelerators.
+- **G2:** extend layout-conversion removal and layout selection within backend constraints. The NVIDIA enhanced removal pass resolves related values together and respects explicit TLE layouts; it is controlled by `FLAGTREE_RLC_ENHANCE`. Coverage on domestic accelerators remains pending.
 - **G3:** explicit barriers must retain the correct participant count and barrier identity across task and helper-call boundaries. Instruction reordering/fusion must preserve arithmetic and memory dependencies; vector lowering alone does not establish this capability. The concrete G3.2 transforms and operator cases remain to be confirmed.
 - **G4:** low-precision support is specific to the operation, format, shape and architecture. Backend capability checks distinguish native, non-native and unsupported paths. Moore Threads accumulator reuse preserves compatible physical FP32 C layouts across SQMMA operations with different operand precisions and instruction K values; it requires shared A/B operands and the applicable waits. Other reuse paths require their own coverage evidence.
 - **G5:** eliminate only synchronization proven redundant. TMA-store scheduling must retain waits before source-buffer reuse or lifetime end, including branches and loops; a compiler ordering constraint is not a device synchronization operation.
@@ -64,7 +64,7 @@ FlagTune's optional Python dependencies are declared in the `flagtune` extra. Pr
 
 ## Test Plan
 
-Record the device model, SDK/driver, PyTorch, FlagTree and operator-source revisions, compiler options and predictor versions. **SVT cases, execution commands and coverage remain to be confirmed against the Owner's twenty-pair list.** Repository regression tests and examples are supporting evidence, not confirmed SVT cases.
+Record the device model, SDK/driver, PyTorch, FlagTree and operator-source revisions, compiler options and predictor versions. **Release acceptance cases, commands and coverage remain to be confirmed against the Owner's twenty-pair list.**
 
 For each pair, supply a runnable case from its Qwen or DeepSeek workload: model/operator, applicable execution stage, shapes/strides, operand/output/accumulation dtypes, function exercised, independent reference and accuracy tolerance. Add missing model shapes to correctness tests and benchmarks. Pair each benchmark with a correctness check at the same operator entry point and input configuration; repeated-call cases must specify iteration count and timeout.
 
@@ -111,7 +111,7 @@ For selected operators already integrated into a runnable Qwen or DeepSeek deplo
 
 Retain commands, numerical results, first-use/tuning measurements where applicable, and steady-state latencies for each pair. Before calculating `reference latency / candidate latency`, check matching device, inputs/layouts, dtypes, quantization and timing method. Exclude mismatched, missing, failed or skipped results; report both latencies and regressions. Agree per-case thresholds and aggregation before testing.
 
-`Implementable` requires the concrete coverage and design decisions plus an executable Test Plan. `Implemented` requires code merged, usable artifacts and passed acceptance of the agreed scope. Count only distinct pairs with completed release-build device correctness and performance results toward twenty. Record results and outstanding work in the tracking issue; merging implementation PRs alone does not establish acceptance.
+`Implementable` requires the concrete coverage and design decisions plus an executable Test Plan. `Implemented` requires code merged, usable artifacts and passed acceptance of the agreed scope. Count only distinct pairs with completed release-build device correctness and performance results toward twenty. Record results and outstanding work in [#187](https://github.com/flagos-ai/community/issues/187).
 
 ## Related PRs
 

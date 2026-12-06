@@ -90,7 +90,7 @@ python packages/flagos-compressor-runtime/scripts/assess_release_matrix.py \
   --manifest "$EVIDENCE_MANIFEST" --output-dir "$REPORT_DIR"
 ```
 
-Repeat `--manifest` for additional records. Expected: all required cases have matching identities, evidence hashes and passing metrics; missing or failed cases return a nonzero status. This command assesses existing evidence and does not run inference. The candidate matrix covers Qwen3.6 and DeepSeek-V4 cases; Qwen3.5 acceptance is still required for this FEP.
+Repeat `--manifest` for additional records. Expected: all required cases have matching identities, evidence hashes and passing metrics; missing or failed cases return a nonzero status. This command assesses existing evidence and does not run inference. The candidate matrix covers Qwen3.6 and DeepSeek-V4 cases; Qwen3.5 deployment cases remain pending.
 
 ### Supporting tests
 
@@ -115,4 +115,4 @@ T1–T3 must pass for the agreed Qwen3.5/Qwen3.6 method/profile matrix. Confirm 
 | G1 | [Compressor #6](https://github.com/flagos-ai/FlagOS-Compressor/pull/6) | Merged GPTQ, AWQ and native AutoRound methods. | T1 and model-level acceptance tracked separately. |
 | G1 | [Compressor #17](https://github.com/flagos-ai/FlagOS-Compressor/pull/17) | Merged calibrated per-module INT4/INT8 and coverage reporting. | Mixed-policy T1 required. |
 | G1 | [Compressor #18](https://github.com/flagos-ai/FlagOS-Compressor/pull/18) | Open producer corrections used by the runtime stack. | Requalify exports on the selected revision. |
-| G2, G3 | [Compressor #19](https://github.com/flagos-ai/FlagOS-Compressor/pull/19) | Draft/open optional Ascend/NVIDIA runtime and evidence tooling, stacked on #18. | Candidate Qwen3.6/DeepSeek-V4 cases; T2–T3 and Qwen3.5 coverage pending. |
+| G2, G3 | [Compressor #19](https://github.com/flagos-ai/FlagOS-Compressor/pull/19) | Open optional Ascend/NVIDIA runtime and evidence tooling, stacked on #18. | Candidate Qwen3.6/DeepSeek-V4 cases; T2–T3 and Qwen3.5 coverage pending. |

@@ -16,7 +16,7 @@ Extend [FlagCX](https://github.com/flagos-ai/FlagCX) for FlagOS 2.3 with multi-b
 
 ## Motivation
 
-The [2.2 GA manifest][baseline] pins FlagCX to `v0.14.0` (`d1cf5cb9ae375198437a98622573443b363b1c44`). That baseline already includes PPU Host API/Torch integration, Unified IR, Kunlunxin Device API, P2P/KV-transfer facilities and wheel/optional-bitcode packaging. The 2.3 increment is backend expansion and qualification of the specified device, operator and model paths. Outstanding [2.2 goals](0085-flagcx-flagos-2.2-new-features.md) carry forward only where listed below.
+FlagCX `v0.14.0` (`d1cf5cb9ae375198437a98622573443b363b1c44`), the [FlagOS 2.2 baseline][baseline], includes PPU Host API/Torch integration, Unified IR, Kunlunxin Device API, P2P/KV-transfer facilities and wheel/optional-bitcode packaging. FlagOS 2.3 extends backend coverage and qualifies the device, operator and model paths specified below.
 
 ### Goals
 
@@ -33,7 +33,7 @@ G1, G3 and G4 have separate platform matrices. Additional backend implementation
 
 ### Non-Goals
 
-National-standard publication, external project closeout, universal binary packaging RFC [#698](https://github.com/flagos-ai/FlagCX/pull/698), and third-party ecosystem admission are outside technical acceptance.
+Universal binary packaging RFC [#698](https://github.com/flagos-ai/FlagCX/pull/698).
 
 ## Proposal
 
@@ -44,8 +44,8 @@ The support matrix must identify the device/runtime, primitive/dtype, execution 
 ## Design Details
 
 - **G1/G3 — Runtime and compiler boundary.** Extend the backend/traits and unified-IR mechanisms. Qualify Ascend Default and cann-shmem separately, and distinguish Hygon Default/HIP from the optional DUSHMEM path. [FEP-0164](https://github.com/flagos-ai/community/pull/164) owns FlagTree TLE/compiler integration and its fused operators; this FEP owns the FlagCX runtime and communication interfaces. Consumer tests must identify both revisions. G3 retains its vendor-native baseline.
-- **G2 — Compatibility.** Qualify version-matched artifacts in pinned environments and rerun affected regressions after SDK/driver changes. Host/device artifacts must come from the same revision. Compatibility, CI and binary-installation evidence support the [PyTorch ecosystem reapplication](https://github.com/pytorch-fdn/ecosystem/issues/68#issuecomment-4463803756); technical-governance documentation is a separate prerequisite.
-- **G4 — Model integration.** Keep model revision, precision, serving stack, P/D placement, hardware and workload consistent in comparisons. Confirm homogeneous/heterogeneous scope and framework test responsibility before acceptance. The >=3% target is retained; its metric and measurement protocol need agreement before testing.
+- **G2 — Compatibility.** Qualify version-matched artifacts in pinned environments and rerun affected regressions after SDK/driver changes. Host/device artifacts must come from the same revision.
+- **G4 — Model integration.** Keep model revision, precision, serving stack, P/D placement, hardware and workload consistent in comparisons. Define the homogeneous/heterogeneous deployment scope and the metric and measurement protocol for the >=3% target before testing.
 - **G5 — Provider boundary.** GIN's initial XPU NetIO GDA implementation targets NVIDIA Default Device API. INC requires a separate computation/provider design. Declare GDA's capability limits and retain Proxy regressions; synthetic queues do not qualify NIC execution.
 
 ## Packaging
@@ -72,7 +72,7 @@ The optional wheel payload is `libflagcx_device.bc` plus headers; Ascend produce
 
 ## Test Plan
 
-Run from the FlagCX root in the matching Linux hardware environment. Use the [platform configurations][platforms] for available suites and exclusions. Record revisions, artifact/image versions, commands, executed/skipped cases, physical rank placement and results in the tracking issue. The commands below are existing test entry points; missing consumer/model recipes remain design gaps.
+Run from the FlagCX root in the matching Linux hardware environment. Use the [platform configurations][platforms] for available suites and exclusions. Record revisions, artifact/image versions, commands, executed/skipped cases, physical rank placement and results in the tracking issue. Consumer/model recipes not covered by the commands below remain TBD.
 
 ### G1 — Device API and IR
 
@@ -154,7 +154,7 @@ make -C test/unittest/device_api USE_NVIDIA=1 USE_XPUNETIO=1 \
 
 ### Acceptance and tracking
 
-Before `Implementable`, resolve the test-plan gaps above. Before `Implemented`, require matching artifacts and passing results for the agreed scope. Keep progress and run evidence in the tracking issue under the [FEP workflow](../README.md#workflow); the [pre-merge record](https://github.com/flagos-ai/community/pull/177#issuecomment-7450463357) is prepared for transfer there.
+Before `Implementable`, resolve the test-plan gaps above. Before `Implemented`, require matching artifacts and passing results for the agreed scope. Record progress and acceptance results in [#181](https://github.com/flagos-ai/community/issues/181).
 
 ## Related PRs
 
