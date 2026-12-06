@@ -1,0 +1,102 @@
+name: Trigger FlagOS 2.3 quality refresh every 15 minutes
+
+on:
+  workflow_dispatch:
+    inputs:
+      tick:
+        description: "Intended tick time (Unix seconds). Leave empty to start now."
+        required: false
+        type: string
+  schedule:
+    # Restart the clock if a handoff was cancelled or GitHub was unavailable.
+    - cron: "23 * * * *"
+
+permissions: {}
+
+# Keep one clock active. A recovery cron and a normal handoff may both queue;
+# either pending run can safely serve as the next tick.
+concurrency:
+  group: flagos-2.3-quality-refresh-clock
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'flagos-ai/community' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    outputs:
+      next_tick: ${{ steps.clock.outputs.next_tick }}
+      closed: ${{ steps.project.outputs.closed }}
+    steps:
+      - id: clock
+        name: Calculate next quarter-hour tick
+        env:
+          TICK: ${{ inputs.tick }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          # Carry the planned time forward so queue delays do not accumulate.
+          if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && (( TICK <= now && now - TICK < 900 )); then
+            next_tick=$((TICK + 900))
+          else
+            next_tick=$((now + 900))
+          fi
+          echo "next_tick=$next_tick" >> "$GITHUB_OUTPUT"
+
+      - id: project
+        name: Stop the clock when project 13 closes
+        env:
+          GH_TOKEN: ${{ secrets.FLAGOS_PROJECT_TOKEN }}
+        run: |
+          set -euo pipefail
+          closed=$(gh api graphql -f query='{organization(login:"flagos-ai"){projectV2(number:13){closed}}}' --jq '.data.organization.projectV2.closed')
+          [[ "$closed" == true || "$closed" == false ]]
+          echo "closed=$closed" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch the existing sync unless it is running or just succeeded
+        if: steps.project.outputs.closed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          workflow=flagos-2.3-project-sync.yml
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&per_page=10")
+          if jq -e 'any(.workflow_runs[]; .status != "completed" or
+            (.conclusion == "success" and (now - (.updated_at | fromdateiso8601)) < 60))' <<< "$runs" >/dev/null; then
+            echo "A sync is active or completed in the last minute."
+          else
+            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref main
+          fi
+
+  rearm:
+    needs: refresh
+    if: >-
+      ${{ !cancelled() && needs.refresh.result != 'skipped' &&
+          needs.refresh.outputs.closed != 'true' }}
+    # Configure this environment's wait timer to 14 minutes. GitHub holds
+    # the job without allocating a runner; the runner aligns the final minute.
+    environment: flagos-2.3-quality-refresh-delay
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Hand off to the next tick on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_TICK: ${{ needs.refresh.outputs.next_tick }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          target=${NEXT_TICK:-$now}
+          delay=$((target - now))
+          if (( delay > 90 )); then
+            echo "::error::Check the 14-minute wait timer on the refresh environment."
+            exit 1
+          fi
+          if (( delay > 0 )); then sleep "$delay"; fi
+          gh workflow run flagos-2.3-refresh-clock.yml --repo "$GITHUB_REPOSITORY" --ref main -f tick="$target"
