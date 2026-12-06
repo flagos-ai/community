@@ -24,7 +24,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://gith
 - **G2 — MetaX:** deliver CommonIR adaptation, layout inference/optimization, a layout cost model and Tile Op → Warp Op → TTGIR lowering, with correct operator execution and at least 30% performance improvement on the selected key operators.
 - **G3 — Optimization knowledge:** publish runnable optimization templates and Skills for Ascend and MetaX, plus an instruction-level benchmark knowledge base for MetaX.
 
-The [FlagOS 2.3 operator/compiler roadmap and comments](https://jwolpxeehx.feishu.cn/docx/HwHNdMsfCoAXoRxmeNzcNZZQnMe) select MetaX as the domestic GPGPU target and prioritize Ascend 950 performance and GLM5.3 key operators, with CANN 9.1 as the planned environment. The exact device/software combinations and operator matrix require confirmation.
+The [FlagOS 2.3 operator/compiler roadmap and comments](https://jwolpxeehx.feishu.cn/docx/HwHNdMsfCoAXoRxmeNzcNZZQnMe) select MetaX as the domestic GPGPU target and prioritize Ascend 950 performance and GLM5.3 key operators. A separate comment names CANN 9.1 for Ascend performance work; the supported device/SDK combinations and operator matrix require confirmation.
 
 ### Non-Goals
 
@@ -45,9 +45,9 @@ Ascend communication-library integration and tile-level communication-compute fu
 
 On Ascend, TLE view constructors and `tile_load`/`tile_store` preserve access structure in TensorView/CommonIR before backend lowering to HIVM. The lane-vectorization pass is part of the TTIR pipeline. The L1-reuse policy, buffer-lifetime rules and operator demonstration remain TBD; existing L1 buffers alone do not establish this increment.
 
-On MetaX, the shared CommonIR conversion provides the base path. The proposed `tle.gpu.set_layout` and `@triton.layout_tune()` integration uses FLIR layout hints and backend rules; candidate layouts are compiled, benchmarked and cached. This measured search does not by itself complete the roadmap's layout cost model. Warp IR also needs a MetaX integration case demonstrating both lowering stages.
+On MetaX, the shared CommonIR conversion provides the base path. The proposed `tle.gpu.set_layout` and `@triton.layout_tune()` integration uses FLIR layout hints and backend rules; candidate layouts are compiled, benchmarked and cached. The current candidate generator requires MACA MMA version 2. This measured search does not by itself complete the roadmap's layout cost model. Warp IR also needs a MetaX integration case demonstrating both lowering stages.
 
-Before raising the proposal to `Implementable`, resolve: the L1 design and test; layout cost-model coverage and tests; the integrated Warp test; published G3 artifacts/commands; and the performance matrix, pinned baselines, metric and aggregation rule. The MetaX baseline remains TBD. Pin FlagTree/FLIR and SDK dependencies together; a compiler-path or example merge does not qualify a new physical device.
+Before raising the proposal to `Implementable`, complete the design and executable test plan for L1 reuse, the layout cost model, Warp integration and G3, and agree the performance matrix, pinned baselines, metric and aggregation rule. The MetaX baseline remains TBD. Publication of G3 artifacts and completed acceptance results are requirements for `Implemented`. Pin FlagTree/FLIR and SDK dependencies together; a compiler-path or example merge does not qualify a new physical device.
 
 ## Packaging
 
@@ -69,21 +69,39 @@ Ascend's branch pins FLIR, whereas MetaX's current build registration does not p
 
 ## Test Plan
 
-Run from the matching FlagTree checkout using its installed backend wheel. Record device, SDK/driver, PyTorch/torch_npu or MACA environment, package location and source revisions. Use the scripts' independent references and numerical tolerances; report failures and skips separately. A skipped test or a fallback onto another device is not acceptance.
+Run from the matching FlagTree checkout using its installed backend wheel. Record device, SDK/driver, PyTorch/torch_npu or MACA environment, package location and source revisions. Use the supplied PyTorch references and numerical tolerances; report failures and skips separately. A skipped test or a fallback onto another device is not acceptance.
 
 ### T1 — Ascend Tensor View and vectorization (G1.1, G1.3)
 
 Use `triton_v3.5.x` containing the implementations listed in Related PRs:
 
 ```bash
-python3 -c 'import torch, torch_npu; assert torch.npu.is_available()'
-python3 test/CommonIR/Ascend/success_case/tensor_view/index_select.py
-python3 test/CommonIR/Ascend/success_case/tensor_view/paged_kv_block_gather.py
+python3 - <<'PY'
+import runpy
+import torch
+import torch_npu
+assert torch.npu.is_available()
+for script in (
+    "test/CommonIR/Ascend/success_case/tensor_view/index_select.py",
+    "test/CommonIR/Ascend/success_case/tensor_view/paged_kv_block_gather.py",
+):
+    runpy.run_path(script, run_name="__main__")
+PY
 python3 test/CommonIR/Ascend/mhc/test_mhc_pre_clamp_sinkhorn.py \
   --device npu --check
 ```
 
-**Expected:** the two view scripts print `Test Passed!` after their PyTorch comparisons. Index selection includes tail blocks, non-power-of-two widths and flattened trailing dimensions; paged gathering includes single-block and non-power-of-two head-dimension cases. MHC prints `[PASS] y=True post=True comb=True` and exits zero. Capture IR from a separate diagnostic run to establish the Tensor View/vectorization path; numerical agreement alone does not prove the optimization executed.
+**Expected:** the view scripts run in the process that initialized `torch_npu`, then print `Test Passed!` after their PyTorch comparisons. Index selection includes tail blocks, non-power-of-two widths and flattened trailing dimensions; paged gathering includes single-block and non-power-of-two head-dimension cases. MHC prints `[PASS] y=True post=True comb=True` and exits zero. Its matrix-multiplication stage uses `torch.mm`; this is a vectorization regression, not an all-FLIR MHC implementation.
+
+For a separate vectorization diagnostic run:
+
+```bash
+MLIR_ENABLE_DUMP=1 TRITON_ALWAYS_COMPILE=1 \
+  python3 test/CommonIR/Ascend/mhc/test_mhc_pre_clamp_sinkhorn.py \
+  --device npu --check 2> mhc-vectorization.mlir.log
+```
+
+Compare IR before lane-vectorization with IR before the following pass, checking that eligible operations were packed along a leading lane dimension. A registered pass or numerical agreement alone does not establish that the transformation occurred.
 
 Supporting view regressions:
 
@@ -115,7 +133,7 @@ python3 test/CommonIR/tle/11-kda_sigmoid_gate_update.py
 
 **Expected:** explicit-layout FP16 matmul cases pass against PyTorch. FlashAttention output and log-sum-exp checks pass for the supplied FP16/BF16, causal/non-causal, tail and unequal-length cases. All KDA accuracy rows must report `True`; `False` or `ERR` is failure even if the process exits zero.
 
-The matmul case uses explicit layouts, not `layout_tune`. Use FlashAttention for autotuning: run with an isolated cold cache, retain `commonir-candidates.json` and, when multiple candidates are timed, `commonir-autolayout.json`; repeat using the same cache and verify selection reuse and correctness. A single-candidate run proves no comparative search. Cost-model acceptance additionally needs the design/tests identified above.
+The matmul case uses explicit layouts, not `layout_tune`. FlashAttention is an autotuning candidate: run with an isolated cold cache, retain `commonir-candidates.json` and, when multiple candidates are timed, `commonir-autolayout.json`; repeat using the same cache and verify selection reuse and correctness. If only one candidate is generated, supply a multi-candidate case before accepting comparative tuning. Cost-model acceptance additionally needs the design/tests identified above.
 
 ### T3 — L1 reuse and Warp lowering (G1.2, G2.2)
 
@@ -131,7 +149,7 @@ The MetaX matmul candidate already provides a PyTorch comparison:
 python3 test/CommonIR/tle/09-maca-matmul_tn_1.py --benchmark
 ```
 
-It reports correctness, both latencies and speedup for its square FP16 cases. This is a candidate measurement recipe, not a decision that PyTorch is the MetaX release baseline.
+It reports correctness, both latencies and speedup for its square FP16 cases. Its current PyTorch call allocates the output while TLE reuses a preallocated output: align the allocation policy and timed work before using the comparison for release acceptance. PyTorch has not yet been agreed as the MetaX release baseline.
 
 ### T5 — Optimization knowledge (G3)
 
