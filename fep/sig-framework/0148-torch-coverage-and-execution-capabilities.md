@@ -4,171 +4,199 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TODO: @github-username
+**Owner:** @lvyufeng
 
 **SIG:** sig-framework
 
 **Target Version:** FlagOS 2.3
 
----
-
 ## Summary
 
-Extend Torch-FL with HF architecture coverage on seven domestic platforms, FlagGems C++ dispatch, low-bit dtype emulation in Beta and an FSDP2 optimization experiment. Each feature has a separate capability matrix and acceptance criteria.
-
-Repository: [Torch-FL](https://github.com/flagos-ai/Torch-FL).
+Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of the agreed Hugging Face Transformers architecture inventory on seven domestic platforms, FlagGems C++ dispatch with Hygon as the priority, low-bit dtype software emulation, and an FSDP2 optimization experiment. Each feature has its own platform scope and acceptance criteria, following the [FlagOS 2.3 framework roadmap](https://jwolpxeehx.feishu.cn/wiki/Czb9wFQbkicvm0kzxhXcBrKdnrf).
 
 ## Motivation
 
-[FEP-0088](0088-pytorch-plugin-fl-flagos-2.2-features.md) covers earlier Transformers/Diffusers inference and simple fine-tuning. Torch-FL also has C++ routing and FSDP2 support. This release expands tested coverage, specifies the C++ operator subset, adds bounded low-bit emulation and evaluates a selected FSDP2 optimization.
+[FEP-0088](0088-pytorch-plugin-fl-flagos-2.2-features.md) covers earlier Transformers/Diffusers inference and simple fine-tuning. This proposal expands architecture coverage, reduces operator dispatch overhead, qualifies low-precision execution and evaluates a selected FSDP2 optimization. Existing routes and tests provide a baseline; they do not establish completion of the new release scope.
 
 ### Goals
 
-- **G1 — HF coverage:** Validate each required architecture/platform row on MetaX, T-Head, Hygon, Ascend, Moore Threads, Enflame and Kunlunxin. Cover transfer, forward, backward/optimizer and generation where applicable.
-- **G2 — C++ dispatch:** Deliver the selected operator-overload/platform set and native artifacts. Verify routing, numerical/dtype/aliasing/mutation behavior and fallback; compare end-to-end performance with Python dispatch.
-- **G3 — Low-bit Beta:** Define formats and storage/compute semantics, implement the selected conversion/operator subset, and validate rounding, saturation, special values and serialization against independent references.
-- **G4 — FSDP2 Experimental:** Implement an opt-in optimization for Qwen3-30B on MetaX and Hygon. Preserve sharding, gradients and checkpoints; publish paired performance results and an adoption decision.
+- **G1 — HF coverage:** Complete every required architecture/platform row on MetaX, T-Head, Hygon, Ascend, Moore Threads, Enflame and Kunlunxin. Validate transfer, forward, backward/optimizer and generation where applicable.
+- **G2 — C++ dispatch:** Integrate the selected FlagGems C++ operator-overload/platform set, prioritizing Hygon. Deliver usable native artifacts, preserve operator semantics and fallback behavior, and measure end-to-end gains against Python dispatch.
+- **G3 — Low-bit emulation:** Release the agreed FP8/FP4 format, conversion and operator subset with explicit storage/compute semantics, correctness and performance results, and serialization checks.
+- **G4 — FSDP2 experiment:** Implement and evaluate an opt-in optimization for Qwen3-30B on MetaX and Hygon, informed by HyperParallel's design. Preserve sharding, gradients and checkpoint behavior; publish paired results and an adoption decision.
+
+The roadmap calls G3 “Beta” and G4 “Experimental”; these describe feature maturity, not additional FEP lifecycle states.
 
 ### Non-Goals
 
-Future HF versions outside the pinned inventory, seven-vendor C++ coverage, native low-bit acceleration, new-chip admission and FlagOS-Robo FSDP2 work.
+Future HF versions outside the pinned inventory, seven-vendor C++ coverage, general native low-bit acceleration, new-chip admission, embodied-workload enablement and PyTorch ecosystem admission. Those roadmap workstreams require separate scope and acceptance.
 
 ## Proposal
 
-### Feature 1: HF coverage
-
-Users consult a versioned architecture/platform table and run the corresponding tests. Results distinguish missing dependencies, invalid configurations, unsupported capabilities and backend failures.
-
-### Feature 2: C++ dispatch
-
-Users select a C++-enabled wheel and dispatch configuration. The build record lists available routes; diagnostics identify the active route or fallback.
-
-### Feature 3: Low-bit emulation
-
-Users opt into a supported dtype/operation combination. The API specifies storage and compute precision and rejects unsupported combinations.
-
-### Feature 4: FSDP2 optimization
-
-Users run the same training recipe with the optimization enabled or disabled. The baseline path remains available.
+Users continue targeting the `flagos` device through PyTorch. A versioned capability matrix identifies supported architectures, execution stages and any fallback. Users select a wheel/configuration containing the required C++ routes or low-precision implementation; diagnostics identify the path that actually ran. The FSDP2 experiment compares the same training recipe with the candidate optimization enabled and disabled, retaining the baseline path.
 
 ## Design Details
 
-### HF inventory and tests
+### G1 — Architecture inventory and execution modes
 
-Pin the Transformers revision and architecture inventory. The existing inventory has 511 named Transformers entries; reconcile it with that revision before testing. Fix applicability rules in advance. A failed required case remains in the denominator. Diffusers, if included, requires a separate inventory.
+Freeze the Transformers version and reconcile its official test inventory with the [chip adaptation table](https://jwolpxeehx.feishu.cn/wiki/EnckwVHbfixDcAkllaZcRlMgnMf). The table contains 511 named architecture entries; this is an inventory snapshot, not a pass count or an immutable denominator. The corresponding device candidates are MetaX C550, T-Head ZW810E, Hygon BW1000, Ascend 910C, Moore Threads S5000, Enflame S60 and Kunlunxin P800. Exact release configurations remain to be selected.
 
-Run architectures in isolated processes. Combine the existing probe with version-matched official tests and full-size reference workloads. Record transfer, forward, backward/update and generation results separately. Tiny-model success does not establish full-size memory capacity.
+Define applicability before execution, including architectures without generation or training support. A failed required row remains incomplete; missing dependencies, invalid configurations and unexecuted tests must not shrink the required scope. Diffusers requires a separate inventory if included.
 
-### C++ dispatch
+Use isolated architecture probes and version-matched official tests, followed by representative full-size workloads. Report transfer, forward, backward/update and generation separately. Tiny configurations do not establish full-size model capacity; CPU fallback may preserve correctness but does not establish accelerator-native execution or performance. `torch.compile` coverage is separate from eager coverage.
 
-Define routes at ATen-overload granularity. Pin PyTorch/C++ ABI, compiler and kernel libraries. Preserve existing routes outside the selected subset. Read the wheel's `KERNELS` record and verify runtime routing. Compare Python and C++ wrappers with the same kernels, model and runtime.
+### G2 — C++ dispatch and native artifacts
 
-### Low-bit emulation
+Define the delivered set at ATen-overload granularity, including supported dtype, layout, out/in-place behavior and fallback. The existing wrapper implementation calls FlagGems `liboperators.so`; availability depends on both the compiled kernel set and the active route configuration. A route name alone is insufficient evidence.
 
-Separate storage representation from compute dtype. Specify scale metadata, operations that materialize higher precision, backward support and serialization version. Disabling emulation preserves ordinary dtype behavior.
+Hygon is the roadmap priority, but the current platform table pins `FLAGOS_BUILD_FLAGGEMS_CPP=OFF` because a DTK-compatible `liboperators.so` is absent. Hygon therefore still needs the dependency, build/route integration and device acceptance. MetaX permits an explicitly enabled build with a matching MACA library.
 
-### FSDP2 optimization
+Torch-FL also has a separate Native Host path, selected by `FLAGOS_BUILD_NATIVE_HOST`. Compiling FlagGems host code through that path does not by itself complete the `liboperators.so` wrapper deliverable. Any proposed replacement must explicitly reconcile G2's design and acceptance scope.
 
-Profile the baseline before selecting changes to sharding, collective scheduling or memory lifetime. Fix the model revision, data, precision, global batch, topology and communication backend. Compare steady-state step time, tokens/s and peak memory, and verify gradients, loss and checkpoint resume. Set the performance criterion before the paired experiment.
+### G3 — Software low precision
 
-**Dependencies:** FlagGems; FlagTree for required compilation paths; FlagCX if the FSDP2 change affects communication. Existing compile coverage differs by platform and does not establish full HF compile support.
+The current Hygon/MetaX `soft_lowp` path provides FP8 and packed FP4 matrix-operation foundations. The newer `_scaled_mm`/`_scaled_mm.out` implementation supports two rank-2 `float8_e4m3fn` operands with one device FP32 scale per operand, and FP8 E4M3FN, FP16, BF16 or FP32 output. A length-N bias is supported for matching FP16/BF16 output; rowwise scales, `scale_result`, fast accumulation and other scaled-GEMM input formats are rejected on this path. It uses the FlagTree/Triton TLE launch bridge.
 
-**Open decisions:** HF revisions, inventory and applicability rules; C++ overload/platform list; low-bit formats, API and backward scope; exact Qwen3-30B checkpoint; FSDP2 strategy/topology; per-feature quality and performance limits.
+Freeze a per-format/operator/platform contract covering packed storage, conversion, accumulation, output dtype, rounding/saturation, special values, aliasing and serialization. The scaled-GEMM recipe is narrower than the general FP8/FP4 matrix path; neither establishes arbitrary low-bit workloads or backward support. Record device execution and temporary-memory use, and preserve ordinary dtype behavior. Broader platform coverage and backward/serialization details remain pending.
+
+### G4 — FSDP2 experiment
+
+Profile the baseline before selecting changes to sharding, collective scheduling or memory lifetime. Fix the exact Qwen3-30B checkpoint, data, precision, global batch, topology and communication backend. Compare steady-state step time, tokens/s and peak memory alongside gradients, loss and checkpoint resume. The roadmap's cited external “2x” result is motivation, not a Torch-FL performance promise.
+
+Existing MetaX FSDP2 feature tests and the Qwen3-0.6B comparison are baseline evidence. They do not validate the Qwen3-30B optimization or the Hygon configuration.
+
+**Dependencies and pending decisions:** pin Torch-FL, PyTorch/native ABI, FlagGems, FlagTree and any required FlagCX/runtime artifacts. Confirm the HF version/inventory, C++ overload list and Hygon dependency, low-bit format/operator/platform matrix, FSDP2 strategy/model/topology, and workload-specific quality/performance limits. Historical measurements in the adaptation table require matching source and environment evidence before release use.
 
 ## Packaging
 
-**Supported vendors:** HF: MetaX C550, T-Head ZW810E, Hygon BW1000, Ascend 910C, Moore Threads S5000, Enflame S60 and Kunlunxin P800 are the device candidates. C++ and low-bit subsets are pending. FSDP2 targets MetaX and Hygon; device/topology pending.
+**Wheel:** build per-platform Torch-FL wheels in the prepared vendor environment, following the [build workflow](https://github.com/flagos-ai/Torch-FL/blob/main/.github/workflows/build-wheel-common.yml) and [installation guide](https://github.com/flagos-ai/Torch-FL/blob/main/docs/getting-started/installation.md). Current main targets the PyTorch 2.10 minor line; record the exact ABI and dependency combination rather than assuming cross-minor compatibility.
 
-**Can this feature be packaged as a wheel (`.whl`)?** Yes.
+From the Torch-FL root, after selecting the vendor SDK and pinned dependencies:
 
-Build per-platform wheels with `python -m build --wheel --no-isolation`, following `.github/workflows/build-wheel-common.yml` in the prepared vendor environment. For supported C++ platforms, use `FLAGOS_BUILD_FLAGGEMS_CPP=ON python -m build --wheel --no-isolation` and include the matching native library and ABI settings. The generated build record must list the C++ route.
+```bash
+FEP_VENDOR=metax  # select the vendor of this build environment
+FLAGOS_ACCELERATOR="$FEP_VENDOR" python -m build --wheel --no-isolation
+```
 
-Package HF version locks and the architecture inventory, low-bit format specifications/examples, and paired FSDP2 configurations. Version any changed communication artifact separately.
+For the existing MetaX C++ option, use a separate clean build tree with a compatible MACA FlagGems CMake package/library:
 
-**Build record:** Pin Python/PyTorch, framework, operator/compiler libraries, SDK/driver and native ABI as applicable. Record source revisions, build configuration and artifact digest.
+```bash
+FLAGOS_ACCELERATOR=metax FLAGOS_BUILD_FLAGGEMS_CPP=ON \
+FLAGOS_BUILD_NATIVE_HOST=OFF \
+python -m build --wheel --no-isolation
+```
 
-At Feature Freeze, provide the module rc0 branch and tag with matching tag, manifest and package-metadata versions.
+The second command is not currently supported for Hygon. Its packaging recipe must accompany the missing C++ integration. Record the wheel's `KERNELS`, `NATIVE_HOSTS`, route configuration, native-library dependencies and artifact hashes. Low-bit support must be declared by format/operator and build; FSDP2 delivery includes reproducible baseline/candidate configurations. Keep release tags, manifests and package versions consistent with the release process.
 
 ## Test Plan
 
-Tests marked Proposed remain to be implemented. Run each case against the specified artifact and matrix configuration, and retain its command and results. Set `FEP_ARCH` to the Transformers model-type key in the inventory and `FEP_REPORT` to a distinct JSON output path for each architecture/platform run.
+Use tests from the source revision matching the installed wheel. For installed-wheel acceptance, stage the tests, benchmarks, scripts and pytest configuration/support files in a validation directory without the source `torch_fl/` package; run the commands below there. Keep the source checkout off `PYTHONPATH` and exclude editable installs. Retain exact commands, imported package paths, environment/artifact identities and raw per-case results. All required cases must execute and pass; collected tests, route counts, skipped cases and overall runner summaries alone do not establish acceptance.
 
-### Feature 1 / G1: Existing inventory command
+### T1 — Install and identify the feature configuration (G1–G4)
 
-```bash
-python tests/manual/transformers_model_probe.py --list-models
-```
-
-**Expected result:** The output matches the pinned Transformers revision and is reconciled with the architecture inventory.
-
-### Feature 1 / G1: Existing probe, repeated per approved architecture/platform
+In an isolated vendor environment, with `FEP_WHEEL` set to the artifact path:
 
 ```bash
-TORCH_DEVICE_BACKEND_AUTOLOAD=0 python tests/manual/transformers_model_probe.py --model "$FEP_ARCH" --device flagos --out "$FEP_REPORT"
+python scripts/tools/torch-fl-preflight --wheel "$FEP_WHEEL" --check-build-env
+python -m pip install --no-deps "$FEP_WHEEL"
+python - <<'PYTEST'
+import torch_fl
+import torch
+from torch_fl._platform import build_info
+print(torch_fl.__file__)
+print(build_info())
+x = torch.arange(8, dtype=torch.float32, device="flagos:0")
+torch.testing.assert_close((x + 1).cpu(), torch.arange(8, dtype=torch.float32) + 1)
+PYTEST
 ```
 
-**Expected result:** Applicable probe stages pass against the CPU reference; reports identify the active device, routes and environment.
+**Pass:** preflight accepts the intended environment, the imported package resolves to the installed artifact and identifies the expected vendor/kernel sets, and the smoke computation is correct. Separately verify that each feature's required route/capability exists before running T2–T5. Imports and this smoke computation alone do not prove feature execution.
 
-### Feature 1 / G1: Proposed acceptance driver wrapping the existing official HF runner
+### T2 — Exercise each required HF architecture (G1)
+
+Set `FEP_HF_VERSION` to the pinned installed Transformers version, `FEP_ARCH` to its model-type key and `FEP_REPORT` to a unique report prefix. In the environment containing its official test dependencies:
 
 ```bash
-python tests/acceptance_flagos23/evaluate_hf_architectures.py --matrix acceptance/flagos23/hf-architectures.yaml
+python tests/manual/transformers_hf_tests.py --list-models
+TORCH_DEVICE_BACKEND_AUTOLOAD=0 \
+python tests/manual/transformers_model_probe.py \
+  --transformers-version "$FEP_HF_VERSION" --model "$FEP_ARCH" \
+  --device flagos --out "${FEP_REPORT}-probe.json"
+TORCH_DEVICE_BACKEND_AUTOLOAD=0 \
+python tests/manual/transformers_hf_tests.py \
+  --transformers-version "$FEP_HF_VERSION" --model "$FEP_ARCH" \
+  --out "${FEP_REPORT}-official.json"
 ```
 
-**Expected result:** Every required architecture/platform row runs version-matched official tests and required workload checks. Missing or skipped required rows prevent a complete-coverage claim.
+**Pass:** reconcile listed architectures with the frozen inventory; each required stage/test actually passes on each required platform using the runner's version-matched references and tolerances. Inspect per-stage and per-test records: probe `PASS` can include `UNSUPPORTED` or absent stages; official-test `PASS` can include skips/xfails, and collect-only mode is not execution. Only predeclared inapplicable cases may be excluded. Preserve fallback attribution; add workload-specific full-size tests and their commands before claiming complete coverage.
 
-### Feature 2 / G2: Existing operator tests
+### T3 — Verify C++ routing, semantics and performance (G2)
+
+On a C++-enabled wheel, use a reviewed route configuration (`FEP_CPP_CONF`) selecting the intended C++ overloads:
 
 ```bash
-python -m pytest tests/integration/ops/ -m "flaggems_cpp and main_ops" -v
+FLAGOS_BACKEND_CONFIG="$FEP_CPP_CONF" \
+python -m pytest -q tests/integration/ops/test_flaggems_cpp_dispatch.py
 ```
 
-**Expected result:** Required C++ cases are collected and pass; a wheel that causes them all to skip fails the C++ acceptance goal.
+**Pass:** the build record contains `flaggems_cpp`, every selected test executes, dispatch logs identify the C++ path, and numerical results match the test references. The existing suite covers a small subset; extend it to every declared overload's dtype/layout, mutation/alias and fallback contract. Required tests skipped because the native library is absent fail G2 acceptance.
 
-### Feature 2 / G2: Proposed acceptance test extending coverage beyond the smoke subset
+Compare a fixed representative model under Python and C++ routing with the same kernels, inputs, dependencies and precision. Verify correctness and routes before timing; measure synchronized end-to-end latency/throughput with logging disabled and compilation/warmup separated. Model/configuration commands and performance gates remain TBD. Operator microbenchmarks or Native Host timings cannot replace this comparison.
+
+### T4 — Validate low-bit semantics and measured execution (G3)
+
+On each declared low-bit build, first require the actual software scaled-GEMM capability:
 
 ```bash
-python -m pytest tests/acceptance_flagos23/test_cpp_route_contract.py -v
+python - <<'PYTEST'
+import torch_fl
+import torch
+capability = getattr(torch.ops.flagos, "_has_software_scaled_mm", None)
+assert capability is not None and capability()
+PYTEST
+python -m pytest -q tests/integration/common/test_soft_lowp_scaled_mm.py \
+  tests/integration/ops/test_soft_lowp_gate_dispatch.py
 ```
 
-**Expected result:** All declared overloads, including out/in-place variants where supported, use the intended C++ route and preserve the API contract.
+**Pass:** the declared paths execute on the device, numerical/packed-byte references and output aliasing rules hold, and unsupported requests fail explicitly. Some common tests pass by verifying rejection on an unsupported platform; that branch is not evidence of low-bit execution. Retain strict-routing checks, inspect case applicability, and supplement shape/dtype-only smoke checks with value tests for every required format/operator. Backward and serialization commands remain TBD with their contracts.
 
-### Feature 2 / G2: Proposed paired benchmark driver
+The existing scaled-GEMM benchmark provides native-reference capture and per-shape performance checks. Run the reference in a stock NVIDIA environment with native FP8, and the candidate in the selected Torch-FL environment:
 
 ```bash
-python tests/acceptance_flagos23/evaluate_cpp_dispatch.py --matrix acceptance/flagos23/cpp-dispatch.yaml
+python benchmarks/soft_lowp_scaled_mm.py capture --backend nvidia \
+  --output reference.pt --workload-precision
+python benchmarks/soft_lowp_scaled_mm.py capture --backend flagos \
+  --output candidate.pt --workload-precision --benchmark --repeats 101
+python benchmarks/soft_lowp_scaled_mm.py compare \
+  --reference reference.pt --candidate candidate.pt
 ```
 
-**Expected result:** Numerically valid paired runs report model latency/throughput and routing evidence; accepted gains and regression limits use the frozen workload-specific gates.
+**Pass/evidence:** save all numerical differences and performance rows. The benchmark enforces `BF16 latency / software FP8 latency >= 0.70` independently at `(M,K,N)=(1,4096,4096)` and `(128,4096,4096)`; this existing benchmark gate is not a universal model speedup target. Its comparison exits nonzero for any bitwise mismatch, including general random inputs. A failed comparison must not be reported as passed: agreed quality limits for non-exact workloads and additional release cases remain pending.
 
-### Feature 3 / G3: Proposed acceptance test
+### T5 — Validate the FSDP2 baseline and candidate (G4)
+
+A supporting MetaX baseline check, in its documented four-device environment:
 
 ```bash
-python -m pytest tests/acceptance_flagos23/test_low_bit_emulation.py -v
+python tests/manual/metax/test_fsdp2_features_metax.py --world-size 4
 ```
 
-**Expected result:** Encode/decode, rounding boundaries, saturation and declared special values match the chosen reference; supported operators satisfy the stated numerical semantics.
+**Pass:** its sharding, mixed-precision, optimizer, gradient, state-dict, offload and mesh assertions pass. The retained [Qwen3 comparison](https://github.com/flagos-ai/Torch-FL/blob/main/tests/manual/metax/test_qwen3_fsdp2_metax.py) additionally compares a 0.6B training workload with native vendor Torch; it is not the required optimization experiment.
 
-### Feature 3 / G3: Proposed acceptance test
+For the selected Qwen3-30B configuration on both MetaX and Hygon, run the same initialized weights and batches with the optimization off/on. Require matching sharding/gradient/checkpoint semantics and loss behavior, then compare steady-state step time, tokens/s and peak memory under the agreed criteria. Verify checkpoint resume and restoration of the baseline path. Candidate switches, launch commands and performance limits remain TBD; retain G4 as an experiment until results support an adoption decision.
 
-```bash
-python -m pytest tests/acceptance_flagos23/test_low_bit_serialization.py -v
-```
+### Release acceptance
 
-**Expected result:** Metadata and tensor semantics survive round trips; incompatible formats and undeclared operations fail explicitly. Ordinary dtype regression cases still pass.
+Complete the frozen G1 inventory, the declared G2/G3 capability matrices and their passing installed-wheel tests. Document the G4 experiment and decision without converting an external result into a promised gain. Existing deployments must retain the relevant ordinary-dtype/model/distributed regressions; compare upgrades on matched configurations and verify recovery of the previous working environment. Missing mandatory evidence or a changed scope must be explicit in the tracking issue.
 
-### Feature 4 / G4: Proposed acceptance test
+## Related PRs
 
-```bash
-python -m pytest tests/acceptance_flagos23/test_fsdp2_optimization_contract.py -v
-```
+Merge state tracks code or test infrastructure, not FlagOS 2.3 acceptance. All PRs below target Torch-FL `main`.
 
-**Expected result:** The declared strategy preserves sharding, gradient and checkpoint semantics; disabling it restores the baseline path.
-
-### Feature 4 / G4: Proposed distributed acceptance driver
-
-```bash
-python tests/acceptance_flagos23/evaluate_fsdp2.py --matrix acceptance/flagos23/fsdp2-qwen3-30b.yaml
-```
-
-**Expected result:** Both vendor runs report correctness, step time, tokens/s and peak memory against the baseline, with an adoption decision against the agreed criterion.
+| Goals | Implementation / supporting evidence | Acceptance |
+|---|---|---|
+| G1 | [#236](https://github.com/flagos-ai/Torch-FL/pull/236), merged: official Transformers per-architecture test harness. | T1/T2 and the full seven-platform inventory remain pending. |
+| G2 | [#31](https://github.com/flagos-ai/Torch-FL/pull/31), merged: initial C++ wrappers/tests; [#56](https://github.com/flagos-ai/Torch-FL/pull/56), merged: MetaX integration baseline. Historical switches/routes have since changed; use current build records/configuration. | T1/T3; Hygon dependency/integration PRs and end-to-end acceptance pending. |
+| G3 | [#219](https://github.com/flagos-ai/Torch-FL/pull/219), merged: shared MetaX/Hygon software FP8/FP4 foundation; [#945](https://github.com/flagos-ai/Torch-FL/pull/945), merged: E4M3FN scaled GEMM and packed-FP4 RHS correction. | T1/T4; complete format/platform matrix and release quality evidence pending. |
+| G3 | [#1026](https://github.com/flagos-ai/Torch-FL/pull/1026), open: BW1000-specific FP8 launch path and qualification in Hygon CI. | Proposed implementation/validation work; not merged support or an acceptance result. |
+| G4 | [#62](https://github.com/flagos-ai/Torch-FL/pull/62), merged: MetaX FSDP2 fixes and 0.6B baseline tests. Qwen3-30B optimization PRs: TBD. | T5 on both target vendors remains pending. |
