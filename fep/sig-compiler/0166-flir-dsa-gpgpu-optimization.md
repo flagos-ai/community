@@ -14,88 +14,142 @@
 
 Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://github.com/flagos-ai/flir) with Tensor View, L1 reuse and vectorization on Ascend, and layout optimization and Warp lowering on MetaX. Improve key-operator performance and publish optimization templates, Skills and instruction benchmarks for AI for FlagOS.
 
-## Goals
+## Motivation
 
-| Goal | Deliverable |
+[FEP-0095](0095-flagtree-common-ir.md) established an Ascend CommonIR proof of concept. Operator authors now need better irregular-access, data-reuse and vectorization support on Ascend, and a usable CommonIR layout and lowering path on MetaX. Reproducible examples and optimization knowledge should make these capabilities usable by developers and AI for FlagOS.
+
+### Goals
+
+- **G1 — Ascend:** deliver Tensor View, L1 reuse/on-chip memory management and instruction vectorization, with correct operator execution and at least 30% performance improvement on the selected key operators against the current FlagGems implementation.
+- **G2 — MetaX:** deliver CommonIR adaptation, layout inference/optimization, a layout cost model and Tile Op → Warp Op → TTGIR lowering, with correct operator execution and at least 30% performance improvement on the selected key operators.
+- **G3 — Optimization knowledge:** publish runnable optimization templates and Skills for Ascend and MetaX, plus an instruction-level benchmark knowledge base for MetaX.
+
+The [FlagOS 2.3 operator/compiler roadmap and comments](https://jwolpxeehx.feishu.cn/docx/HwHNdMsfCoAXoRxmeNzcNZZQnMe) select MetaX as the domestic GPGPU target and prioritize Ascend 950 performance and GLM5.3 key operators, with CANN 9.1 as the planned environment. The exact device/software combinations and operator matrix require confirmation.
+
+### Non-Goals
+
+Ascend communication-library integration and tile-level communication-compute fusion are excluded from this FEP's 2.3 scope by the roadmap comments. This proposal does not extend its performance target to every operator or to end-to-end model execution.
+
+## Proposal
+
+| Function | Operator-author capability |
 |---|---|
-| G1 — Ascend | Support Tensor View for irregular memory access; add L1 data reuse and on-chip memory management; improve instruction vectorization. |
-| G2 — MetaX | Adapt the CommonIR path to MetaX; improve layout inference and optimization, including layout evaluation using swizzling, layout-conversion and memory-coalescing costs; complete Tile Op → Warp Op → TTGIR lowering. Layout evaluation and Warp integration remain to be completed. |
-| G3 — Optimization knowledge | Publish performance optimization templates and Skills for Ascend and MetaX, and an instruction-level benchmark knowledge base for MetaX. |
+| G1.1 — Tensor View | Express partitioned, strided and gather/scatter access with views and tile loads/stores, including the supported boundary cases. |
+| G1.2 — Memory reuse | Reuse L1 data and manage on-chip storage to reduce memory overhead. |
+| G1.3 — Vectorization | Compile eligible lane-wise operations into vectorized execution while preserving numerical results. |
+| G2.1 — Layouts | Run CommonIR operators on MetaX; specify layouts, infer compatible layouts and opt into MMA layout autotuning. Evaluate layouts using swizzling, layout-conversion and memory-coalescing costs. |
+| G2.2 — Warp lowering | Compile supported tile operations through Warp IR to TTGIR for fine-grained optimization. |
+| G3 — Knowledge | Reuse documented templates/Skills and reproduce MetaX instruction measurements with their stated environments. |
 
-Target at least 30% performance improvement on selected key operators on Ascend and MetaX. Use the current FlagGems implementation as the Ascend baseline; the MetaX baseline remains to be confirmed. Prioritize Ascend 950 performance and GLM5.3 key operators, with CANN 9.1 as the planned environment.
+## Design Details
+
+On Ascend, TLE view constructors and `tile_load`/`tile_store` preserve access structure in TensorView/CommonIR before backend lowering to HIVM. The lane-vectorization pass is part of the TTIR pipeline. The L1-reuse policy, buffer-lifetime rules and operator demonstration remain TBD; existing L1 buffers alone do not establish this increment.
+
+On MetaX, the shared CommonIR conversion provides the base path. The proposed `tle.gpu.set_layout` and `@triton.layout_tune()` integration uses FLIR layout hints and backend rules; candidate layouts are compiled, benchmarked and cached. This measured search does not by itself complete the roadmap's layout cost model. Warp IR also needs a MetaX integration case demonstrating both lowering stages.
+
+Before raising the proposal to `Implementable`, resolve: the L1 design and test; layout cost-model coverage and tests; the integrated Warp test; published G3 artifacts/commands; and the performance matrix, pinned baselines, metric and aggregation rule. The MetaX baseline remains TBD. Pin FlagTree/FLIR and SDK dependencies together; a compiler-path or example merge does not qualify a new physical device.
 
 ## Packaging
 
-Ship the compiler changes in the corresponding FlagTree wheel, with matching FLIR dependencies. Publish examples, instruction benchmarks, templates and Skills with their source and environment requirements.
+**Supported vendors:** Ascend and MetaX. Ship compiler changes in the corresponding FlagTree wheel; publish examples, instruction benchmarks, templates and Skills with source and environment requirements. Use the [Ascend](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-ascend) or [MetaX](https://github.com/flagos-ai/FlagTree/wiki/User-manual-for-metax) build prerequisites.
 
-Build from the FlagTree repository root in the backend's documented SDK environment. Ascend uses `triton_v3.5.x`; MetaX uses `main` with the CommonIR integration changes:
+Build from separate backend checkouts: Ascend uses `triton_v3.5.x`; MetaX uses `main`. For the pending MetaX layout features, use an integration checkout containing FlagTree #1834 and a matching FLIR #79 checkout in `third_party/flir`; an unmodified `main` build supplies only the base CommonIR path. Record both source SHAs and the vendor compiler/runtime versions.
 
 ```bash
 # Ascend
 FLAGTREE_BACKEND=ascend python3 -m pip wheel . \
   --no-deps --no-build-isolation --wheel-dir dist
 
-# MetaX
+# MetaX integration checkout
 FLAGTREE_BACKEND=metax FLAGTREE_COMMON_IR=1 python3 -m pip wheel . \
   --no-deps --no-build-isolation --wheel-dir dist
 ```
 
+Ascend's branch pins FLIR, whereas MetaX's current build registration does not pin it. Release packaging must record and reproduce the resolved FLIR revision, including an existing dependency checkout reused by the build.
+
 ## Test Plan
 
-Run the tests from the matching FlagTree checkout with its backend-specific installation. Record the device model, SDK/driver, PyTorch version and FlagTree/FLIR revisions. Each case records its shape, dtype, numerical reference and tolerance. Report failures and skips separately.
+Run from the matching FlagTree checkout using its installed backend wheel. Record device, SDK/driver, PyTorch/torch_npu or MACA environment, package location and source revisions. Use the scripts' independent references and numerical tolerances; report failures and skips separately. A skipped test or a fallback onto another device is not acceptance.
 
-### G1: Ascend
+### T1 — Ascend Tensor View and vectorization (G1.1, G1.3)
 
-**Tensor View:** In the integration checkout for [#1483](https://github.com/flagos-ai/FlagTree/pull/1483) (not yet merged), with its listed FlagTree/FLIR dependencies, run:
+Use `triton_v3.5.x` containing the implementations listed in Related PRs:
 
 ```bash
+python3 -c 'import torch, torch_npu; assert torch.npu.is_available()'
 python3 test/CommonIR/Ascend/success_case/tensor_view/index_select.py
 python3 test/CommonIR/Ascend/success_case/tensor_view/paged_kv_block_gather.py
-```
-
-**Check:** Compare index selection and paged-KV block gathering with the scripts' PyTorch references. The index-selection cases include partial tail blocks and non-power-of-two row widths.
-
-**Instruction vectorization:** Run the MHC regression included in [#1306](https://github.com/flagos-ai/FlagTree/pull/1306) on the Ascend build:
-
-```bash
 python3 test/CommonIR/Ascend/mhc/test_mhc_pre_clamp_sinkhorn.py \
   --device npu --check
 ```
 
-**Check:** Verify `y`, `post_out` and `comb_frag` against the script's reference using its numerical tolerances.
+**Expected:** the two view scripts print `Test Passed!` after their PyTorch comparisons. Index selection includes tail blocks, non-power-of-two widths and flattened trailing dimensions; paged gathering includes single-block and non-power-of-two head-dimension cases. MHC prints `[PASS] y=True post=True comb=True` and exits zero. Capture IR from a separate diagnostic run to establish the Tensor View/vectorization path; numerical agreement alone does not prove the optimization executed.
 
-**L1 reuse and on-chip memory management:** Supply the missing operator case and command with the implementation. Identify the L1 reuse path exercised by the case and compare the operator output with its reference.
+Supporting view regressions:
 
-### G2: MetaX
+```bash
+python3 -m pytest -q test/CommonIR/Ascend/dsl_extension
+```
 
-**CommonIR and layout optimization:** Use an integration build containing [#1471](https://github.com/flagos-ai/FlagTree/pull/1471) and [FLIR #79](https://github.com/flagos-ai/flir/pull/79), both under review. Build with `FLAGTREE_COMMON_IR=1` and install SciPy >= 1.12, then run:
+These cases do not replace the agreed key-operator matrix or establish Ascend 950 acceptance from 910B/910C results.
+
+### T2 — MetaX CommonIR and layouts (G2.1)
+
+First verify the installed base path on MetaX:
+
+```bash
+export FLAGTREE_COMMON_IR=1
+python3 -c 'import triton; from triton._common_ir import ENABLED; assert ENABLED; assert triton.runtime.driver.active.get_current_target().backend == "maca"'
+python3 test/CommonIR/native_matmul_gpu.py --dump-tileir --dump-ttir
+```
+
+**Expected:** both IR checks pass, the lowered dump contains local-memory operations without residual tile-buffer operations, and the device comparison prints `[check] native_matmul_gpu precision PASS`. Invoke this file as a script: it has no pytest test functions.
+
+On the MetaX integration build described in Packaging:
 
 ```bash
 python3 -m pytest -q test/CommonIR/tle/09-maca-matmul_tn_1.py
+python3 -m pytest -q test/CommonIR/tle/10-maca-flash-fwd-fused-single-kernel.py
 python3 test/CommonIR/tle/11-kda_sigmoid_gate_update.py
 ```
 
-**Check:** Compare the FP16 matrix-multiplication cases using layout autotuning with PyTorch. Check the explicit-layout KDA example against its reference; any reported `False` or `ERR` is a failure even if the process exits successfully. Add cases covering the layout-evaluation model and resulting operator outputs with that implementation.
+**Expected:** explicit-layout FP16 matmul cases pass against PyTorch. FlashAttention output and log-sum-exp checks pass for the supplied FP16/BF16, causal/non-causal, tail and unequal-length cases. All KDA accuracy rows must report `True`; `False` or `ERR` is failure even if the process exits zero.
 
-**Warp lowering:** Complete the MetaX integration case and command for [FLIR #81](https://github.com/flagos-ai/flir/pull/81). Verify that the case compiles through Tile Op → Warp Op → TTGIR and that its device output matches the reference. The integrated case is still pending.
+The matmul case uses explicit layouts, not `layout_tune`. Use FlashAttention for autotuning: run with an isolated cold cache, retain `commonir-candidates.json` and, when multiple candidates are timed, `commonir-autolayout.json`; repeat using the same cache and verify selection reuse and correctness. A single-candidate run proves no comparative search. Cost-model acceptance additionally needs the design/tests identified above.
 
-### G1–G2: key-operator performance
+### T3 — L1 reuse and Warp lowering (G1.2, G2.2)
 
-Confirm the operator lists, shapes/dtypes, device configurations and performance assessment criteria with the Owner before testing. Pin the current FlagGems baseline for Ascend and the agreed reference for MetaX, recording the implementations actually executed.
+Supply executable operator cases with the pending integration. For L1 reuse, show the intended reuse/lifetime behavior and on-chip storage effect, with correct results against an independent reference. For Warp lowering, retain IR demonstrating Tile Op → Warp Op → TTGIR and verify the MetaX device output. Generic CommonIR→TTGIR success does not cover the Warp stage.
 
-Run correctness and benchmark commands supplied with the selected operators. Match the device, inputs, dtype, runtime environment and timing method. Report both latencies and speedup as `reference latency / optimized latency` per case. Assess the 30% target using the agreed criteria across cases.
+### T4 — Key-operator performance (G1, G2)
 
-### G3: optimization knowledge
+Confirm the matrix and assessment criteria with the Owner before testing. Pin the current FlagGems reference for Ascend and the agreed reference for MetaX. Run each selected operator's correctness and benchmark commands with matched hardware, inputs, dtype and runtime; record the implementations actually executed. Separate compilation/tuning from steady-state timing, and remove diagnostic overhead. Report both latencies and `reference latency / optimized latency`; apply the 30% target using the agreed metric and aggregation rule.
 
-Run the examples accompanying the Ascend and MetaX optimization templates and Skills, and the MetaX instruction benchmarks, using their documented commands and environments. Supply these artifacts and commands before acceptance.
+The MetaX matmul candidate already provides a PyTorch comparison:
 
-**Check:** Verify example outputs against their supplied references. Record instruction-benchmark measurements with the source revision and hardware/software versions for the knowledge base.
+```bash
+python3 test/CommonIR/tle/09-maca-matmul_tn_1.py --benchmark
+```
+
+It reports correctness, both latencies and speedup for its square FP16 cases. This is a candidate measurement recipe, not a decision that PyTorch is the MetaX release baseline.
+
+### T5 — Optimization knowledge (G3)
+
+Run the published templates/Skills examples against their supplied references and reproduce the MetaX instruction benchmarks using documented commands. Retain measured results, source revisions and hardware/software versions. Artifact locations and commands must be supplied before acceptance.
+
+**Release acceptance:** all required functions must be implemented, packaged and pass their agreed tests; performance and G3 evidence must be complete. Resolve the listed TBDs before `Implementable`, and record execution evidence and acceptance decisions in the post-merge tracking issue before `Implemented`.
 
 ## Related PRs
 
-- Baseline: [FEP-0095](https://github.com/flagos-ai/community/blob/main/fep/sig-compiler/0095-flagtree-common-ir.md), [FlagTree #974](https://github.com/flagos-ai/FlagTree/pull/974).
-- [x] [FlagTree #1426](https://github.com/flagos-ai/FlagTree/pull/1426) and [FLIR #83](https://github.com/flagos-ai/flir/pull/83) — Ascend Tensor View access and lowering.
-- [x] [FlagTree #1306](https://github.com/flagos-ai/FlagTree/pull/1306) and [FLIR #76](https://github.com/flagos-ai/flir/pull/76) — Lane vectorization.
-- [ ] [FlagTree #1483](https://github.com/flagos-ai/FlagTree/pull/1483) — Tensor View examples; dependencies [#1480](https://github.com/flagos-ai/FlagTree/pull/1480), [#1482](https://github.com/flagos-ai/FlagTree/pull/1482) and [FLIR #87](https://github.com/flagos-ai/flir/pull/87).
-- [ ] [FlagTree #1471](https://github.com/flagos-ai/FlagTree/pull/1471) and [FLIR #79](https://github.com/flagos-ai/flir/pull/79) — MetaX layouts and layout autotuning.
-- [ ] [FLIR #81](https://github.com/flagos-ai/flir/pull/81) — Warp IR infrastructure and conversion work.
+Checked items indicate merged code, not acceptance. Ascend FlagTree PRs target `triton_v3.5.x`; MetaX FlagTree PRs and FLIR PRs target `main`.
+
+- [x] Baseline — [FlagTree #974](https://github.com/flagos-ai/FlagTree/pull/974): Ascend CommonIR PoC.
+- [x] G1.1 — [FlagTree #1426](https://github.com/flagos-ai/FlagTree/pull/1426), [FLIR #83](https://github.com/flagos-ai/flir/pull/83): Tensor View access/lowering.
+- [x] G1.1 — [FlagTree #1483](https://github.com/flagos-ai/FlagTree/pull/1483), [FLIR #87](https://github.com/flagos-ai/flir/pull/87): operator examples and bounds-check support. #1483 includes the changes from still-open [#1480](https://github.com/flagos-ai/FlagTree/pull/1480) and [#1482](https://github.com/flagos-ai/FlagTree/pull/1482).
+- [x] G1.1 prerequisite — [FlagTree #1740](https://github.com/flagos-ai/FlagTree/pull/1740): MLIR bytecode v4 for cross-CANN reader compatibility.
+- [ ] G1.1 — [FlagTree #1814](https://github.com/flagos-ai/FlagTree/pull/1814): additional Tensor View examples; open.
+- [x] G1.3 — [FlagTree #1306](https://github.com/flagos-ai/FlagTree/pull/1306), [FLIR #76](https://github.com/flagos-ai/flir/pull/76): lane vectorization and MHC regression.
+- [x] G2.1 base/prerequisite — [FlagTree #1764](https://github.com/flagos-ai/FlagTree/pull/1764): shared CommonIR→TTGIR integration, including MetaX; [#1873](https://github.com/flagos-ai/FlagTree/pull/1873): builder registration without MCTLE.
+- [ ] G2.1 — [FlagTree #1834](https://github.com/flagos-ai/FlagTree/pull/1834) and [FLIR #79](https://github.com/flagos-ai/flir/pull/79): explicit layouts and MMA layout autotuning; open. Earlier [FlagTree #1471](https://github.com/flagos-ai/FlagTree/pull/1471) closed unmerged.
+- [ ] G2.2 — [FLIR #81](https://github.com/flagos-ai/flir/pull/81): Warp IR infrastructure/conversions; open, MetaX end-to-end integration pending.
+- [ ] G1.2, remaining G2.1 cost-model scope, G3 — direct implementation/artifact links and acceptance evidence pending.
