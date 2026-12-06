@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TODO: @github-username
+**Owner:** TBD
 
 **SIG:** sig-framework
 
@@ -14,98 +14,105 @@
 
 ## Summary
 
-Bring GPTQ, AWQ and native AutoRound into FlagOS 2.3 release acceptance. Version calibration inputs, qualify module-specific precision policies, and add target hardware profiles. Validate exported models on NVIDIA and selected domestic serving platforms.
-
-Repository: [FlagOS-Compressor](https://github.com/flagos-ai/FlagOS-Compressor).
+Qualify GPTQ, AWQ and native AutoRound in [FlagOS-Compressor](https://github.com/flagos-ai/FlagOS-Compressor), including module-level mixed precision and hardware-compatible exports. Validate Qwen3.5/Qwen3.6 model quality, weight size and inference on NVIDIA and selected domestic platforms.
 
 ## Motivation
 
-[FEP-0091](0091-flagos-compressor-first-release.md) limits 2.2 acceptance to `release/v0.1.0` at `eecf2fa` and excludes calibration-dataset-based methods. That baseline already includes module selection, YAML recipes and inspect/quantize/validate commands. This release qualifies the existing calibrated methods and connects their exports to model-quality and serving tests.
+Attention and MoE modules have different quantization sensitivity and runtime requirements. Calibration must cover the selected modules, preserve sensitive weights where required, and produce a format that the target inference kernels can execute.
 
 ### Goals
 
-- **G1 — Calibration:** Validate GPTQ, AWQ and native AutoRound with fixed datasets, settings and seeds. Record the method and precision policy applied to each selected tensor/module and reproduce the export.
-- **G2 — Deployment:** Provide profiles for NVIDIA and selected domestic targets, including an NPU. Reject unsupported recipe/layout/kernel combinations and verify model loading and inference for each required model/profile pair.
-- **G3 — Model results:** Compare selected Qwen3.5/Qwen3.6 variants with BF16 references. Measure weight-file size, accuracy, memory, throughput and latency. Target weight-size reductions above 40% for INT8 and 60% for INT4, including scales, packing metadata and retained high-precision weights. Proposed accuracy limits are 1 and 3 percentage points respectively, pending confirmation.
+- **G1 — Calibration:** Provide reproducible GPTQ, AWQ and native AutoRound exports using fixed data, settings and seeds. Support different attention/MoE bit widths and high-precision exclusions, with the effective policy recorded per selected module/tensor.
+- **G2 — Deployment:** Provide NVIDIA and selected domestic hardware profiles, including an NPU target. Reject incompatible recipe/layout/kernel combinations and verify loading and inference for each required model/profile pair.
+- **G3 — Model results:** Compare selected Qwen3.5/Qwen3.6 variants with BF16. Require weight-file reductions above 40% for INT8 and 60% for INT4 over the same tensor scope; measure task accuracy, memory, throughput and latency. Proposed accuracy-loss limits are 1 percentage point for INT8 and 3 for INT4, pending confirmation.
 
 ### Non-Goals
 
-Quantization-aware training, universal model/backend coverage and NPU calibration support inferred from NPU serving support.
+Quantization-aware training, universal model/backend coverage and NPU calibration support inferred from NPU inference support.
 
 ## Proposal
 
-Users inspect a checkpoint, select a recipe and hardware profile, run calibration and quantization, then validate and deploy the exported model. The output records the calibration data, seed, method, tensor precision, retained high-precision weights and target format. Each profile includes a matching serving configuration.
+Users inspect a checkpoint, choose a YAML precision policy and calibration method, quantize it, then validate and deploy the export with a matching hardware profile. The record identifies calibration data, seed, effective module precision, retained high-precision weights, export format and inference configuration.
 
 ## Design Details
 
-### Calibration and precision policy
+### G1: Calibration and export
 
-Keep model-layout conversion separate from calibration and bit allocation. Validate fused MoE tensors and sensitive-module exclusions before export. Retain existing MSE and conversion tests as regressions.
+Keep model-layout conversion, bit allocation and calibration distinct. Resolve selectors against actual tensor names before calibration. Record coverage for selected MoE experts; unobserved modules fail by default. Any explicitly permitted RTN fallback must be identified in the report and must not be counted as calibrated coverage.
 
-Compute weight reduction as `1 - exported_weight_bytes / BF16_weight_bytes` over the same tensor set. Count scales, packing metadata and retained weights. Report selected-tensor and whole-model reductions separately. Compare task accuracy with identical evaluation data and inference settings.
+Validate the export using its format-specific contract. Native GPTQ/AWQ-style packed exports and compressed-tensors exports have different metadata and packing requirements. Repeat runs with fixed inputs/settings must preserve the effective policy and satisfy the selected numerical reproducibility limits.
 
-### Hardware profiles
+### G2: Hardware profiles
 
-A profile specifies serving-stack revision, supported tensor layouts, group sizes, scale formats and required kernels. Validate the recipe against these capabilities and record any permitted fallback. Export validation is followed by loading and inference on the target device.
+A profile binds model layout, bit width, group size, scale representation and export format to a serving-stack revision and kernel set. Validate capability before execution and record the actual kernel or permitted fallback. Record calibration and inference devices separately.
 
-Record quantization device and inference device separately. CPU/CUDA conversion remains independent of target-specific serving profiles.
+The optional `flagos-compressor-runtime` package supplies a separate vLLM integration path. Its dependency and acceptance scope must match the selected profile; it is not part of the producer wheel. NPU coverage remains a release risk until the required model/format cases pass on the selected device.
 
-**Dependencies:** Serving-plugin maintainers and sig-operator for compatible kernels and formats.
+### G3: Size and quality
 
-**Open decisions:** Model/checkpoint revisions; calibration and evaluation data; method/format combinations; profile schema; target devices and NPU model; serving versions; quality and performance limits.
+Compute weight reduction as `1 - exported_weight_bytes / BF16_weight_bytes` for identical tensor scope. Count packed weights, scales, packing metadata and retained high-precision weights. Report selected-tensor and whole-model results separately. Report mixed-bit policies independently rather than applying the pure INT4 or INT8 threshold to them.
+
+Use identical evaluation data, task metrics and generation settings for BF16 and quantized models. Measure steady-state memory, throughput and latency on matching hardware, with warmup reported separately.
+
+**TBD:** Model/checkpoint revisions; calibration/evaluation datasets; method/format matrix; Qwen3.5 deployment coverage; NVIDIA/domestic devices and NPU profile; serving pins; confirmed quality limits and performance targets.
 
 ## Packaging
 
-**Supported vendors:** Existing CPU/NVIDIA quantization paths; NVIDIA and selected domestic serving devices. The NPU model and serving stack remain pending.
+**Target vendors:** NVIDIA and selected domestic platforms; device models and accepted calibration/inference combinations TBD.
 
-**Can this feature be packaged as a wheel (`.whl`)?** Yes.
-
-Build with `python -m build --wheel`. Package recipes, calibration specifications, tensor policies, hardware profiles, export schemas and deployment examples. Preserve the CLI entry point. Record serving-plugin and kernel artifacts separately from the Compressor wheel.
-
-**Build record:** Pin Python/PyTorch, framework, operator/compiler libraries, SDK/driver and native ABI as applicable. Record source revisions, build configuration and artifact digest.
-
-At Feature Freeze, provide the module rc0 branch and tag with matching tag, manifest and package-metadata versions.
+**Wheel packaging:** Yes. Build the producer with `python -m build --wheel`; retain the `flagos-compressor` CLI and distribute versioned recipes and reports. Build the optional runtime from `packages/flagos-compressor-runtime` on its implementation revision. Version its serving-plugin/kernel dependencies separately.
 
 ## Test Plan
 
-Tests marked Proposed remain to be implemented. Run each case against the specified artifact and matrix configuration, and retain its command and results.
+### T1 — G1: Inspect, calibrate and validate
 
-### G1: Existing calibrated-method tests
-
-```bash
-python -m pytest tests/test_gptq_quantization.py tests/test_awq_quantization.py tests/test_autoround.py tests/test_autoround_integration.py -v
-```
-
-**Expected result:** All calibrated-method correctness cases pass on the selected release artifact.
-
-### G1: Existing tests
+Set paths and device arguments from an acceptance case. Use a recipe compatible with the selected `gptq`, `awq` or `autoround` method:
 
 ```bash
-python -m pytest tests/test_recipe.py tests/test_policy_planner.py tests/test_native_export.py -v
+flagos-compressor inspect --input "$MODEL"
+flagos-compressor quantize --input "$MODEL" --output "$OUTPUT" \
+  --recipe "$RECIPE" --method "$METHOD" \
+  --calibration-data "$CALIBRATION" --backend "$BACKEND" --device "$DEVICE"
+flagos-compressor validate --input "$OUTPUT"
 ```
 
-**Expected result:** Recipes resolve deterministically, incompatible layouts are rejected and export metadata matches effective policy.
+Expected: the selected method executes, coverage and effective policy match the intended modules, sensitive exclusions remain high precision, and format validation passes. Repeat with fixed inputs; test missing expert coverage and incompatible policy/format combinations. `examples/recipes/calibrated-mixed-attention8-moe4.yaml` is a starting recipe that requires real calibration inputs.
 
-### G1-G3: Proposed acceptance driver
+### T2–T3 — G2, G3: Deploy and compare
+
+Load each export with its pinned serving stack on the target device, verify the selected kernel, and run the full quality/performance workload against BF16. Record weight bytes, task accuracy, peak memory, throughput, TTFT and TPOT. Deployment and evaluation commands remain TBD for profiles without a published recipe.
+
+On the candidate [runtime PR #19](https://github.com/flagos-ai/FlagOS-Compressor/pull/19) revision, aggregate its actual evidence manifests with:
 
 ```bash
-python tests/acceptance_flagos23/evaluate_calibrated_quantization.py --matrix acceptance/flagos23/calibrated-quantization.yaml
+python packages/flagos-compressor-runtime/scripts/assess_release_matrix.py \
+  --matrix "$MATRIX" --policy "$POLICY" \
+  --manifest "$EVIDENCE_MANIFEST" --output-dir "$REPORT_DIR"
 ```
 
-**Expected result:** Each model/method/bitwidth row reproduces calibration and export with the pinned dataset, settings and seed. Compare weight size and accuracy with BF16; report INT8 >40% and INT4 >60% size reduction and the proposed accuracy-loss limits separately.
+Repeat `--manifest` for additional records. Expected: all required cases have matching identities, evidence hashes and passing metrics; missing or failed cases return a nonzero status. This command assesses existing evidence and does not run inference. The candidate matrix covers Qwen3.6 and DeepSeek-V4 cases; Qwen3.5 acceptance is still required for this FEP.
 
-### G2: Proposed acceptance test
+### Supporting tests
 
 ```bash
-python -m pytest tests/acceptance_flagos23/test_hardware_profiles.py -v
+python -m pytest -q \
+  tests/test_gptq_quantization.py tests/test_awq_quantization.py \
+  tests/test_autoround.py tests/test_autoround_integration.py \
+  tests/test_calibrated_mixed_precision.py tests/test_calibration_reporting.py \
+  tests/test_recipe.py tests/test_policy_planner.py tests/test_native_export.py
 ```
 
-**Expected result:** Supported combinations resolve to the expected format; incompatible dtype, scale, group or layout combinations fail with a diagnostic.
+Expected: method, mixed-policy, coverage-reporting and export assertions pass. These tests do not replace model quality or device acceptance.
 
-### G2-G3: Proposed cross-repository acceptance driver
+### Release acceptance
 
-```bash
-python tests/acceptance_flagos23/evaluate_target_deployment.py --matrix acceptance/flagos23/target-deployment.yaml
-```
+T1–T3 must pass for the agreed Qwen3.5/Qwen3.6 method/profile matrix. Confirm quality limits before acceptance; satisfy the scoped INT8/INT4 size targets and publish per-device performance results. Missing profiles and hardware runs remain incomplete.
 
-**Expected result:** Every declared model/profile loads and runs on its actual target device; the report includes effective kernel path, accuracy, peak memory, throughput, TTFT and TPOT.
+## Related PRs
+
+| Goals | PR | Scope and state | Acceptance |
+|---|---|---|---|
+| G1 | [Compressor #6](https://github.com/flagos-ai/FlagOS-Compressor/pull/6) | Merged GPTQ, AWQ and native AutoRound methods. | T1 and model-level acceptance tracked separately. |
+| G1 | [Compressor #17](https://github.com/flagos-ai/FlagOS-Compressor/pull/17) | Merged calibrated per-module INT4/INT8 and coverage reporting. | Mixed-policy T1 required. |
+| G1 | [Compressor #18](https://github.com/flagos-ai/FlagOS-Compressor/pull/18) | Open producer corrections used by the runtime stack. | Requalify exports on the selected revision. |
+| G2, G3 | [Compressor #19](https://github.com/flagos-ai/FlagOS-Compressor/pull/19) | Draft/open optional Ascend/NVIDIA runtime and evidence tooling, stacked on #18. | Candidate Qwen3.6/DeepSeek-V4 cases; T2–T3 and Qwen3.5 coverage pending. |
