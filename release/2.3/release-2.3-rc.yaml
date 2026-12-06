@@ -1,16 +1,11 @@
-# FlagOS 2.3 RC 分支与 tag 计划（待创建）
+# FlagOS 2.3 RC 发布计划（待创建）
 # release-stage: rc
-# 25 个仓库 / 29 个版本线条目；version 为拟创建的 RC tag，尚未创建或验收。
-# 每条兼容版本线仅一条固定 RC 分支，不编轮次；首轮 tag 用 rc.post1，后续递增 postK。
-# 模块版本独立编号；分支不带 v，普通模块 tag 带 v；同仓库各版本线单独命名。
-# 执行前确认候选范围、同步版本文件并检查重名；tag 建立后核验，再用于 vcs import。
-# RC 修复须合回主干（main/master）；每次修订同步 tag、manifest 与制品版本映射。
-# 验收后 version 记录已验证快照；GA 清单在正式发布时生成。
+# version 为拟建 tag，创建并核验后方可用于 vcs import。
+# 固定 RC 分支，后续仅递增 tag 的 .postK；修复合回 main/master。
 
 repositories:
 
   # L0 — 编译器、通信及工具
-  # FlagTree GPU：分支 <模块版本>-rc-tritonX.Y；tag <模块版本>rc.postK+tritonX.Y。
 
   flagtree-triton3.6:
     type: git
@@ -155,10 +150,8 @@ repositories:
     version: v2.10.1rc.post1
     # 基线分支: main
     # 分支: 2.10.1-rc
-    # 打 tag 前将包基础版本改为 2.10.1，保持 PyTorch 2.10 ABI。
-    # 打 tag 前须适配 rc.postK 的构建解析和发布版本校验。
+    # 打 tag 前同步包版本至 2.10.1，并适配 rc.postK 构建与校验。
 
-  # vLLM 本期仅发布 0.24.0 和 0.32.0 两条兼容线，各自固定一条 RC 分支。
   vllm-plugin-fl:
     type: git
     url: https://github.com/flagos-ai/vllm-plugin-FL.git
@@ -204,7 +197,7 @@ repositories:
     version: v0.4.0-rc.post1
     # 基线分支: main
     # 分支: 0.4.0-rc
-    # 基线待训练运行时矩阵确认。
+    # 基线待训练运行时确认。
 
   flagos-compressor:
     type: git
