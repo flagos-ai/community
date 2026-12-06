@@ -35,15 +35,15 @@ Full upstream Triton 3.7 feature parity, migration of every vendor to a new 3.7 
 
 #### Use existing operators on an additional device (G1–G2)
 
-When an operator developer needs to use existing Triton operators on an additional device, the first task is to determine which implementations can be reused and which inputs the target backend supports. The developer installs the matching FlagTree package and vendor SDK/driver, compiles and runs the operators within that scope, and checks their behavior against existing inputs and reference results. This establishes the usable operator scope for subsequent application integration. Either a new vendor backend or an additional chip supported by an existing backend can create this need.
+An operator developer installs the matching FlagTree package and vendor SDK/driver, then compiles and runs existing Triton operators on an additional device. The developer checks supported inputs against reference results to establish the usable operator scope for application integration. This applies to both new backends and new chips within existing backends.
 
 #### Upgrade the serving framework while retaining existing operators (G4)
 
-A framework integrator needs to upgrade a vLLM-Plugin-FL deployment that uses FlagGems to vLLM 0.32.0. The upgrade must satisfy the framework's Triton Python API dependencies, while some FlagTree backends remain based on Triton 3.6. The integrator wants to use a matching FlagTree version to complete the upgrade on a supported platform and continue serving supported model requests, without changing existing FlagGems operator implementations solely for API compatibility.
+A framework integrator upgrades a FlagGems-based vLLM-Plugin-FL deployment to vLLM 0.32.0 while some FlagTree backends remain based on Triton 3.6. A matching FlagTree version must satisfy the framework's required Python APIs and continue serving supported model requests without changing existing FlagGems operator implementations solely for API compatibility.
 
 #### Incorporate shared compiler changes while retaining backend adaptations (G3)
 
-When incorporating fixes or upgrades to shared code on `main`, a backend maintainer needs to retain the backend's Python and C++ adaptations. Direct edits to shared files or copies of the entire source tree intertwine those adaptations with shared changes. The maintainer wants to keep the differences in the backend directory and reuse shared code that is not overridden. Changes affecting an overridden component still require reviewing its backend implementation and updating it where necessary. The built and installed package should select the intended backend implementations and preserve existing operator behavior.
+A backend maintainer incorporates shared changes on `main` while keeping Python/C++ adaptations in the backend directory. The installed package must select those implementations, reuse code that is not overridden and preserve existing operator behavior. Changes affecting an overridden component still require reviewing and, where necessary, updating its backend implementation.
 
 ### Functional scope
 
@@ -54,9 +54,9 @@ When incorporating fixes or upgrades to shared code on `main`, a backend maintai
 
 | ID | Target platform | Integration path |
 |---|---|---|
-| G1.1 | Intellifusion / 云天励飞 | New compiler/runtime backend for `ifwa:100` on `triton_v3.8.x`. |
+| G1.1 | Intellifusion | New compiler/runtime backend for `ifwa:100` on `triton_v3.8.x`. |
 | G1.2 | D-Robotics S600 | Add compiler and runtime integration for S600. |
-| G1.3 | EVAS Intelligence | Add compiler and runtime integration for EVAS Intelligence. |
+| G1.3 | EVAS Intelligence | Integrate the `evas` backend on `main`, targeting `evaca/epoch100` through the EVAS SDK and PyTorch `lpu` device. |
 | G2.1 | NVIDIA B200 | Extend the NVIDIA backend on `main` / Triton 3.6 to the target device. |
 | G2.2 | Iluvatar BI300 | Enable the target device through the Iluvatar backend and matching vendor toolchain. |
 | G2.3 | T-Head 890 | Enable the target device through the PPU backend and matching vendor toolchain. |
@@ -67,7 +67,7 @@ Each platform must define its supported operator list, shapes, dtypes and layout
 
 #### G3 — Unified backend specialization
 
-The migration scope is the planned Python/C++ items for the `main` backends listed in G3.
+The migration scope follows the [main-branch specialization checklist](https://jwolpxeehx.feishu.cn/docx/DBZ9dg9yvocw7bxYOj8ctfBQnre) for the ten backends in G3. The 100% target applies to those planned migration items, including their documented exceptions; checklist marks alone do not establish release acceptance.
 
 | ID | Function | Required behavior |
 |---|---|---|
@@ -86,17 +86,17 @@ The migration scope is the planned Python/C++ items for the `main` backends list
 
 ### Implementation approach
 
-- **G1:** Register each new compiler/runtime backend with FlagTree and integrate it into the build and packaging configuration, connecting Triton kernel compilation with loading and execution through the vendor runtime.
+- **G1:** Register each new compiler/runtime backend with FlagTree and integrate it into the build and packaging configuration. EVAS lowers Triton kernels through FLIR to Linalg and SDK operations, then uses EvoFC/`evcc` for executable compilation and the SDK for synchronous launches. Its Triton stream argument does not enable asynchronous SDK execution. S600's concrete integration remains TBD.
 - **G2:** Reuse the corresponding existing backend. Use the target device's architecture to select the applicable compilation pipeline, code generation and toolchain, adding the adaptations required by that chip and its runtime. Validate each target chip's supported operators on hardware; the presence of a backend alone does not establish support for the chip.
 - **G3.1:** Use the existing [Python specialization mechanism](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/python/triton/_flagtree_spec.py) for backend-specific module paths and function overrides while reusing common code.
-- **G3.2:** Use the existing [CMake specialization mechanism](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/cmake/FlagTreeBackendSpec.cmake) to select backend source overrides under `spec_cpp/lib`. Preserve documented backend exceptions and validate both build and execution after migration.
+- **G3.2:** Use the existing [CMake specialization mechanism](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/cmake/FlagTreeBackendSpec.cmake) to select backend source overrides under `spec_cpp/lib`. Backend-only sources without a shared counterpart need explicit backend CMake registration. Preserve documented exceptions and validate both build and execution after migration.
 - **G4.1–G4.3:** Keep supported operator implementations unchanged. Identify the framework callers and Python API differences, then provide the required compatibility on the applicable FlagTree lines. Confirm signatures and runtime behavior as well as imports. The API inventory and per-platform version combinations remain TBD.
 
 ### Compatibility and dependencies
 
 G4.1 adds the required Triton 3.7 interfaces to applicable existing FlagTree lines, including 3.6. It does not require every backend to move to a new 3.7 branch. G1.1 uses `triton_v3.8.x`; G2.1 uses the NVIDIA backend on `main` / Triton 3.6. Other platform configurations must name the compiler line and matching SDK/driver before acceptance.
 
-Use [vLLM FEP-0140](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0140-vllm-multi-version-platform-compatibility.md) and [SGLang FEP-0141](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0141-sglang-multi-platform-upgrade-and-model-support.md) for framework configurations. FEP-0140 selects vLLM 0.32 as the main 2.3 release version. Compiler acceptance uses the same release dependencies as the target application; installing the framework must not replace the candidate compiler with another distribution providing `triton`.
+Use [vLLM FEP-0140](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0140-vllm-multi-version-platform-compatibility.md) and [SGLang FEP-0141](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0141-sglang-multi-platform-upgrade-and-model-support.md) for framework configurations. For vLLM 0.32, start from vLLM-Plugin-FL's [`0.5.0-dev` platform guides](https://github.com/flagos-ai/vllm-plugin-FL/blob/f87abe955bf279bcb406d564b8474fc23cb2a252/README.md#supported-chips); reconcile the guide, image recipe and dependency pins before selecting the acceptance environment. Record the image digest and actual compiler revision/path, including any source overlay. A vendor guide for an earlier chip does not establish support for its G2 device. Framework installation must preserve the candidate as the active `triton` provider.
 
 ### Upgrade and rollback
 
@@ -104,7 +104,7 @@ Upgrade through the documented wheel or application-image path and rerun the app
 
 ### Risks and mitigations
 
-- S600, EVAS Intelligence and BI300 depend on unconfirmed vendor adaptation, SDKs or hardware. Confirm the deliverable scope before release acceptance; unavailable hardware leaves device acceptance pending.
+- S600's integration and BI300's device adaptation remain unconfirmed. EVAS execution requires a separately supplied compatible SDK and hardware, even though its source build does not require the SDK. Confirm operator scope and dependencies for each delivered platform.
 - CModel execution, merged CI configuration and API imports provide partial evidence. Require physical-device results, actual test execution and framework/API invocation evidence for the corresponding support claims.
 
 Final release packages, supported operator/API lists, dependency combinations and workload-specific acceptance limits remain TBD.
@@ -120,6 +120,14 @@ Build in the backend's documented environment with dependencies installed. Set `
 ```bash
 python3 -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist
 ```
+
+For EVAS, use its [dedicated build script and prerequisites](https://github.com/flagos-ai/FlagTree/blob/dbdaab9dad1e72bca1efe94309f0f43995093595/third_party/evas/README.rst#build-flagtree) from the FlagTree root, with `python3` from the prepared build environment:
+
+```bash
+PYTHON=python3 bash third_party/evas/scripts/build_flagtree_evas.sh --wheel
+```
+
+This produces the EVAS wheel in `dist/`, including compiler/runtime modules and license notices but excluding SDK binaries. Match the release wheel's Python and system ABI to the target SDK environment. Record the actual LLVM/FLIR revisions; a pre-existing FLIR checkout is reused without revision validation.
 
 ## Test Plan
 
@@ -141,14 +149,20 @@ T5 covers upgrade, performance regression and rollback for these scenarios where
 
 **Procedure:**
 
-1. Install the candidate and all required application dependencies following the supplied guide. Use the application's Python outside the source checkout; import any vendor runtime extension required by the guide before probing the driver.
-2. Run the following check, setting `FEP_DIST_NAME` if the distribution name differs from `flagtree`, and compare its output with the expected version and target:
+1. Install the candidate and all required application dependencies following the supplied guide. Use the application's Python outside the source checkout.
+2. Run the following check, setting `FEP_DIST_NAME` if the distribution name differs from `flagtree`. If the guide requires a runtime extension, set `FEP_RUNTIME_MODULE` to its import name (for example, `torch_ifwa` or `torch_lpu`) so it is imported in the probe process. Compare the output with the expected version and target:
 
 ```bash
 python3 - <<'PYTEST'
 import os
 import sys
+import importlib
 from importlib.metadata import version
+
+runtime_module = os.environ.get("FEP_RUNTIME_MODULE")
+if runtime_module:
+    importlib.import_module(runtime_module)
+
 import triton
 from triton.runtime import driver
 
@@ -176,7 +190,8 @@ PYTEST
 |---|---|
 | NVIDIA, including B200 acceptance | Existing fused-softmax case below, plus the agreed NVIDIA native-operator inventory. |
 | Intellifusion | Existing IFWA vector-add and masked load/store cases below, plus the agreed IFWA inventory. |
-| S600, EVAS Intelligence, BI300, T-Head 890, BW1100, Ascend 950 | Backend-specific runnable entries and required inventories remain TBD; the NVIDIA and IFWA examples do not substitute for these device tests. |
+| EVAS Intelligence | Existing ordinary JIT add example below, plus the agreed EVAS inventory. |
+| S600, BI300, T-Head 890, BW1100, Ascend 950 | Backend-specific runnable entries and required inventories remain TBD; examples for other devices do not substitute for these tests. |
 
 On NVIDIA, run the existing [fused-softmax example](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/python/tutorials/02-fused-softmax.py) in both environments. It compares FP32 input of shape `(1823, 781)` with PyTorch using `torch.allclose`. Set `FEP_TREE_ROOT` to the absolute path of the pinned source checkout:
 
@@ -188,8 +203,16 @@ On Intellifusion, configure the IFWA environment and run the existing [vector-ad
 
 ```bash
 python3 third_party/intellifusion/ci/check_install.py --torch-ifwa
-python3 -m pytest -q third_party/intellifusion/examples/test_vector_add.py
+python3 -c 'import torch_ifwa, pytest; raise SystemExit(pytest.main(["-q", "third_party/intellifusion/examples/test_vector_add.py"]))'
 ```
+
+On EVAS, prepare the SDK environment using its guide, save the complete [ordinary JIT add example](https://github.com/flagos-ai/FlagTree/blob/dbdaab9dad1e72bca1efe94309f0f43995093595/third_party/evas/README.rst#run-an-ordinary-jit-kernel) as `fep_evas_add.py` outside the source tree, and run:
+
+```bash
+python3 fep_evas_add.py
+```
+
+The example imports `torch_lpu`, launches an FP32 masked add on `lpu` with 1,000 elements and block size 128, and asserts that the output matches the CPU tensor filled with 2.0. EVAS driver selection and `deploy_evas.sh --check` alone do not execute a device kernel.
 
 2. Run the platform's complete required inventory, covering the supported shapes, dtypes and layouts for reductions, matrix multiplication, attention and other agreed operators. Use the supplied runner's in-process repetition entry and rerun in a fresh process under the documented cache configuration.
 3. Compare all required results with their reference assertions and, for G4.2, the NVIDIA Triton 3.6 run. Check missing, skipped and failed cases using the supporting-test rules below.
@@ -243,7 +266,7 @@ The input shapes come from the existing [softmax tests](https://github.com/flago
 
 **Procedure:**
 
-1. Use FEP-0140's vLLM 0.32 deployment with real Qwen3.6-27B and Qwen3.6-35B-A3B weights on its supported configurations. From the matching plugin checkout, run the existing [adaptation gate cases](https://github.com/flagos-ai/vllm-plugin-FL/tree/d6d83803980fb78d84dcc1b3bc5b915b1fddb237/tools/adaptation-gate-cases). Set TP and `MAX_MODEL_LEN` according to the supplied device configuration; the command below illustrates TP=2:
+1. Use FEP-0140's vLLM 0.32 deployment with real Qwen3.6-27B and Qwen3.6-35B-A3B weights on its supported configurations. From the matching `0.5.0-dev` plugin checkout, run the existing [adaptation gate cases](https://github.com/flagos-ai/vllm-plugin-FL/tree/f87abe955bf279bcb406d564b8474fc23cb2a252/tools/adaptation-gate-cases). Set TP and `MAX_MODEL_LEN` according to the supplied device configuration; the command below illustrates TP=2:
 
 ```bash
 cd tools/adaptation-gate-cases
@@ -268,7 +291,7 @@ MODEL_PATH=/models/Qwen3.6-27B PORT=8000 \
 | Submit concurrent image questions | 8 | Expected terms for colors, shapes, counts and visible text, in the required order. |
 | Submit text and image questions together | 8 | Each of four text and four image requests passes its checks. |
 
-4. Stop the foreground service and repeat for the MoE model. Where graph mode is supported, run `run_serve_graph.sh` with `PORT=8001` and repeat `run_test.sh` with the same port. Use separate result directories for every model/mode and confirm graph capture and execution through the supplied log checks.
+4. Stop the foreground service and repeat for the MoE model. Where graph mode is supported, run `run_serve_graph.sh` with `PORT=8001` and the platform's graph settings (`GRAPH_COMPILATION_CONFIG` where required), then repeat `run_test.sh` with the same port. Use separate result directories for every model/mode and confirm actual graph capture and execution through the supplied log checks.
 5. Execute the developer-provided API coverage cases and check their coverage evidence. Run the framework's agreed task-accuracy suite; its dataset, command and tolerance must be supplied before that check can be accepted.
 
 **Pass and evidence:** the FL plugin and candidate compiler are active, the request tests exit successfully, and every request result has `passed: true`, including the existing empty, malformed and repetitive-output checks. Required API cases actually execute and pass, with no API, JIT, device-launch or applicable graph-capture errors. Task accuracy meets the agreed limits. Save server logs, request reports and API coverage results. Successful imports or startup alone do not establish compatibility; the 26 requests alone do not establish full API coverage or task accuracy.
@@ -304,13 +327,13 @@ MODEL_PATH=/models/Qwen3.6-27B PORT=8000 \
 
 ### Supporting tests (G3.1–G3.2, G4.2–G4.3)
 
-For G3.1, use the [XPU specialization regression tests proposed in #1422](https://github.com/flagos-ai/FlagTree/blob/f115e60dd5bfc7572b762824e91000e85e909d67/python/test/packaging/test_xpu_specialization.py). From a checkout containing those changes, with pytest, setuptools and wheel available:
+For G3.1, use the [XPU specialization regressions proposed in #1422](https://github.com/flagos-ai/FlagTree/blob/0448987d1e0fe0e56d3262a4b87bc75f4ee8a915/third_party/xpu/python/test/unit/test_xpu_python_specialization.py). With pytest and an XPU-configured FlagTree package built from that revision, run from the matching checkout:
 
 ```bash
-python3 -m pytest python/test/packaging/test_xpu_specialization.py -q
+python3 -m pytest third_party/xpu/python/test/unit/test_xpu_python_specialization.py -q
 ```
 
-**Pass:** package discovery, staged wheel contents and backend-specific Python behavior pass their assertions. These host-only tests supplement the installed-package and device tests. For G3.2, check the build log's `SPEC: <relative source> -> <target>` entries and compilation commands against the required C++ overrides, then run the applicable T2/T3 workloads.
+**Pass:** shared disassembly code remains shared; TensorDescriptor selection, language exports and root-module function hooks use the intended XPU implementations. These import/behavior tests do not build or inspect wheel contents or launch a device kernel; T6 remains required. For G3.2, check build-log selection and compilation commands, then run the applicable T2/T3 workloads.
 
 - Use the [FlagTree test action](https://github.com/flagos-ai/FlagTree/tree/20e0d0880518c9c77e445a579446337cdcacf4d7/.github/actions/run-flaggems-test) with the platform's required operator list and full parameter set, setting the action input `first-parameter-only: false`. Pin the same runner and operator-library revisions for baseline and candidate. Apply the matching `assets/gems/<tag>/conftest.py` override where provided; otherwise verify the checkout's collection/reporting support. FlagGems-vllm requires its separate `assets/gems-vllm/<tag>/conftest.py` and the action input `repo-kind: flaggems-vllm` (`--repo-kind flaggems-vllm` when invoking the runner directly).
 - Every required case must execute and pass. Check raw results and case counts for failures, skips, missing cases, collection errors and timeouts; exclusions cannot remove required cases. Require `marks_collection_ok: true` and zero `failed`, `errors` and `not_found` for required cases. The runner can return zero with failures or label an all-skipped operator `Passed`.
@@ -331,19 +354,20 @@ Baseline: [FEP-0098](https://github.com/flagos-ai/community/blob/main/fep/sig-co
 
 | Function | Implementation / related PRs | Acceptance |
 |---|---|---|
-| G1.1 | [#1598](https://github.com/flagos-ai/FlagTree/pull/1598), merged: Intellifusion 3.8 backend, CModel CI and wheel-delivery workflow. | T1/T2: wheel and physical-device results pending; FlagGems/framework scope TBD. |
-| G1.2–G1.3 | Implementation PRs TBD. | T1/T2: backend, SDK, hardware and operator scope unconfirmed. |
+| G1.1 | [#1598](https://github.com/flagos-ai/FlagTree/pull/1598), merged into `triton_v3.8.x`: Intellifusion backend, CModel CI and wheel-delivery workflow. | T1/T2: wheel and physical-device results pending; FlagGems/framework scope TBD. |
+| G1.2 | Implementation PRs TBD. | T1/T2: S600 backend, SDK, hardware and operator scope unconfirmed. |
+| G1.3 | [#1671](https://github.com/flagos-ai/FlagTree/pull/1671), merged into `main`: EVAS compiler/runtime backend and wheel packaging. | T1/T2: SDK-matched wheel and physical-device acceptance pending; broader operator/framework scope TBD. |
 | G2.1 | Existing NVIDIA 3.6 backend; B200-specific implementation PRs, if needed, TBD. | T1/T2: B200 package and device acceptance pending. |
 | G2.2 | Vendor adaptation and implementation PRs TBD. | T1/T2: SDK, package and hardware acceptance pending. |
 | G2.3 | Existing PPU backend and Qwen benchmark infrastructure; 890-specific PRs TBD. | T1/T2: exact SKU, SDK/driver and device acceptance pending. |
 | G2.4 | [#1514](https://github.com/flagos-ai/FlagTree/pull/1514) and [#1597](https://github.com/flagos-ai/FlagTree/pull/1597), merged: BW1100 build, FlagGems and Qwen CI configurations. | T1–T4 where supported: release-environment acceptance pending. |
 | G2.5 | [#1637](https://github.com/flagos-ai/FlagTree/pull/1637), merged: Ascend 3.6 backend port, including 950 architecture detection and related compilation handling; complete 950 support scope remains to be confirmed. | T1/T2: 950 toolchain, hardware and device acceptance pending. |
-| G3.1 | [#1422](https://github.com/flagos-ai/FlagTree/pull/1422), open: XPU Python specialization. Remaining backend items TBD. | T6, applicable T5 regressions and the specialization checklist pending. |
-| G3.2 | [#985](https://github.com/flagos-ai/FlagTree/pull/985), Draft: MThreads C++ specialization. Remaining backend items TBD. | T6, applicable T5 regressions and the specialization checklist pending. |
+| G3.1 | [#1422](https://github.com/flagos-ai/FlagTree/pull/1422), open against `main`: XPU Python specialization. Remaining item-to-PR mapping TBD. | T6, applicable T5 regressions and the specialization checklist pending. |
+| G3.2 | Existing `main` foundations: [#1107](https://github.com/flagos-ai/FlagTree/pull/1107) (MetaX) and [#1293](https://github.com/flagos-ai/FlagTree/pull/1293) (Iluvatar), merged; #1293 retains CMake work for a later step. [#985](https://github.com/flagos-ai/FlagTree/pull/985), Draft: MThreads C++ specialization. Remaining item-to-PR mapping TBD. | T6, applicable T5 regressions and completion of the planned checklist remain pending. |
 | G4.1 | Required API implementation PRs TBD. Related [#1507](https://github.com/flagos-ai/FlagTree/pull/1507) is open and restores `triton_key` on Ascend 3.5 only. | T4: required API inventory and caller coverage pending; #1507 does not establish 3.7 API coverage. |
 | G4.2–G4.3 | Existing examples and FlagGems tests linked in T2/T3; additional compatibility-fix PRs TBD. | T2/T3/T5 and full operator regression pending for the agreed release configurations. |
 
-Test infrastructure: [#1443](https://github.com/flagos-ai/FlagTree/pull/1443) and [#1647](https://github.com/flagos-ai/FlagTree/pull/1647), merged, provide the shared FlagGems CI assets and FlagGems-vllm test integration used by the supporting tests.
+Test infrastructure: [#1443](https://github.com/flagos-ai/FlagTree/pull/1443) and [#1647](https://github.com/flagos-ai/FlagTree/pull/1647), merged, provide the shared FlagGems CI assets and FlagGems-vllm test integration. [#1874](https://github.com/flagos-ai/FlagTree/pull/1874), open, restores EVAS build/test CI; it is separate from the merged backend and device acceptance.
 
 ## Implementation History
 
