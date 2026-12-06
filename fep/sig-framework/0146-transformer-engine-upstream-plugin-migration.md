@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TBD (GitHub ID pending confirmation)
+**Owner:** TBD
 
 **SIG:** sig-framework
 
@@ -14,11 +14,11 @@
 
 ## Summary
 
-Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL) to upstream TransformerEngine plus a separately versioned FL plugin. Move common functionality upstream, retain FL dispatch and backend implementations in the plugin, and validate the package pair with Megatron-LM-FL and FlagScale. The [independent plugin implementation](https://github.com/lxd-cumt/TransformerEngine-Plugin-FL) provides a starting point; the release repository and artifacts remain to be designated.
+Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL) to upstream TransformerEngine plus a separately versioned FL plugin. Move common functionality upstream, retain FL dispatch and backend implementations in the plugin, and validate the package pair with Megatron-LM-FL and FlagScale.
 
 ## Motivation
 
-The framework roadmap calls for replacing the broad TE-FL fork with an upstream/plugin split to reduce maintenance and upstream synchronization costs. A usable migration also requires compatible native extensions, explicit configuration changes and training/checkpoint regression coverage; a plugin import alone does not establish these contracts.
+Separating shared TE functionality from FL-specific implementations reduces fork maintenance and upstream synchronization costs. A usable migration also requires compatible native extensions, explicit configuration changes and training/checkpoint regression coverage; a plugin import alone does not establish these contracts.
 
 ### Goals
 
@@ -28,7 +28,7 @@ The framework roadmap calls for replacing the broad TE-FL fork with an upstream/
 
 ### Non-Goals
 
-Independent FSA acceptance ([FEP-0147](https://github.com/flagos-ai/community/pull/147)), platforms outside the agreed migration matrix, and a mandatory upgrade to the latest upstream version. The roadmap treats the additional version upgrade as a stretch item.
+Independent FSA acceptance ([FEP-0147](https://github.com/flagos-ai/community/pull/147)), platforms outside the agreed migration matrix, and a mandatory upgrade to the latest upstream version.
 
 ## Proposal
 
@@ -50,9 +50,9 @@ The plugin's `NVTE_PLUGIN_STRICT=1` propagates an execution error from the selec
 
 The independent plugin uses `NVTE_PLUGIN_*` policy variables, `nvte.plugin` extension discovery and `nvte_plugin_register` registration hooks. Its policy reader does not consume the old `TE_FL_*` policy variables. Update downstream CLI/YAML mappings, Megatron configuration fields and the cached-policy reset path together; the new policy module is `transformer_engine_plugin_fl.policy`. Changes to build switches must be checked against the selected TE build, separately from runtime dispatch settings.
 
-Compare old and new stacks on matching hardware, inputs, seeds, precision and parallelism. Hold other dependencies fixed where compatible; identify a full-stack comparison when the upstream change also requires dependency changes. Preserve the previous environment, configuration and checkpoint for rollback. Do not promise that a checkpoint written by the new stack can be loaded by the old stack without a corresponding test.
+Compare old and new stacks on matching hardware, inputs, seeds, precision and parallelism. Hold other dependencies fixed where compatible; identify a full-stack comparison when the upstream change also requires dependency changes. Preserve the previous environment, configuration and checkpoint for rollback. Loading a new-stack checkpoint on the old stack requires separate compatibility validation.
 
-**Dependencies:** Upstream TE, vendor runtimes, operator interfaces and FlagScale/Megatron integrations. Cross-module changes involve sig-training and sig-operator.
+**Dependencies:** Upstream TE, vendor runtimes, operator interfaces and FlagScale/Megatron integrations.
 
 **Open decisions:** Release repository and upstream/plugin pins; device/model/mode matrix and native ABI/build paths; downstream configuration mappings; numerical limits and checkpoint compatibility; exact comparison/error-injection harnesses and rollback baseline. Resolve these before declaring the proposal `Implementable`.
 
@@ -70,11 +70,11 @@ This builds the Python plugin, not TE or vendor native libraries. Supply the ups
 
 **Build record:** Record source revisions, build configuration and artifact digests.
 
-At Feature Freeze, provide the module rc0 branch and tag with matching tag, manifest and package-metadata versions.
+Keep release tags, manifests and package-metadata versions consistent.
 
 ## Test Plan
 
-Run against each agreed matrix row and retain the artifact revisions, resolved configuration, commands and results. Variables below are inputs supplied by that row, not existing acceptance files.
+Run against each agreed matrix row and retain the artifact revisions, resolved configuration, commands and results. Supply the command variables below from the selected matrix row.
 
 ### T1 — G1-G2: Install and verify activation
 
@@ -125,7 +125,7 @@ python tools/gen_vendor_ops.py --check
 
 ### Release acceptance
 
-G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are usable, and unresolved scope is handled explicitly through the FEP process. Track commands, failures and acceptance evidence in the tracking issue after merge.
+G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are usable, and unresolved scope is handled explicitly through the FEP process. Record commands, failures and acceptance results in [#195](https://github.com/flagos-ai/community/issues/195).
 
 ## Related PRs
 

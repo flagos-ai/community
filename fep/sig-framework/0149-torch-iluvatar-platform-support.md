@@ -12,11 +12,11 @@
 
 ## Summary
 
-Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Torch-FL), covering the device runtime, selected operator and model workloads, and an installable wheel with a documented capability matrix. This implements the Iluvatar workstream in the [FlagOS 2.3 framework roadmap](https://jwolpxeehx.feishu.cn/wiki/Czb9wFQbkicvm0kzxhXcBrKdnrf); BI-V150 with CoreX 4.5.0 is the existing integration baseline.
+Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Torch-FL), covering the device runtime, selected operator and model workloads, and an installable wheel with a documented capability matrix. BI-V150 with CoreX 4.5.0 is the existing integration baseline.
 
 ## Motivation
 
-Torch-FL already has an Iluvatar build target, independent CoreX runtime, FlagGems and native vendor routes, and a hardware CI lane. Release support requires qualifying these components together against the delivered wheel and selected workloads. Device initialization, configured routes and historical bring-up results alone do not establish model correctness or completed platform acceptance.
+Torch-FL already has an Iluvatar build target, independent CoreX runtime, FlagGems and native vendor routes, and a hardware CI lane. Release support requires qualifying these components together against the delivered wheel and selected workloads.
 
 ### Goals
 
@@ -50,7 +50,7 @@ Select model/checkpoint revisions, Transformers versions, precision, input sizes
 
 The CI baseline uses Python 3.12, official `torch==2.10.0+cpu` and CoreX 4.5.0. Pin the delivered Torch-FL, FlagTree/FlagGems wheels, driver/SDK and C++ ABI; this baseline is not a claim of compatibility with every version or Iluvatar device. Keep platform configuration isolated and run affected existing-platform regressions.
 
-**Pending:** final device/software matrix, operator and model inventories, numerical/stability limits, delivery location and dependency redistribution rules. Chip admission involves sig-chip; operator/compiler dependencies involve sig-operator and sig-compiler. Communication artifacts and distributed tests are required only if that capability is added to scope.
+**Pending:** final device/software matrix, operator and model inventories, numerical/stability limits, delivery location and dependency redistribution rules. Communication artifacts and distributed tests are required only if that capability is added to scope.
 
 ## Packaging
 
@@ -121,11 +121,11 @@ python -m pytest -q -s tests/integration/test_qwen3_train.py \
   --model "$FEP_MODEL_PATH" --steps "$FEP_TRAIN_STEPS"
 ```
 
-**Pass/evidence:** inference produces tokens and nonempty decoded output; training completes forward/backward/AdamW steps with finite loss and at least one gradient present. The existing scripts use FP16 eager inference and FP32 eager training. Their assertions do not compare model accuracy, gradient values or parameter updates with an independent reference. Supplement them with paired references on identical weights/inputs and agreed numerical/stability limits for every required workload. Exact release checkpoints, additional recipes and comparison commands remain TBD. Report timing with compilation/warmup separated, without inventing a speedup target.
+**Pass/evidence:** inference produces tokens and nonempty decoded output; training completes forward/backward/AdamW steps with finite loss and at least one gradient present. The existing scripts use FP16 eager inference and FP32 eager training. Their assertions do not compare model accuracy, gradient values or parameter updates with an independent reference. Supplement them with paired references on identical weights/inputs and agreed numerical/stability limits for every required workload. Exact release checkpoints, additional recipes and comparison commands remain TBD. Report steady-state timing separately from compilation and warmup.
 
 ### Release acceptance
 
-G1–G3 require the declared capability matrix, passing installed-wheel tests, usable delivery artifacts and instructions, and affected-platform regression evidence. Record fallback and unsupported cases explicitly. Keep proposal approval, merged implementation and release acceptance separate; put run results and remaining gaps in the tracking issue after this FEP merges.
+G1–G3 require the declared capability matrix, passing installed-wheel tests, usable delivery artifacts and instructions, and affected-platform regression evidence. Record fallback and unsupported cases explicitly. Record run results and remaining gaps in [#194](https://github.com/flagos-ai/community/issues/194).
 
 ## Related PRs
 

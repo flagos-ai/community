@@ -12,11 +12,11 @@
 
 ## Summary
 
-Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://github.com/flagos-ai/flir) with Tensor View, L1 reuse and vectorization on Ascend, and layout optimization and Warp lowering on MetaX. Improve key-operator performance and publish optimization templates, Skills and instruction benchmarks for AI for FlagOS.
+Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://github.com/flagos-ai/flir) with Tensor View, L1 reuse and vectorization on Ascend, and layout optimization and Warp lowering on MetaX. Improve key-operator performance and publish optimization templates, Skills and instruction benchmarks.
 
 ## Motivation
 
-[FEP-0095](0095-flagtree-common-ir.md) established an Ascend CommonIR proof of concept. Operator authors now need better irregular-access, data-reuse and vectorization support on Ascend, and a usable CommonIR layout and lowering path on MetaX. Reproducible examples and optimization knowledge should make these capabilities usable by developers and AI for FlagOS.
+Operator authors need better irregular-access, data-reuse and vectorization support on Ascend, and a usable CommonIR layout and lowering path on MetaX. Runnable examples and optimization templates make these capabilities reusable.
 
 ### Goals
 
@@ -24,11 +24,11 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://gith
 - **G2 — MetaX:** deliver CommonIR adaptation, layout inference/optimization, a layout cost model and Tile Op → Warp Op → TTGIR lowering, with correct operator execution and at least 30% performance improvement on the selected key operators.
 - **G3 — Optimization knowledge:** publish runnable optimization templates and Skills for Ascend and MetaX, plus an instruction-level benchmark knowledge base for MetaX.
 
-The [FlagOS 2.3 operator/compiler roadmap and comments](https://jwolpxeehx.feishu.cn/docx/HwHNdMsfCoAXoRxmeNzcNZZQnMe) select MetaX as the domestic GPGPU target and prioritize Ascend 950 performance and GLM5.3 key operators. A separate comment names CANN 9.1 for Ascend performance work; the supported device/SDK combinations and operator matrix require confirmation.
+Prioritize Ascend 950 performance and GLM5.3 key operators. CANN 9.1 is a candidate SDK for Ascend performance work; the supported device/SDK combinations and operator matrix remain TBD.
 
 ### Non-Goals
 
-Ascend communication-library integration and tile-level communication-compute fusion are excluded from this FEP's 2.3 scope by the roadmap comments. This proposal does not extend its performance target to every operator or to end-to-end model execution.
+Ascend communication-library integration and tile-level communication-compute fusion are outside scope. This proposal does not extend its performance target to every operator or to end-to-end model execution.
 
 ## Proposal
 
@@ -45,9 +45,9 @@ Ascend communication-library integration and tile-level communication-compute fu
 
 On Ascend, TLE view constructors and `tile_load`/`tile_store` preserve access structure in TensorView/CommonIR before backend lowering to HIVM. The lane-vectorization pass is part of the TTIR pipeline. The L1-reuse policy, buffer-lifetime rules and operator demonstration remain TBD; existing L1 buffers alone do not establish this increment.
 
-On MetaX, the shared CommonIR conversion provides the base path. The proposed `tle.gpu.set_layout` and `@triton.layout_tune()` integration uses FLIR layout hints and backend rules; candidate layouts are compiled, benchmarked and cached. The current candidate generator requires MACA MMA version 2. This measured search does not by itself complete the roadmap's layout cost model. Warp IR also needs a MetaX integration case demonstrating both lowering stages.
+On MetaX, the shared CommonIR conversion provides the base path. The proposed `tle.gpu.set_layout` and `@triton.layout_tune()` integration uses FLIR layout hints and backend rules; candidate layouts are compiled, benchmarked and cached. The current candidate generator requires MACA MMA version 2. The layout cost model remains TBD. Warp IR also needs a MetaX integration case demonstrating both lowering stages.
 
-Before raising the proposal to `Implementable`, complete the design and executable test plan for L1 reuse, the layout cost model, Warp integration and G3, and agree the performance matrix, pinned baselines, metric and aggregation rule. The MetaX baseline remains TBD. Publication of G3 artifacts and completed acceptance results are requirements for `Implemented`. Pin FlagTree/FLIR and SDK dependencies together; a compiler-path or example merge does not qualify a new physical device.
+**Pending design:** L1 reuse, the layout cost model, Warp integration and G3; the performance matrix, pinned baselines, metric and aggregation rule. The MetaX baseline remains TBD. Pin FlagTree/FLIR and SDK dependencies together and validate each selected physical device.
 
 ## Packaging
 
@@ -121,7 +121,7 @@ python3 -c 'import triton; from triton._common_ir import ENABLED; assert ENABLED
 python3 test/CommonIR/native_matmul_gpu.py --dump-tileir --dump-ttir
 ```
 
-**Expected:** both IR checks pass, the lowered dump contains local-memory operations without residual tile-buffer operations, and the device comparison prints `[check] native_matmul_gpu precision PASS`. Invoke this file as a script: it has no pytest test functions.
+**Expected:** both IR checks pass, the lowered dump contains local-memory operations without residual tile-buffer operations, and the device comparison prints `[check] native_matmul_gpu precision PASS`.
 
 On the MetaX integration build described in Packaging:
 
@@ -155,7 +155,7 @@ It reports correctness, both latencies and speedup for its square FP16 cases. It
 
 Run the published templates/Skills examples against their supplied references and reproduce the MetaX instruction benchmarks using documented commands. Retain measured results, source revisions and hardware/software versions. Artifact locations and commands must be supplied before acceptance.
 
-**Release acceptance:** all required functions must be implemented, packaged and pass their agreed tests; performance and G3 evidence must be complete. Resolve the listed TBDs before `Implementable`, and record execution evidence and acceptance decisions in the post-merge tracking issue before `Implemented`.
+**Release acceptance:** all required functions must be implemented, packaged and pass their agreed tests; performance and G3 evidence must be complete. Resolve the listed TBDs before `Implementable`, and record execution evidence and acceptance decisions in [#186](https://github.com/flagos-ai/community/issues/186) before `Implemented`.
 
 ## Related PRs
 

@@ -14,7 +14,7 @@
 
 Extend FlagTree's FlagPrism debugging and profiling tools to Enflame, MetaX, Kunlunxin, T-Head and Hygon for v0.2. Provide source/IR-correlated debugging, profiling reports and machine-readable execution data while retaining a core-only FlagTree build.
 
-Repositories: [FlagTree](https://github.com/flagos-ai/FlagTree) (compiler/build integration) and [FlagPrism](https://github.com/flagos-ai/FlagPrism) (debugger/profiler components). Scope follows the FlagOS 2.3 debugging/profiling entry in the [operator/compiler roadmap](https://jwolpxeehx.feishu.cn/docx/HwHNdMsfCoAXoRxmeNzcNZZQnMe).
+Repositories: [FlagTree](https://github.com/flagos-ai/FlagTree) (compiler/build integration) and [FlagPrism](https://github.com/flagos-ai/FlagPrism) (debugger/profiler components).
 
 ## Motivation
 
@@ -56,7 +56,7 @@ Debugger reports retain source/operation IDs, numerical summaries, supported mem
 
 | Backend | Integration boundary | Limits to preserve in the capability checklist |
 |---|---|---|
-| Enflame | GCU compiler/launcher, TOPS transfers and TOPSPTI device activity | Already listed in the v0.1 roadmap; define the v0.2 delta. GCU300 address collection has SDK limitations; the common smoke test uses `addr_level=0`. Hardware counters are not advertised. |
+| Enflame | GCU compiler/launcher, TOPS transfers and TOPSPTI device activity | Preserve v0.1 behavior and define the v0.2 increment. GCU300 address collection has SDK limitations; the common smoke test uses `addr_level=0`. Hardware counters are not advertised. |
 | MetaX | MACA launcher/runtime and MCPTI collection | Device activity timing is available in the implementation; instruction timelines and achieved occupancy are unavailable. Explicit hardware-counter ranges are session ranges, not per-kernel values. |
 | Kunlunxin | Planned XPU instrumentation, runtime and profiling integration | FlagPrism-enabled XPU builds are not yet accepted by the current build allowlist. Adapter and test commands remain TBD. |
 | T-Head | Planned PPU instrumentation, runtime and profiling integration | FlagPrism-enabled PPU builds are not yet accepted by the current build allowlist. Adapter and test commands remain TBD. |
@@ -70,7 +70,7 @@ For MetaX and HCU, theoretical occupancy is a resource bound; IR-derived logical
 
 Debugger exports summary/operation reports and optional full-value artifacts. Profiler uses `.hatchet`, `.timeline.json`, `.meta.json` and `.vendor.json` where supported. Document available outputs, device identity, collection options, timing units, unsupported metrics and degradation reasons; absent data must not appear as a successful zero measurement.
 
-This release follows the integrated FlagTree wheel and `flagtree.*` interfaces. The separate wheels and `triton.*` interfaces described in [FEP-0068](0068-flagtree-devtools.md) are historical; migration instructions must identify the applicable package/API change.
+Distribute FlagPrism through the integrated FlagTree wheel and `flagtree.*` interfaces. Document migration from the separate wheels and `triton.*` interfaces, including package and API changes.
 
 ## Packaging
 
@@ -184,7 +184,7 @@ These include mocked host/build contracts and do not replace device tests. Requi
 
 ### Release acceptance
 
-All mandatory entries in the agreed five-backend checklist must have usable packages, passing device tests and reproducible documentation, with retained baseline regressions passing. Record actual devices, configurations and evidence in the tracking issue. Merged adapters and historical PR test reports do not establish acceptance of the selected release revisions. Any reduction in delivered scope must be agreed explicitly; unresolved mandatory entries remain incomplete.
+All mandatory entries in the agreed five-backend checklist must have usable packages, passing device tests and reproducible documentation, with retained baseline regressions passing. Record actual devices, configurations and evidence in the tracking issue. Any reduction in delivered scope must be agreed explicitly; unresolved mandatory entries remain incomplete.
 
 ## Related PRs
 

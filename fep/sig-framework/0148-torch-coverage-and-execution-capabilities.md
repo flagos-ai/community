@@ -12,24 +12,22 @@
 
 ## Summary
 
-Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of the agreed Hugging Face Transformers architecture inventory on seven domestic platforms, FlagGems C++ dispatch with Hygon as the priority, low-bit dtype software emulation, and an FSDP2 optimization experiment. Each feature has its own platform scope and acceptance criteria, following the [FlagOS 2.3 framework roadmap](https://jwolpxeehx.feishu.cn/wiki/Czb9wFQbkicvm0kzxhXcBrKdnrf).
+Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of the agreed Hugging Face Transformers architecture inventory on seven domestic platforms, FlagGems C++ dispatch with Hygon as the priority, low-bit dtype software emulation, and an FSDP2 optimization experiment. Each feature has its own platform scope and acceptance criteria.
 
 ## Motivation
 
-[FEP-0088](0088-pytorch-plugin-fl-flagos-2.2-features.md) covers earlier Transformers/Diffusers inference and simple fine-tuning. This proposal expands architecture coverage, reduces operator dispatch overhead, qualifies low-precision execution and evaluates a selected FSDP2 optimization. Existing routes and tests provide a baseline; they do not establish completion of the new release scope.
+Broader Transformers coverage requires consistent execution across architectures and platforms. C++ dispatch can reduce operator dispatch overhead; software low precision needs explicit numerical and storage contracts; FSDP2 changes need training, checkpoint and performance validation.
 
 ### Goals
 
 - **G1 — HF coverage:** Complete every required architecture/platform row on MetaX, T-Head, Hygon, Ascend, Moore Threads, Enflame and Kunlunxin. Validate transfer, forward, backward/optimizer and generation where applicable.
 - **G2 — C++ dispatch:** Integrate the selected FlagGems C++ operator-overload/platform set, prioritizing Hygon. Deliver usable native artifacts, preserve operator semantics and fallback behavior, and measure end-to-end gains against Python dispatch.
-- **G3 — Low-bit emulation:** Release the agreed FP8/FP4 format, conversion and operator subset with explicit storage/compute semantics, correctness and performance results, and serialization checks.
-- **G4 — FSDP2 experiment:** Implement and evaluate an opt-in optimization for Qwen3-30B on MetaX and Hygon, informed by HyperParallel's design. Preserve sharding, gradients and checkpoint behavior; publish paired results and an adoption decision.
-
-The roadmap calls G3 “Beta” and G4 “Experimental”; these describe feature maturity, not additional FEP lifecycle states.
+- **G3 — Low-bit emulation (beta):** Release the agreed FP8/FP4 format, conversion and operator subset with explicit storage/compute semantics, correctness and performance results, and serialization checks.
+- **G4 — FSDP2 experiment:** Implement and evaluate an opt-in optimization for Qwen3-30B on MetaX and Hygon. Preserve sharding, gradients and checkpoint behavior; publish paired results and an adoption decision.
 
 ### Non-Goals
 
-Future HF versions outside the pinned inventory, seven-vendor C++ coverage, general native low-bit acceleration, new-chip admission, embodied-workload enablement and PyTorch ecosystem admission. Those roadmap workstreams require separate scope and acceptance.
+Future HF versions outside the pinned inventory, seven-vendor C++ coverage, general native low-bit acceleration, new-chip admission and embodied-workload enablement.
 
 ## Proposal
 
@@ -39,7 +37,7 @@ Users continue targeting the `flagos` device through PyTorch. A versioned capabi
 
 ### G1 — Architecture inventory and execution modes
 
-Freeze the Transformers version and reconcile its official test inventory with the [chip adaptation table](https://jwolpxeehx.feishu.cn/wiki/EnckwVHbfixDcAkllaZcRlMgnMf). The table contains 511 named architecture entries; this is an inventory snapshot, not a pass count or an immutable denominator. The corresponding device candidates are MetaX C550, T-Head ZW810E, Hygon BW1000, Ascend 910C, Moore Threads S5000, Enflame S60 and Kunlunxin P800. Exact release configurations remain to be selected.
+Freeze the Transformers version and required architecture inventory using its official tests. Device candidates are MetaX C550, T-Head ZW810E, Hygon BW1000, Ascend 910C, Moore Threads S5000, Enflame S60 and Kunlunxin P800. Exact release configurations remain to be selected.
 
 Define applicability before execution, including architectures without generation or training support. A failed required row remains incomplete; missing dependencies, invalid configurations and unexecuted tests must not shrink the required scope. Diffusers requires a separate inventory if included.
 
@@ -49,7 +47,7 @@ Use isolated architecture probes and version-matched official tests, followed by
 
 Define the delivered set at ATen-overload granularity, including supported dtype, layout, out/in-place behavior and fallback. The existing wrapper implementation calls FlagGems `liboperators.so`; availability depends on both the compiled kernel set and the active route configuration. A route name alone is insufficient evidence.
 
-Hygon is the roadmap priority, but the current platform table pins `FLAGOS_BUILD_FLAGGEMS_CPP=OFF` because a DTK-compatible `liboperators.so` is absent. Hygon therefore still needs the dependency, build/route integration and device acceptance. MetaX permits an explicitly enabled build with a matching MACA library.
+Prioritize Hygon integration. Its current platform configuration pins `FLAGOS_BUILD_FLAGGEMS_CPP=OFF` because a DTK-compatible `liboperators.so` is absent. Hygon therefore still needs the dependency, build/route integration and device acceptance. MetaX permits an explicitly enabled build with a matching MACA library.
 
 Torch-FL also has a separate Native Host path, selected by `FLAGOS_BUILD_NATIVE_HOST`. Compiling FlagGems host code through that path does not by itself complete the `liboperators.so` wrapper deliverable. Any proposed replacement must explicitly reconcile G2's design and acceptance scope.
 
@@ -61,11 +59,11 @@ Freeze a per-format/operator/platform contract covering packed storage, conversi
 
 ### G4 — FSDP2 experiment
 
-Profile the baseline before selecting changes to sharding, collective scheduling or memory lifetime. Fix the exact Qwen3-30B checkpoint, data, precision, global batch, topology and communication backend. Compare steady-state step time, tokens/s and peak memory alongside gradients, loss and checkpoint resume. The roadmap's cited external “2x” result is motivation, not a Torch-FL performance promise.
+Profile the baseline before selecting changes to sharding, collective scheduling or memory lifetime. Fix the exact Qwen3-30B checkpoint, data, precision, global batch, topology and communication backend. Compare steady-state step time, tokens/s and peak memory alongside gradients, loss and checkpoint resume.
 
 Existing MetaX FSDP2 feature tests and the Qwen3-0.6B comparison are baseline evidence. They do not validate the Qwen3-30B optimization or the Hygon configuration.
 
-**Dependencies and pending decisions:** pin Torch-FL, PyTorch/native ABI, FlagGems, FlagTree and any required FlagCX/runtime artifacts. Confirm the HF version/inventory, C++ overload list and Hygon dependency, low-bit format/operator/platform matrix, FSDP2 strategy/model/topology, and workload-specific quality/performance limits. Historical measurements in the adaptation table require matching source and environment evidence before release use.
+**Dependencies and pending decisions:** pin Torch-FL, PyTorch/native ABI, FlagGems, FlagTree and any required FlagCX/runtime artifacts. Confirm the HF version/inventory, C++ overload list and Hygon dependency, low-bit format/operator/platform matrix, FSDP2 strategy/model/topology, and workload-specific quality/performance limits.
 
 ## Packaging
 
@@ -187,7 +185,7 @@ For the selected Qwen3-30B configuration on both MetaX and Hygon, run the same i
 
 ### Release acceptance
 
-Complete the frozen G1 inventory, the declared G2/G3 capability matrices and their passing installed-wheel tests. Document the G4 experiment and decision without converting an external result into a promised gain. Existing deployments must retain the relevant ordinary-dtype/model/distributed regressions; compare upgrades on matched configurations and verify recovery of the previous working environment. Missing mandatory evidence or a changed scope must be explicit in the tracking issue.
+Complete the frozen G1 inventory, the declared G2/G3 capability matrices and their passing installed-wheel tests. Publish the G4 measurements and adoption decision. Existing deployments must retain the relevant ordinary-dtype/model/distributed regressions; compare upgrades on matched configurations and verify recovery of the previous working environment. Missing mandatory evidence or a changed scope must be explicit in the tracking issue.
 
 ## Related PRs
 
