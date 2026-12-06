@@ -1,13 +1,11 @@
-# FlagOS 2.3 RC 发布清单（草稿）
+# FlagOS 2.3 RC 分支与 tag 计划（待创建）
 # release-stage: rc
-# 25 个仓库 / 30 个候选版本线条目。
-# version 填当前已验证的 RC tag；分支为 RC 集成线，基线分支为切线来源。
-# 普通模块：分支 <模块版本>-rcN；tag v<模块版本>-rcN.postK。
-# 12 月 7 日每条线只切一次 RC；后续固定分支，递增 postK 并更新 version。
-# RC 修复须合回主干（main/master）；每次修订同步 tag、manifest 和包元数据。
-# 模块版本独立编号；各条版本线使用不同的 RC 分支和 tag。
-# null / pending 尚未确认；当前草稿不可用于 vcs import 或发布脚本。
-# 发布前须定值并核验远端分支和 tag；GA 清单在正式发布时生成。
+# 25 个仓库 / 30 个候选版本线条目；version 为拟创建的 RC tag，尚未创建或验收。
+# 普通模块首轮用 rc0.post1；12 月 7 日每条线只切一次 RC，后续固定分支递增 postK。
+# 模块版本独立编号；分支不带 v，普通模块 tag 带 v；同仓库各版本线单独命名。
+# 执行前确认候选范围、同步版本文件并检查重名；tag 建立后核验，再用于 vcs import。
+# RC 修复须合回主干（main/master）；每次修订同步 tag、manifest 与制品版本映射。
+# 验收后 version 记录已验证快照；GA 清单在正式发布时生成。
 
 repositories:
 
@@ -17,223 +15,224 @@ repositories:
   flagtree-triton3.6:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: null
+    version: 0.7.2rc0.post1+triton3.6
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.7.2-rc0-triton3.6
 
   flagtree-triton3.5:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: null
+    version: 0.7.2rc0.post1+triton3.5
     # 基线分支: triton_v3.5.x
-    # 分支: pending
+    # 分支: 0.7.2-rc0-triton3.5
 
   flagtree-triton3.3:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: null
+    version: 0.7.2rc0.post1+triton3.3
     # 基线分支: triton_v3.3.x
-    # 分支: pending
-    # 保留候选，本期是否继续交付待确认。
+    # 分支: 0.7.2-rc0-triton3.3
+    # 当前源码与已发布快照相同；是否重新交付待确认。
 
   flagtree-triton3.8:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: null
+    version: 0.7.2rc0.post1+triton3.8
     # 基线分支: triton_v3.8.x
-    # 分支: pending
+    # 分支: 0.7.2-rc0-triton3.8
     # 云天励飞版本线，是否纳入待确认。
 
   flagtree-cpu:
     type: git
     url: https://github.com/flagos-ai/flagtree-cpu.git
-    version: null
+    version: v0.2.0-rc0.post1
     # 基线分支: triton_v3.7.x
-    # 分支: pending
+    # 分支: 0.2.0-rc0
 
   flagcx:
     type: git
     url: https://github.com/flagos-ai/FlagCX.git
-    version: null
+    version: v0.15.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.15.0-rc0
 
   flagmega:
     type: git
     url: https://github.com/flagos-ai/FlagMega.git
-    version: null
+    version: v0.1.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.1.0-rc0
 
   flagprism:
     type: git
     url: https://github.com/flagos-ai/FlagPrism.git
-    version: null
+    version: v0.1.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.1.0-rc0
 
   # L1 — 算子库
 
   flaggems:
     type: git
     url: https://github.com/flagos-ai/FlagGems.git
-    version: null
+    version: v5.5.0-rc0.post1
     # 基线分支: master
-    # 分支: pending
+    # 分支: 5.5.0-rc0
 
   flagfft:
     type: git
     url: https://github.com/flagos-ai/FlagFFT.git
-    version: null
+    version: v0.3.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.3.0-rc0
 
   flagsparse:
     type: git
     url: https://github.com/flagos-ai/FlagSparse.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   flagdnn:
     type: git
     url: https://github.com/flagos-ai/FlagDNN.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: master
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   flagblas:
     type: git
     url: https://github.com/flagos-ai/FlagBLAS.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: master
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   flagtensor:
     type: git
     url: https://github.com/flagos-ai/FlagTensor.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   flagattention:
     type: git
     url: https://github.com/flagos-ai/FlagAttention.git
-    version: null
+    version: v0.5.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.5.0-rc0
 
   flagcv:
     type: git
     url: https://github.com/flagos-ai/FlagCV.git
-    version: null
+    version: v0.2.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.2.0-rc0
 
   flagrand:
     type: git
     url: https://github.com/flagos-ai/FlagRAND.git
-    version: null
+    version: v0.1.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.1.0-rc0
 
   flagaudio:
     type: git
     url: https://github.com/flagos-ai/FlagAudio.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   flaggems-vllm:
     type: git
     url: https://github.com/flagos-ai/FlagGems-vllm.git
-    version: null
+    version: v0.3.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.3.0-rc0
 
   flaggems-sglang:
     type: git
     url: https://github.com/flagos-ai/FlagGems-sglang.git
-    version: null
+    version: v0.2.0-rc0.post1
     # 基线分支: master
-    # 分支: pending
+    # 分支: 0.2.0-rc0
 
   # L2 — 框架适配及量化
 
   torch-fl:
     type: git
     url: https://github.com/flagos-ai/Torch-FL.git
-    version: null
+    version: v2.10.1rc0
     # 基线分支: main
-    # 分支: pending
-    # Tag 使用 v<版本>rcN；post 修订命名需与构建脚本对齐。
+    # 分支: 2.10.1-rc0
+    # 打 tag 前将包基础版本改为 2.10.1，保持 PyTorch 2.10 ABI。
+    # tag 后续递增 rc1/rc2；RC 分支固定，本仓库不使用 .postK。
 
   vllm-plugin-fl:
     type: git
     url: https://github.com/flagos-ai/vllm-plugin-FL.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
     # 兼容 vLLM 0.24.0。
 
   vllm-plugin-fl-vllm0.32:
     type: git
     url: https://github.com/flagos-ai/vllm-plugin-FL.git
-    version: null
+    version: v0.5.0-rc0.post1
     # 基线分支: 0.5.0-dev
-    # 分支: pending
+    # 分支: 0.5.0-rc0
     # 兼容 vLLM 0.32.0。
 
   sglang-plugin-fl:
     type: git
     url: https://github.com/flagos-ai/sglang-plugin-FL.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: dev/0.5.18
-    # 分支: pending
+    # 分支: 0.4.0-rc0
     # 兼容 SGLang 0.5.18。
 
   sglang-plugin-fl-empty:
     type: git
     url: https://github.com/flagos-ai/sglang-plugin-FL.git
-    version: null
+    version: v0.3.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.3.0-rc0
     # Empty mode，SGLang 0.5.11 基线。
 
   transformerengine-fl:
     type: git
     url: https://github.com/flagos-ai/TransformerEngine-FL.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
 
   megatron-lm-fl:
     type: git
     url: https://github.com/flagos-ai/Megatron-LM-FL.git
-    version: null
+    version: v0.4.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.4.0-rc0
     # 基线待训练运行时矩阵确认。
 
   flagos-compressor:
     type: git
     url: https://github.com/flagos-ai/FlagOS-Compressor.git
-    version: null
+    version: v0.2.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.2.0-rc0
 
   lightx2v-plugin-fl:
     type: git
     url: https://github.com/flagos-ai/lightx2v-plugin-FL.git
-    version: null
+    version: v0.1.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 0.1.0-rc0
 
   # L3 — 应用
 
   flagscale:
     type: git
     url: https://github.com/flagos-ai/FlagScale.git
-    version: null
+    version: v2.2.0-rc0.post1
     # 基线分支: main
-    # 分支: pending
+    # 分支: 2.2.0-rc0
