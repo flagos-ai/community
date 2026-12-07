@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TBD
+**Owner:** [@rdzhu225](https://github.com/rdzhu225)
 
 **SIG:** sig-framework
 

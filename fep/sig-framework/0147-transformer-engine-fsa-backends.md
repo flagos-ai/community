@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TBD
+**Owner:** [@zhaoyinglia](https://github.com/zhaoyinglia), [@Caozhou1995](https://github.com/Caozhou1995), [@lxd-cumt](https://github.com/lxd-cumt)
 
 **SIG:** sig-framework
 
