@@ -2,7 +2,7 @@ name: Sync FlagOS 2.3 release quality project
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "1-59/6 * * * *"
   workflow_dispatch:
 
 permissions:
