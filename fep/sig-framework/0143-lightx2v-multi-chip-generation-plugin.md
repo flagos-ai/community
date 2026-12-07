@@ -4,7 +4,7 @@
 
 **Created:** 2026-10-14
 
-**Owner:** TBD
+**Owner:** [@CherryLemon](https://github.com/CherryLemon)
 
 **SIG:** sig-framework
 

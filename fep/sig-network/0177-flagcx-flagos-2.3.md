@@ -4,7 +4,7 @@
 
 **Created:** 2026-11-16
 
-**Owner:** [@MC952-arch](https://github.com/MC952-arch) (proposed; confirmation pending)
+**Owner:** [@MC952-arch](https://github.com/MC952-arch)
 
 **SIG:** sig-network
 

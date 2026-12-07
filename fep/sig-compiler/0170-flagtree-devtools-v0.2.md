@@ -4,7 +4,7 @@
 
 **Created:** 2026-11-05
 
-**Owner:** TBD
+**Owner:** [@menchunlei](https://github.com/menchunlei)
 
 **SIG:** sig-compiler
 

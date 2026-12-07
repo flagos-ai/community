@@ -4,7 +4,7 @@
 
 **Created:** 2026-11-05
 
-**Owner:** TBD
+**Owner:** [@zhzhcookie](https://github.com/zhzhcookie)
 
 **SIG:** sig-compiler
 
