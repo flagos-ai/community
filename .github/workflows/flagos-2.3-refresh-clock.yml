@@ -1,4 +1,4 @@
-name: Trigger FlagOS 2.3 quality refresh every 15 minutes
+name: Trigger FlagOS 2.3 quality refresh every 6 minutes
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       closed: ${{ steps.project.outputs.closed }}
     steps:
       - id: clock
-        name: Calculate next quarter-hour tick
+        name: Calculate next six-minute tick
         env:
           TICK: ${{ inputs.tick }}
         shell: bash
@@ -39,10 +39,10 @@ jobs:
           set -euo pipefail
           now=$(date +%s)
           # Carry the planned time forward so queue delays do not accumulate.
-          if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && (( TICK <= now && now - TICK < 900 )); then
-            next_tick=$((TICK + 900))
+          if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && (( TICK <= now && now - TICK < 360 )); then
+            next_tick=$((TICK + 360))
           else
-            next_tick=$((now + 900))
+            next_tick=$((now + 360))
           fi
           echo "next_tick=$next_tick" >> "$GITHUB_OUTPUT"
 
@@ -76,7 +76,7 @@ jobs:
     if: >-
       ${{ !cancelled() && needs.refresh.result != 'skipped' &&
           needs.refresh.outputs.closed != 'true' }}
-    # Configure this environment's wait timer to 14 minutes. GitHub holds
+    # Configure this environment's wait timer to 5 minutes. GitHub holds
     # the job without allocating a runner; the runner aligns the final minute.
     environment: flagos-2.3-quality-refresh-delay
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
           target=${NEXT_TICK:-$now}
           delay=$((target - now))
           if (( delay > 90 )); then
-            echo "::error::Check the 14-minute wait timer on the refresh environment."
+            echo "::error::Check the 5-minute wait timer on the refresh environment."
             exit 1
           fi
           if (( delay > 0 )); then sleep "$delay"; fi
