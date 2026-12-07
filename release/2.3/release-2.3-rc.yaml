@@ -155,9 +155,9 @@ repositories:
   vllm-plugin-fl:
     type: git
     url: https://github.com/flagos-ai/vllm-plugin-FL.git
-    version: v0.4.0rc1
+    version: v0.3.1rc1
     # 基线分支: main
-    # 分支: release/v0.4.0
+    # 分支: release/v0.3.1
     # 兼容 vLLM 0.24.0。
 
   vllm-plugin-fl-vllm0.32:
