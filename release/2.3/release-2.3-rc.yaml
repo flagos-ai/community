@@ -10,23 +10,23 @@ repositories:
   flagtree-triton3.6:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: 0.7.2rc1+triton3.6
+    version: 0.8.0rc1+triton3.6
     # 基线分支: main
-    # 分支: release/v0.7.2-triton3.6
+    # 分支: release/v0.8.0-triton3.6
 
   flagtree-triton3.5:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: 0.7.2rc1+triton3.5
+    version: 0.8.0rc1+triton3.5
     # 基线分支: triton_v3.5.x
-    # 分支: release/v0.7.2-triton3.5
+    # 分支: release/v0.8.0-triton3.5
 
   flagtree-triton3.7:
     type: git
     url: https://github.com/flagos-ai/FlagTree.git
-    version: 0.7.2rc1+triton3.7
+    version: 0.8.0rc1+triton3.7
     # 基线分支: triton_v3.7.x
-    # 分支: release/v0.7.2-triton3.7
+    # 分支: release/v0.8.0-triton3.7
 
   flagtree-cpu:
     type: git
