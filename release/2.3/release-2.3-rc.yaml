@@ -176,14 +176,6 @@ repositories:
     # 分支: release/v0.4.0
     # 兼容 SGLang 0.5.18。
 
-  sglang-plugin-fl-empty:
-    type: git
-    url: https://github.com/flagos-ai/sglang-plugin-FL.git
-    version: v0.3.0rc1
-    # 基线分支: main
-    # 分支: release/v0.3.0
-    # Empty mode，SGLang 0.5.11 基线。
-
   transformerengine-fl:
     type: git
     url: https://github.com/flagos-ai/TransformerEngine-FL.git
