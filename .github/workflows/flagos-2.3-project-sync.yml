@@ -2,8 +2,14 @@ name: Sync FlagOS 2.3 release quality project
 
 on:
   schedule:
-    - cron: "1-59/6 * * * *"
+    # Every six minutes from 09:00 through 23:54 Beijing time (UTC+8).
+    - cron: "*/6 1-15 * * *"
   workflow_dispatch:
+    inputs:
+      automatic:
+        description: "Dispatched by the refresh clock; respect the Beijing refresh window"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,4 +29,13 @@ jobs:
       - name: Sync labeled issues, status and priority
         env:
           GH_TOKEN: ${{ secrets.FLAGOS_PROJECT_TOKEN }}
-        run: python3 release/tools/sync-quality-2.3.py
+          AUTOMATIC: ${{ github.event_name == 'schedule' || inputs.automatic }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          hour=$(date -u +%H)
+          if [[ "$AUTOMATIC" == "true" ]] && (( 10#$hour < 1 || 10#$hour >= 16 )); then
+            echo "Outside the Beijing refresh window; skipping automatic sync."
+            exit 0
+          fi
+          python3 release/tools/sync-quality-2.3.py
