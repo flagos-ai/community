@@ -13,6 +13,38 @@ LABEL = "flagos2.3"
 PROJECT = 13
 RELEASE = Path(__file__).resolve().parents[1]
 
+# Repository defaults from the SIG directory, release manifest and component FEPs. Omit disputed
+# or unknown ownership; the project also allows issue-specific assignments.
+REPOSITORY_SIG = {
+    "flagattention": "sig-operator",
+    "flagaudio": "sig-operator",
+    "flagblas": "sig-operator",
+    "flagcv": "sig-operator",
+    "flagdnn": "sig-operator",
+    "flagfft": "sig-operator",
+    "flaggems": "sig-operator",
+    "flaggems-sglang": "sig-operator",
+    "flaggems-vllm": "sig-operator",
+    "flagrand": "sig-operator",
+    "flagsparse": "sig-operator",
+    "flagtensor": "sig-operator",
+    "flagmega": "sig-compiler",
+    "flagprism": "sig-compiler",
+    "flagtree-cpu": "sig-edge",
+    "flagtree": "sig-compiler",
+    "flagcx": "sig-network",
+    "flagos-compressor": "sig-framework",
+    "lightx2v-plugin-fl": "sig-framework",
+    "sglang-plugin-fl": "sig-framework",
+    "torch-fl": "sig-framework",
+    "transformerengine-fl": "sig-framework",
+    "verl-fl": "sig-framework",
+    "vllm-plugin-fl": "sig-framework",
+    "flagscale": "sig-training",
+    "kernelgen": "sig-kernelgen",
+    "kernelgenbench": "sig-kernelgen",
+}
+
 
 def graphql(query, **variables):
     command = ["gh", "api", "graphql", "-f", f"query={query}"]
@@ -67,7 +99,7 @@ def project_items():
       organization(login:$owner){projectV2(number:$number){
         items(first:50,after:$cursor,archivedStates:[ARCHIVED,NOT_ARCHIVED]){
           nodes{id isArchived
-            content{... on Issue{id url state stateReason createdAt closedAt
+            content{... on Issue{id url state stateReason createdAt closedAt repository{name}
               timelineItems(first:1,itemTypes:[ASSIGNED_EVENT]){nodes{...on AssignedEvent{createdAt}}}
               assignees{totalCount}
               labels(first:100){nodes{name}}
@@ -83,6 +115,7 @@ def project_items():
             resolution:fieldValueByName(name:"Resolution SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
             owner:fieldValueByName(name:"Owner SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
             status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+            sig:fieldValueByName(name:"SIG"){...on ProjectV2ItemFieldSingleSelectValue{name}}
             priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
           } pageInfo{hasNextPage endCursor}
         }
@@ -262,6 +295,10 @@ def main():
         priority = next((p for p in ("P0", "P1", "P2") if p in labels), None)
         status = desired_status(item, branches)
         updates = [("Status", "status", status), ("Priority", "priority", priority)]
+        if item["sig"] is None:
+            sig = REPOSITORY_SIG.get(item["content"]["repository"]["name"].lower())
+            if sig:
+                updates.append(("SIG", "sig", sig))
         if status != "Deferred":
             content = item["content"]
             start = local_time(content["createdAt"])
