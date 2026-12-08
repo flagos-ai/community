@@ -9,7 +9,8 @@ on:
         type: string
   schedule:
     # Restart the clock if a handoff was cancelled or GitHub was unavailable.
-    - cron: "23 * * * *"
+    # Start at 09:00 Beijing time (UTC+8); recover hourly during the day.
+    - cron: "0 1-15 * * *"
 
 permissions: {}
 
@@ -27,6 +28,7 @@ jobs:
     permissions:
       actions: write
     outputs:
+      rearm_today: ${{ steps.clock.outputs.rearm_today }}
       next_tick: ${{ steps.clock.outputs.next_tick }}
       closed: ${{ steps.project.outputs.closed }}
     steps:
@@ -38,15 +40,26 @@ jobs:
         run: |
           set -euo pipefail
           now=$(date +%s)
+          # UTC 01:00 to 15:59 is Beijing 09:00 to 23:59.
+          in_window() { local hour=$(( $1 / 3600 % 24 )); (( hour >= 1 && hour < 16 )); }
+          if ! in_window "$now"; then
+            echo "Outside the Beijing refresh window."
+            exit 0
+          fi
+          echo "active=true" >> "$GITHUB_OUTPUT"
           # Carry the planned time forward so queue delays do not accumulate.
           if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && (( TICK <= now && now - TICK < 360 )); then
             next_tick=$((TICK + 360))
           else
             next_tick=$((now + 360))
           fi
+          if in_window "$next_tick"; then
+            echo "rearm_today=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "next_tick=$next_tick" >> "$GITHUB_OUTPUT"
 
       - id: project
+        if: steps.clock.outputs.active == 'true'
         name: Stop the clock when project 13 closes
         env:
           GH_TOKEN: ${{ secrets.FLAGOS_PROJECT_TOKEN }}
@@ -68,13 +81,13 @@ jobs:
             (.conclusion == "success" and (now - (.updated_at | fromdateiso8601)) < 60))' <<< "$runs" >/dev/null; then
             echo "A sync is active or completed in the last minute."
           else
-            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref main
+            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref main -f automatic=true
           fi
 
   rearm:
     needs: refresh
     if: >-
-      ${{ !cancelled() && needs.refresh.result != 'skipped' &&
+      ${{ !cancelled() && needs.refresh.outputs.rearm_today == 'true' &&
           needs.refresh.outputs.closed != 'true' }}
     # Configure this environment's wait timer to 5 minutes. GitHub holds
     # the job without allocating a runner; the runner aligns the final minute.
@@ -99,4 +112,7 @@ jobs:
             exit 1
           fi
           if (( delay > 0 )); then sleep "$delay"; fi
+          # A runner may start late or finish its sleep after midnight.
+          hour=$(date -u +%H)
+          if (( 10#$hour < 1 || 10#$hour >= 16 )); then exit 0; fi
           gh workflow run flagos-2.3-refresh-clock.yml --repo "$GITHUB_REPOSITORY" --ref main -f tick="$target"
