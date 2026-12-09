@@ -8,9 +8,9 @@ on:
         required: false
         type: string
   schedule:
-    # Restart the clock if a handoff was cancelled or GitHub was unavailable.
-    # Start at 09:00 Beijing time (UTC+8); recover hourly during the day.
-    - cron: "0 1-15 * * *"
+    # Restart the clock if a handoff was cancelled or GitHub delayed a run.
+    # Recover 13 minutes after each hour to avoid the top-of-hour queue.
+    - cron: "13 1-15 * * *"
 
 permissions: {}
 
@@ -28,7 +28,7 @@ jobs:
     permissions:
       actions: write
     outputs:
-      rearm_today: ${{ steps.clock.outputs.rearm_today }}
+      delay_environment: ${{ steps.clock.outputs.delay_environment }}
       next_tick: ${{ steps.clock.outputs.next_tick }}
       closed: ${{ steps.project.outputs.closed }}
     steps:
@@ -43,6 +43,13 @@ jobs:
           # UTC 01:00 to 15:59 is Beijing 09:00 to 23:59.
           in_window() { local hour=$(( $1 / 3600 % 24 )); (( hour >= 1 && hour < 16 )); }
           if ! in_window "$now"; then
+            # A delayed evening handoff may arrive just after midnight.
+            # Book the morning timer without reading or syncing the board.
+            if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && in_window "$TICK" &&
+                (( TICK <= now && now - TICK <= 1800 )); then
+              echo "delay_environment=flagos-2.3-quality-overnight-delay" >> "$GITHUB_OUTPUT"
+              echo "next_tick=$(( (TICK / 86400 + 1) * 86400 + 3600 ))" >> "$GITHUB_OUTPUT"
+            fi
             echo "Outside the Beijing refresh window."
             exit 0
           fi
@@ -54,7 +61,11 @@ jobs:
             next_tick=$((now + 360))
           fi
           if in_window "$next_tick"; then
-            echo "rearm_today=true" >> "$GITHUB_OUTPUT"
+            echo "delay_environment=flagos-2.3-quality-refresh-delay" >> "$GITHUB_OUTPUT"
+          else
+            # The final daytime tick books tomorrow's 09:00 Beijing wake-up.
+            next_tick=$(( (now / 86400 + 1) * 86400 + 3600 ))
+            echo "delay_environment=flagos-2.3-quality-overnight-delay" >> "$GITHUB_OUTPUT"
           fi
           echo "next_tick=$next_tick" >> "$GITHUB_OUTPUT"
 
@@ -87,19 +98,19 @@ jobs:
   rearm:
     needs: refresh
     if: >-
-      ${{ !cancelled() && needs.refresh.outputs.rearm_today == 'true' &&
+      ${{ !cancelled() && needs.refresh.outputs.delay_environment != '' &&
           needs.refresh.outputs.closed != 'true' }}
-    # Configure this environment's wait timer to 5 minutes. GitHub holds
-    # the job without allocating a runner; the runner aligns the final minute.
-    environment: flagos-2.3-quality-refresh-delay
+    # GitHub waits 5 minutes by day or 539 minutes overnight without a runner.
+    environment: ${{ needs.refresh.outputs.delay_environment }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     permissions:
       actions: write
     steps:
       - name: Hand off to the next tick on main
         env:
           GH_TOKEN: ${{ github.token }}
+          DELAY_ENVIRONMENT: ${{ needs.refresh.outputs.delay_environment }}
           NEXT_TICK: ${{ needs.refresh.outputs.next_tick }}
         shell: bash
         run: |
@@ -107,12 +118,15 @@ jobs:
           now=$(date +%s)
           target=${NEXT_TICK:-$now}
           delay=$((target - now))
-          if (( delay > 90 )); then
-            echo "::error::Check the 5-minute wait timer on the refresh environment."
+          max_delay=90
+          if [[ "$DELAY_ENVIRONMENT" == "flagos-2.3-quality-overnight-delay" ]]; then
+            max_delay=450
+          fi
+          if (( delay > max_delay )); then
+            echo "::error::Check the wait timer on $DELAY_ENVIRONMENT."
             exit 1
           fi
           if (( delay > 0 )); then sleep "$delay"; fi
-          # A runner may start late or finish its sleep after midnight.
-          hour=$(date -u +%H)
-          if (( 10#$hour < 1 || 10#$hour >= 16 )); then exit 0; fi
+          # The clock checks the actual start time before touching the board.
+          # Even a delayed handoff can book the morning wake-up.
           gh workflow run flagos-2.3-refresh-clock.yml --repo "$GITHUB_REPOSITORY" --ref main -f tick="$target"
