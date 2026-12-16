@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 import json
+import os
 import runpy
 import subprocess
 import time
@@ -94,33 +95,37 @@ def labeled_issues():
     return result
 
 
+ITEM_FRAGMENT = """fragment QualityItem on ProjectV2Item {
+  id isArchived
+  content{... on Issue{id url state stateReason createdAt closedAt repository{name}
+    timelineItems(first:1,itemTypes:[ASSIGNED_EVENT]){nodes{...on AssignedEvent{createdAt}}}
+    assignees{totalCount}
+    labels(first:100){nodes{name}}
+    closedByPullRequestsReferences(first:50,includeClosedPrs:true){nodes{PR_FIELDS}}
+  }}
+  linked:fieldValueByName(name:"Linked pull requests"){
+    ... on ProjectV2ItemFieldPullRequestValue{pullRequests(first:50){nodes{PR_FIELDS}}}
+  }
+  filed:fieldValueByName(name:"提单时间（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
+  due:fieldValueByName(name:"解决截止（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
+  elapsed:fieldValueByName(name:"已用小时"){...on ProjectV2ItemFieldNumberValue{number}}
+  overdue:fieldValueByName(name:"超时小时"){...on ProjectV2ItemFieldNumberValue{number}}
+  resolution:fieldValueByName(name:"Resolution SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+  owner:fieldValueByName(name:"Owner SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+  status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+  sig:fieldValueByName(name:"SIG"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+  priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+}""".replace("PR_FIELDS", "state baseRefName repository{nameWithOwner}")
+
+
 def project_items():
     query = """query($owner:String!, $number:Int!, $cursor:String){
       organization(login:$owner){projectV2(number:$number){
         items(first:50,after:$cursor,archivedStates:[ARCHIVED,NOT_ARCHIVED]){
-          nodes{id isArchived
-            content{... on Issue{id url state stateReason createdAt closedAt repository{name}
-              timelineItems(first:1,itemTypes:[ASSIGNED_EVENT]){nodes{...on AssignedEvent{createdAt}}}
-              assignees{totalCount}
-              labels(first:100){nodes{name}}
-              closedByPullRequestsReferences(first:50,includeClosedPrs:true){nodes{PR_FIELDS}}
-            }}
-            linked:fieldValueByName(name:"Linked pull requests"){
-              ... on ProjectV2ItemFieldPullRequestValue{pullRequests(first:50){nodes{PR_FIELDS}}}
-            }
-            filed:fieldValueByName(name:"提单时间（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
-            due:fieldValueByName(name:"解决截止（北京时间）"){...on ProjectV2ItemFieldTextValue{text}}
-            elapsed:fieldValueByName(name:"已用小时"){...on ProjectV2ItemFieldNumberValue{number}}
-            overdue:fieldValueByName(name:"超时小时"){...on ProjectV2ItemFieldNumberValue{number}}
-            resolution:fieldValueByName(name:"Resolution SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-            owner:fieldValueByName(name:"Owner SLA"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-            status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-            sig:fieldValueByName(name:"SIG"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-            priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-          } pageInfo{hasNextPage endCursor}
+          nodes{...QualityItem} pageInfo{hasNextPage endCursor}
         }
       }}
-    }""".replace("PR_FIELDS", "state baseRefName repository{nameWithOwner}")
+    }""" + ITEM_FRAGMENT
     items = pages(lambda cursor: graphql(query, owner=OWNER, number=PROJECT, cursor=cursor)
                   ["organization"]["projectV2"]["items"])
     return {item["content"]["id"]: item for item in items if (item["content"] or {}).get("id")}
@@ -257,6 +262,61 @@ def update_fields(project_id, changes):
             time.sleep(2 ** (attempt + 1))
 
 
+def reconcile_membership(project_id, issue_id, item):
+    if item is None:
+        result = graphql("""mutation($project:ID!, $issue:ID!){
+          addProjectV2ItemById(input:{projectId:$project,contentId:$issue}){
+            item{...QualityItem}
+          }
+        }""" + ITEM_FRAGMENT, project=project_id, issue=issue_id)
+        item = result["addProjectV2ItemById"]["item"]
+    else:
+        result = graphql("""mutation($project:ID!, $item:ID!){
+          unarchiveProjectV2Item(input:{projectId:$project,itemId:$item}){
+            item{...QualityItem}
+          }
+        }""" + ITEM_FRAGMENT, project=project_id, item=item["id"])
+        item = result["unarchiveProjectV2Item"]["item"]
+
+    if not item:
+        raise RuntimeError(f"No card returned for issue {issue_id}")
+    item_id = item["id"]
+    for delay in (0, 1, 2, 4):
+        if delay:
+            time.sleep(delay)
+            item = graphql("query($id:ID!){node(id:$id){...QualityItem}}" + ITEM_FRAGMENT,
+                           id=item_id)["node"]
+        if item and not item["isArchived"] and (item["content"] or {}).get("id") == issue_id:
+            return item
+    raise RuntimeError(f"Card {item_id} for issue {issue_id} is not readable yet")
+
+
+def priority_from(labels):
+    names = {name.upper() for name in labels}
+    return next((p for p in ("P0", "P1", "P2") if p in names), None)
+
+
+def priority_or_default(issue, labels):
+    priority = priority_from(labels)
+    if priority:
+        return priority
+    # Check the source again before adding P1; preserve all existing labels.
+    path = "repos/" + issue["url"].removeprefix("https://github.com/")
+    current = json.loads(subprocess.check_output(["gh", "api", path]))
+    names = [label["name"] for label in current["labels"]]
+    if LABEL not in names:
+        return None
+    priority = priority_from(names)
+    if priority:
+        return priority
+    updated = json.loads(subprocess.check_output(["gh", "api", path + "/labels",
+                                                  "-f", "labels[]=P1"]))
+    priority = priority_from(label["name"] for label in updated)
+    if not priority:
+        raise RuntimeError("Default P1 label was not returned after adding it")
+    return priority
+
+
 def main():
     project = graphql("""query($owner:String!, $number:Int!){
       organization(login:$owner){projectV2(number:$number){id closed fields(first:50){nodes{
@@ -271,32 +331,40 @@ def main():
     items = project_items()
     added = restored = 0
     changes = []
-    for issue in sorted(issues):
-        if issue not in items:
-            graphql("""mutation($project:ID!, $issue:ID!){
-              addProjectV2ItemById(input:{projectId:$project,contentId:$issue}){item{id}}
-            }""", project=project["id"], issue=issue)
-            added += 1
-        elif items[issue]["isArchived"]:
-            graphql("""mutation($project:ID!, $item:ID!){
-              unarchiveProjectV2Item(input:{projectId:$project,itemId:$item}){item{id}}
-            }""", project=project["id"], item=items[issue]["id"])
-            restored += 1
-    if added or restored:
-        items = project_items()
-
+    failures = []
+    details = []
     branches = rc_branches()
     now = datetime.now(BEIJING)
     for issue in sorted(issues):
-        item = items[issue]
-        labels = {label["name"] for label in item["content"]["labels"]["nodes"]}
-        if LABEL not in labels:
+        item = items.get(issue)
+        try:
+            if item is None or item["isArchived"]:
+                new_card = item is None
+                item = reconcile_membership(project["id"], issue, item)
+                if new_card:
+                    added += 1
+                else:
+                    restored += 1
+            labels = {label["name"] for label in item["content"]["labels"]["nodes"]}
+            if LABEL not in labels:
+                continue
+            priority = priority_or_default(item["content"], labels)
+            if not priority:
+                continue
+        except (subprocess.CalledProcessError, RuntimeError) as error:
+            failures.append((item or {}).get("content", {}).get("url", issue))
+            print(f"::warning::Could not reconcile {failures[-1]}: {error}")
             continue
-        priority = next((p for p in ("P0", "P1", "P2") if p in labels), None)
         status = desired_status(item, branches)
         updates = [("Status", "status", status), ("Priority", "priority", priority)]
         if item["sig"] is None:
-            sig = REPOSITORY_SIG.get(item["content"]["repository"]["name"].lower())
+            options = {o["name"] for o in fields["SIG"]["options"]}
+            sig_labels = labels & options
+            sig = None
+            if len(sig_labels) == 1:
+                sig = next(iter(sig_labels))
+            elif not sig_labels:
+                sig = REPOSITORY_SIG.get(item["content"]["repository"]["name"].lower())
             if sig:
                 updates.append(("SIG", "sig", sig))
         if status != "Deferred":
@@ -313,6 +381,7 @@ def main():
                 ("解决截止（北京时间）", "due", due.strftime("%Y-%m-%d %H:%M") if due else None),
                 ("已用小时", "elapsed", elapsed_hours), ("超时小时", "overdue", overdue_hours),
             ])
+        issue_details = []
         for field_name, key, wanted in updates:
             field = fields[field_name]
             kind = field["dataType"]
@@ -327,8 +396,19 @@ def main():
                 else:
                     value = {property_name: wanted}
             changes.append((item["id"], field["id"], value))
+            if kind == "SINGLE_SELECT":
+                issue_details.append(f"{field_name} → {wanted or '—'}")
+        if issue_details:
+            details.append(f"- {item['content']['url']} · " + ", ".join(issue_details))
     update_fields(project["id"], changes)
-    print(f"Matched {len(issues)} issues. Added {added}, restored {restored}, updated {len(changes)} fields.")
+    summary = (f"Matched {len(issues)} issues. Added {added}, restored {restored}, "
+               f"updated {len(changes)} fields. Pending retry: {len(failures)}.")
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+            print(summary, *details, *failures, sep="\n", file=report)
+    if failures:
+        raise RuntimeError("Pending issues will be retried on the next refresh: " + ", ".join(failures))
 
 
 if __name__ == "__main__":
