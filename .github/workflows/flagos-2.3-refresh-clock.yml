@@ -11,14 +11,16 @@ on:
     # Restart the clock if a handoff was cancelled or GitHub delayed a run.
     # Recover 13 minutes after each hour to avoid the top-of-hour queue.
     - cron: "13 1-15 * * *"
+    - cron: "0 1 * * *"
 
 permissions: {}
 
-# Keep one clock active. A recovery cron and a normal handoff may both queue;
-# either pending run can safely serve as the next tick.
+# A recovery cron or explicit restart must be able to displace a stuck timer.
+# Normal handoffs carry a tick and queue behind their predecessor. The actual
+# project sync runs in a separate concurrency group.
 concurrency:
   group: flagos-2.3-quality-refresh-clock
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'schedule' || inputs.tick == '' }}
 
 jobs:
   refresh:
