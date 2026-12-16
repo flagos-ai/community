@@ -2,12 +2,12 @@ name: Sync FlagOS 2.3 release quality project
 
 on:
   schedule:
-    # Every six minutes from 09:00 through 23:54 Beijing time (UTC+8).
-    - cron: "*/6 1-15 * * *"
+    # Every ten minutes, 09:03 through 23:53 Beijing time. Avoid the top of the hour.
+    - cron: "3-59/10 1-15 * * *"
   workflow_dispatch:
     inputs:
       automatic:
-        description: "Dispatched by the refresh clock; respect the Beijing refresh window"
+        description: "Respect the Beijing refresh window on a manual run"
         type: boolean
         default: false
 
