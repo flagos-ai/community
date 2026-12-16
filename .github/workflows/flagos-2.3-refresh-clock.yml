@@ -15,12 +15,13 @@ on:
 
 permissions: {}
 
-# A recovery cron or explicit restart must be able to displace a stuck timer.
-# Normal handoffs carry a tick and queue behind their predecessor. The actual
-# project sync runs in a separate concurrency group.
+# A delayed environment may stay waiting even when the cancellation API returns
+# 409. Isolate each planned tick. Recovery starts independently and schedules
+# the same next UTC slot as a healthy handoff. Only duplicate ticks supersede
+# one another; the project writer keeps its own single concurrency group.
 concurrency:
-  group: flagos-2.3-quality-refresh-clock
-  cancel-in-progress: ${{ github.event_name == 'schedule' || inputs.tick == '' }}
+  group: flagos-2.3-refresh-slot-${{ inputs.tick || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   refresh:
@@ -55,13 +56,18 @@ jobs:
             echo "Outside the Beijing refresh window."
             exit 0
           fi
-          echo "active=true" >> "$GITHUB_OUTPUT"
-          # Carry the planned time forward so queue delays do not accumulate.
-          if [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]] && (( TICK <= now && now - TICK < 360 )); then
-            next_tick=$((TICK + 360))
-          else
-            next_tick=$((now + 360))
+          if [[ -n "$TICK" ]]; then
+            if ! [[ "$TICK" =~ ^[1-9][0-9]{9}$ ]]; then
+              echo "::error::Invalid tick"
+              exit 1
+            fi
+            if (( now - TICK >= 360 || TICK > now )); then
+              echo "Superseded tick; morning/hourly recovery starts independently."
+              exit 0
+            fi
           fi
+          echo "active=true" >> "$GITHUB_OUTPUT"
+          next_tick=$(( (now / 360 + 1) * 360 ))
           if in_window "$next_tick"; then
             echo "delay_environment=flagos-2.3-quality-refresh-delay" >> "$GITHUB_OUTPUT"
           else
