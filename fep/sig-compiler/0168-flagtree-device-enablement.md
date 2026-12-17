@@ -56,7 +56,7 @@ A backend maintainer incorporates shared changes on `main` while keeping Python/
 |---|---|---|
 | G1.1 | Intellifusion | New compiler/runtime backend for `ifwa:100` on `triton_v3.8.x`. |
 | G1.2 | D-Robotics S600 | Add compiler and runtime integration for S600. |
-| G1.3 | EVAS Intelligence | Integrate the `evas` backend on `main`, targeting `evaca/epoch100` through the EVAS SDK and PyTorch `lpu` device. |
+| G1.3 | EVAS Intelligence | Integrate the `evas` backend on `main`, targeting `evaca/epoch100` through the EVAS SDK and PyTorch `lpu` device, with automatic dual-die scheduling, local-window planning, read-only replica preparation, explicit single-die/dual-die parallel scopes, and LPU Graph stream capture. |
 | G2.1 | NVIDIA B200 | Extend the NVIDIA backend on `main` / Triton 3.6 to the target device. |
 | G2.2 | Iluvatar BI300 | Enable the target device through the Iluvatar backend and matching vendor toolchain. |
 | G2.3 | T-Head 890 | Enable the target device through the PPU backend and matching vendor toolchain. |
@@ -86,7 +86,7 @@ Maintain the item-level migration checklist and documented exceptions for the te
 
 ### Implementation approach
 
-- **G1:** Register each new compiler/runtime backend with FlagTree and integrate it into the build and packaging configuration. EVAS lowers Triton kernels through FLIR to Linalg and SDK operations, then uses EvoFC/`evcc` for executable compilation and the SDK for synchronous launches. Its Triton stream argument does not enable asynchronous SDK execution. S600's concrete integration remains TBD.
+- **G1:** Register each new compiler/runtime backend with FlagTree and integrate it into the build and packaging configuration. The EVAS target design includes the changes proposed in [#1972](https://github.com/flagos-ai/FlagTree/pull/1972). EVAS lowers ordinary `@triton.jit` kernels through pinned FLIR (`e64025a`) to Linalg, SDK `kernel` operations and `memref` (including `triton.language.extra.evas.topk`, EVAS `libdevice` overrides, masked gather/scatter, scalar local-memory bridging, half-precision matmul K-padding and signed-word index fast paths), then uses EvoFC (`fc-opt`/`fc-translate`) and `evcc` for executable compilation. Its runtime provides automatic dual-die scheduling with closed-form local-window planning (falling back to a full-buffer shared bridge when local proofs are unavailable), scoped `ReadonlyDataCache` / `prepare_for_kernel` immutable data reuse, and proactive per-device module-pool LRU eviction. Ordinary launches remain synchronous on the SDK default stream and do not use the Triton stream argument for asynchronous execution; explicit `die_affinity` / `dual_die_parallel` scopes execute concurrently across persistent per-die affinity streams with an exit barrier, and active LPU Graph capture submits asynchronously onto the capturing stream. S600's concrete integration remains TBD.
 - **G2:** Reuse the corresponding existing backend. Use the target device's architecture to select the applicable compilation pipeline, code generation and toolchain, adding the adaptations required by that chip and its runtime. Validate each target chip's supported operators on hardware; the presence of a backend alone does not establish support for the chip.
 - **G3.1:** Use the existing [Python specialization mechanism](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/python/triton/_flagtree_spec.py) for backend-specific module paths and function overrides while reusing common code.
 - **G3.2:** Use the existing [CMake specialization mechanism](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/cmake/FlagTreeBackendSpec.cmake) to select backend source overrides under `spec_cpp/lib`. Backend-only sources without a shared counterpart need explicit backend CMake registration. Preserve documented exceptions and validate both build and execution after migration.
@@ -127,7 +127,7 @@ For EVAS, use its [dedicated build script and prerequisites](https://github.com/
 PYTHON=python3 bash third_party/evas/scripts/build_flagtree_evas.sh --wheel
 ```
 
-This produces the EVAS wheel in `dist/`, including compiler/runtime modules and license notices but excluding SDK binaries. Match the release wheel's Python and system ABI to the target SDK environment. Record the actual LLVM/FLIR revisions; a pre-existing FLIR checkout is reused without revision validation.
+This produces the EVAS wheel in `dist/`, including `libtriton.so`, `triton/FLAGTREE_BACKEND`, EVAS compiler/runtime/language modules and license notices (`LICENSE.FLIR`), while excluding SDK binaries, non-target backends, vendor `triton.spec.*` packages, diagnostic plugins and `triton-opt`, stripping debug symbols and regenerating `RECORD`. Source builds support CPython 3.10–3.14; release wheels must match the target SDK Python and system glibc ABI, and non-default host GCC toolchains are selected explicitly via `EVAS_GCC_INSTALL_DIR` without automatic GCC detection. Record the actual LLVM and FLIR revisions. The target uses LLVM `f6ded0be` and FLIR `e64025a`, while [#1671](https://github.com/flagos-ai/FlagTree/pull/1671) pinned FLIR `4ad96efa`. A pre-existing FLIR checkout is reused without revision validation. Companion scripts under `third_party/evas/scripts/` provide release wheel auditing including ELF section header checks (`verify_release_evas.sh`), offline SDK deployment verification (`deploy_evas.sh`) and session environment setup (`env_evas.sh`).
 
 ## Test Plan
 
@@ -190,7 +190,7 @@ PYTEST
 |---|---|
 | NVIDIA, including B200 acceptance | Existing fused-softmax case below, plus the agreed NVIDIA native-operator inventory. |
 | Intellifusion | Existing IFWA vector-add and masked load/store cases below, plus the agreed IFWA inventory. |
-| EVAS Intelligence | Existing ordinary JIT add example below, plus the agreed EVAS inventory. |
+| EVAS Intelligence | Existing ordinary JIT add example below, tiered host/SDK verification scripts, plus the EVAS FlagGems and FlagGems-vLLM operator inventories in [`fep/sig-operator/evas-backend-operator-libraries.md`](../sig-operator/evas-backend-operator-libraries.md). |
 | S600, BI300, T-Head 890, BW1100, Ascend 950 | Backend-specific runnable entries and required inventories remain TBD; examples for other devices do not substitute for these tests. |
 
 On NVIDIA, run the existing [fused-softmax example](https://github.com/flagos-ai/FlagTree/blob/20e0d0880518c9c77e445a579446337cdcacf4d7/python/tutorials/02-fused-softmax.py) in both environments. It compares FP32 input of shape `(1823, 781)` with PyTorch using `torch.allclose`. Set `FEP_TREE_ROOT` to the absolute path of the pinned source checkout:
@@ -213,6 +213,19 @@ python3 fep_evas_add.py
 ```
 
 The example imports `torch_lpu`, launches an FP32 masked add on `lpu` with 1,000 elements and block size 128, and asserts that the output matches the CPU tensor filled with 2.0. EVAS driver selection and `deploy_evas.sh --check` alone do not execute a device kernel.
+
+For EVAS compiler, runtime and release-wheel verification from the FlagTree source checkout (separate from physical-device numerical acceptance):
+
+```bash
+# Standalone runtime and packaging regressions (no Triton build or SDK required)
+bash third_party/evas/scripts/test_evas.sh --standalone
+# Full host frontend/runtime regression (MLIR lit + host pytest)
+bash third_party/evas/scripts/test_evas.sh --host
+# Real EVAS SDK ELF compilation gate
+bash third_party/evas/scripts/test_evas.sh --sdk --sdk-root /path/to/evas-sdk
+# Release wheel static audit (RECORD, ELF headers, licenses) and isolated smoke
+bash third_party/evas/scripts/verify_release_evas.sh --wheel dist/flagtree-*.whl
+```
 
 2. Run the platform's complete required inventory, covering the supported shapes, dtypes and layouts for reductions, matrix multiplication, attention and other agreed operators. Use the supplied runner's in-process repetition entry and rerun in a fresh process under the documented cache configuration.
 3. Compare all required results with their reference assertions and, for G4.2, the NVIDIA Triton 3.6 run. Check missing, skipped and failed cases using the supporting-test rules below.
@@ -358,7 +371,7 @@ Baseline: [FEP-0098](https://github.com/flagos-ai/community/blob/main/fep/sig-co
 |---|---|---|
 | G1.1 | [#1598](https://github.com/flagos-ai/FlagTree/pull/1598), merged into `triton_v3.8.x`: Intellifusion backend, CModel CI and wheel-delivery workflow. | T1/T2: wheel and physical-device results pending; FlagGems/framework scope TBD. |
 | G1.2 | Implementation PRs TBD. | T1/T2: S600 backend, SDK, hardware and operator scope unconfirmed. |
-| G1.3 | [#1671](https://github.com/flagos-ai/FlagTree/pull/1671), merged into `main`: EVAS compiler/runtime backend and wheel packaging. | T1/T2: SDK-matched wheel and physical-device acceptance pending; broader operator/framework scope TBD. |
+| G1.3 | [#1671](https://github.com/flagos-ai/FlagTree/pull/1671), merged into `main`: EVAS compiler/runtime backend and wheel packaging. [#1972](https://github.com/flagos-ai/FlagTree/pull/1972) proposes the FLIR upgrade, mask lowering, module-cache limits, wheel checks and LPU Graph capture. [FlagGems #10830](https://github.com/flagos-ai/FlagGems/pull/10830) and [FlagGems-vLLM #1593](https://github.com/flagos-ai/FlagGems-vllm/pull/1593) merged the initial [operator backends](../sig-operator/evas-backend-operator-libraries.md). | T1/T2: SDK-matched wheel and physical-device acceptance pending; FlagGems and FlagGems-vLLM operator-suite acceptance tracked alongside the `sig-operator` EVAS FEP. |
 | G2.1 | Existing NVIDIA 3.6 backend; B200-specific implementation PRs, if needed, TBD. | T1/T2: B200 package and device acceptance pending. |
 | G2.2 | Vendor adaptation and implementation PRs TBD. | T1/T2: SDK, package and hardware acceptance pending. |
 | G2.3 | Existing PPU backend and Qwen benchmark infrastructure; 890-specific PRs TBD. | T1/T2: exact SKU, SDK/driver and device acceptance pending. |
