@@ -1,10 +1,10 @@
-# FEP-NNNN: EVAS Backend Support for FlagGems and FlagGems-vLLM
+# FEP-0218: EVAS Backend Support for FlagGems and FlagGems-vLLM
 
 **Status:** `Provisional`
 
 **Created:** 2026-12-15
 
-**Owner:**
+**Owner:** @denis-evas
 
 **SIG:** sig-operator
 
@@ -134,7 +134,7 @@ Both runtimes list `"lpu"` alongside other `PrivateUse1` backends in `set_torch_
 
 ### Cross-SIG Dependencies and Risks
 
-- **Cross-SIG dependency:** Depends on `sig-compiler` ([FEP-0168](../sig-compiler/0168-flagtree-device-enablement.md)) for `flagtree==0.7.0+evas3.6` (automatic dual-die scheduling, `evas.topk`, `ReadonlyDataCache`, and LPU Graph capture).
+- **Cross-SIG dependency:** Depends on `sig-compiler` ([FEP-0168](../sig-compiler/0168-flagtree-device-enablement.md)) for automatic dual-die scheduling, `evas.topk`, `ReadonlyDataCache`, and LPU Graph capture. [FlagTree #1972](https://github.com/flagos-ai/FlagTree/pull/1972) proposes the capture-stream changes.
 - **External runtime dependency:** Execution requires a separately supplied EVAS SDK (`EVAS_SDK_ROOT`) and `torch_lpu` (`torch_lpu==2.11.0+tag.cxx11.abi`).
 - **Upstream test fixture limitations:** Some upstream FlagGems-vLLM test suites construct inputs or run reference computations directly on the target device using native ops not supported by `torch_lpu` (for example `int32` `randperm`, `int64` `bitwise_or`, or large-vocab device `torch.topk`); validating those operators on `EPOCH100` requires CPU-generated inputs and CPU reference evaluation.
 
@@ -211,6 +211,9 @@ pytest tests/test_scaled_dot_product_attention.py --ref=cpu --quick
 
 - **Expected result:** Each operator test executes on `lpu` without silent skips or fallback errors and passes FlagGems' dtype-specific accuracy assertions against CPU references. Full release acceptance runs the agreed EVAS FlagGems operator inventory sequentially on `EPOCH100` hardware and retains raw pass/fail/skip counts.
 
+- **Graph replay.** Capture an EVAS matrix multiplication on the active LPU graph stream. Replay twice, updating the contents of the same input allocation between replays. Choose inputs with different expected outputs and compare each replay with its own CPU reference using the operator's dtype tolerance.
+- **Read-only replicas.** Run the dual-die matrix multiplication twice in one read-only cache scope, keeping the weight and its storage unchanged. Compare both results with the CPU reference. Record the per-die replica identities and weight-copy trace after warm-up. The second call must reuse the prepared replicas and issue no further staging copy for that weight.
+
 ### T3 — FlagGems-vLLM EVAS Registration, Submodule Overrides, and Collection (G3)
 
 - **Feature:** FlagGems-vLLM EVAS vendor registration, `SUPPORTED_FP8_DTYPE` alignment, `_install_ops_overrides()` canonical submodule routing, and test discovery.
@@ -222,11 +225,12 @@ python3 - <<'PY'
 import torch
 import flaggems_vllm
 import flaggems_vllm.ops as ops
+from flaggems_vllm.runtime.backend._evas.ops import router_gemm as evas_router_gemm
 
 assert flaggems_vllm.vendor_name == "evas"
 assert flaggems_vllm.device == "lpu"
 assert flaggems_vllm.SUPPORTED_FP8_DTYPE == torch.float8_e4m3fn
-assert ops.router_gemm is flaggems_vllm.router_gemm
+assert ops.router_gemm is flaggems_vllm.router_gemm is evas_router_gemm
 print("FlagGems-vLLM EVAS registration passed:", flaggems_vllm.vendor_name, flaggems_vllm.device)
 PY
 pytest -q tests --collect-only
@@ -259,7 +263,7 @@ Each row describes a tested configuration or execution path. The reports include
 
 ### Release Acceptance Criteria
 
-- T1–T4 pass on physical EVAS `EPOCH100` hardware with `flagtree==0.7.0+evas3.6` and the matching bundled `torch_lpu` runtime.
+- T1–T4 pass on physical EVAS `EPOCH100` hardware with the release-candidate FlagTree EVAS wheel and matching SDK and `torch_lpu` runtime. Record the wheel filename, SHA-256 and FlagTree commit for the build that exercises capture and replay.
 - Registration, import, or `--collect-only` checks alone do not satisfy acceptance; full numerical results (including explicit fail/skip accounting) must be attached to the tracking issue before moving Status to `Implemented`.
 
 ## Related PRs
