@@ -2,6 +2,8 @@
 
 <div align="center">
 
+[![Slack](https://img.shields.io/badge/Slack-Join%20FlagOS%20Community-4A154B?logo=slack)](#slack)
+
 [![FlagOS 2.1](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/1?label=FlagOS%202.1%20FEPs&color=brightgreen)](https://github.com/flagos-ai/community/milestone/1)
 [![FlagOS 2.3](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/3?label=FlagOS%202.3%20FEPs&color=blue)](https://github.com/flagos-ai/community/milestone/3)
 [![Release Tracker](https://img.shields.io/badge/🚩_Release_Tracker-fep%2FREADME-orange)](fep/README.md#-release-tracker)
@@ -152,10 +154,19 @@ Stay connected and engage with the FlagOS community:
 
 | Channel | Purpose | Contact |
 |---------|---------|---------|
+| 💬 **Slack** | Day-to-day developer collaboration in English and Chinese | [Join FlagOS Community — #community](#slack) |
 | 📧 **Email** | General inquiries and communication | contact@flagos.io |
 | 📱 **WeChat Official Account** | Updates and news | 智源FlagOpen |
 | 💬 **GitHub Discussions** | Technical discussions and Q&A | [flagos-ai/community/discussions](https://github.com/flagos-ai/community/discussions) |
 | 📋 **Mailing List** | Announcements and community updates | [Coming Soon] |
+
+### Slack
+
+[Join the FlagOS Community Slack](https://join.slack.com/t/flagos-ai/shared_invite/zt-4ds384e45-jIGDL1aScD_KY45wlnAoDg) and start in **#community**. You can join without a GitHub organization membership. Ask in English or Chinese. Include the project and version, what you tried, and what happened. For hardware-specific questions, include your accelerator model.
+
+If you can reproduce a bug, search the project's GitHub Issues and add your steps to the matching issue, or open one if needed. Share the issue link in the Slack thread so others can follow the fix. For design questions, link the relevant [FlagOS Enhancement Proposal (FEP)](fep/README.md) and record the outcome in its GitHub discussion or pull request.
+
+For maintainers adding Slack to a project README, link to [this guide](https://github.com/flagos-ai/community/blob/main/README.md#slack) so readers can always find the current invitation.
 
 ## Code of Conduct
 
