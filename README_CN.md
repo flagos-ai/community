@@ -167,6 +167,8 @@ SIG（特别兴趣小组）是技术工作的核心组织。每个 SIG 覆盖一
 
 如果能复现缺陷，请先在项目的 GitHub Issues 中搜索，找到对应 Issue 后补充复现步骤，或在没有相关记录时新建 Issue。把链接贴回 Slack 原讨论串，方便其他人跟进修复进展。讨论设计方案时，附上相关的 [FlagOS 增强提案（FEP）](fep/README_CN.md)，并在 GitHub 上对应的讨论或 PR 中记录结论。
 
+维护者在项目 README 中添加 Slack 入口时，可链接到[这份加入指南](https://github.com/flagos-ai/community/blob/main/README_CN.md#slack)，让读者始终能找到当前邀请。
+
 ## 行为准则
 
 我们致力于为所有社区成员提供热情和包容的环境。所有参与者都应遵守我们的行为准则：

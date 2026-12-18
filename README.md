@@ -166,6 +166,8 @@ Stay connected and engage with the FlagOS community:
 
 If you can reproduce a bug, search the project's GitHub Issues and add your steps to the matching issue, or open one if needed. Share the issue link in the Slack thread so others can follow the fix. For design questions, link the relevant [FlagOS Enhancement Proposal (FEP)](fep/README.md) and record the outcome in its GitHub discussion or pull request.
 
+For maintainers adding Slack to a project README, link to [this guide](https://github.com/flagos-ai/community/blob/main/README.md#slack) so readers can always find the current invitation.
+
 ## Code of Conduct
 
 We are committed to providing a welcoming and inclusive environment for all community members. All participants are expected to adhere to our Code of Conduct:
