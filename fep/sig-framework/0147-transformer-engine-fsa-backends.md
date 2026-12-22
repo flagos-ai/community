@@ -85,7 +85,4 @@ T1–T3 must pass for the agreed matrix using installable release artifacts. Mis
 
 ## Related PRs
 
-| Goals | PR / source | Scope and state | Acceptance |
-|---|---|---|---|
-| G1, G2 | [Megatron-LM-FL #88](https://github.com/flagos-ai/Megatron-LM-FL/pull/88) | Historical Triton/CuTe FSA and headwise CP integration; closed without merge into `release/0.2`. | Forward CP comparison only; T1–T2 pending. |
-| G1–G3 | TBD | Active kernel implementation, TE integration and benchmarks. | T1–T3 pending. |
+No Triton or CUDA FSA implementation PR verified on a FlagOS 2.3 RC branch.

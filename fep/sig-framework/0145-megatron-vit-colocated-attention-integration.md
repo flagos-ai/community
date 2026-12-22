@@ -98,8 +98,8 @@ T1–T3 must pass for the selected model/attention/device matrix, including real
 
 ## Related PRs
 
-| Goals | PR / source | Scope and state | Acceptance |
-|---|---|---|---|
-| G1, G3 | [Megatron colocated communicator](https://github.com/flagos-ai/Megatron-LM-FL/blob/da209536e8ab01e75e98fac6a5705c161d053e3a/megatron/core/models/mimo/comm/colocated_communicator.py) | Existing mainline communication primitive and associated MIMO tests. | Supporting tests; model acceptance pending. |
-| G1, G3 | [FlagScale #1292](https://github.com/flagos-ai/FlagScale/pull/1292) | Open against `main`; Qwen3.5 MIMO, colocated scheduling and separate grid layout. | Candidate T1 recipe; T1–T3 pending. |
-| G2 | [Megatron-LM-FL #218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218), [#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225), [#240](https://github.com/flagos-ai/Megatron-LM-FL/pull/240) | Merged attention prerequisites: DSA THD/CP, CSA/DeepSeek-V4 hybrid and packed THD/CP paths. | Colocated applicability and T2 pending. |
+RC coverage is limited to the attention prerequisites. ViT colocated execution remains unverified.
+
+### Megatron-LM-FL
+
+- `release/v0.4.0` · Attention prerequisites for G2: DSA, CSA and packed context parallelism — [#218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218), [#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225), [#240](https://github.com/flagos-ai/Megatron-LM-FL/pull/240).

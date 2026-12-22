@@ -110,9 +110,7 @@ T1–T3 must pass for the agreed Qwen3.5/Qwen3.6 method/profile matrix. Confirm 
 
 ## Related PRs
 
-| Goals | PR | Scope and state | Acceptance |
-|---|---|---|---|
-| G1 | [Compressor #6](https://github.com/flagos-ai/FlagOS-Compressor/pull/6) | Merged GPTQ, AWQ and native AutoRound methods. | T1 and model-level acceptance tracked separately. |
-| G1 | [Compressor #17](https://github.com/flagos-ai/FlagOS-Compressor/pull/17) | Merged calibrated per-module INT4/INT8 and coverage reporting. | Mixed-policy T1 required. |
-| G1 | [Compressor #18](https://github.com/flagos-ai/FlagOS-Compressor/pull/18) | Open producer corrections used by the runtime stack. | Requalify exports on the selected revision. |
-| G2, G3 | [Compressor #19](https://github.com/flagos-ai/FlagOS-Compressor/pull/19) | Open optional Ascend/NVIDIA runtime and evidence tooling, stacked on #18. | Candidate Qwen3.6/DeepSeek-V4 cases; T2–T3 and Qwen3.5 coverage pending. |
+### FlagOS-Compressor
+
+- `release/v0.2.0` · Calibrated GPTQ, AWQ and AutoRound; per-module INT4/INT8 policies — [#6](https://github.com/flagos-ai/FlagOS-Compressor/pull/6), [#17](https://github.com/flagos-ai/FlagOS-Compressor/pull/17).
+- `release/v0.2.0` · INT8 export, high-precision exclusions and calibration correctness — [#10](https://github.com/flagos-ai/FlagOS-Compressor/pull/10), [#14](https://github.com/flagos-ai/FlagOS-Compressor/pull/14), [#15](https://github.com/flagos-ai/FlagOS-Compressor/pull/15), [#16](https://github.com/flagos-ai/FlagOS-Compressor/pull/16).

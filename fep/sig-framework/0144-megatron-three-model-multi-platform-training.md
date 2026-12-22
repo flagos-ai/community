@@ -100,9 +100,13 @@ All nine combinations must pass T1–T4 using the release artifacts. Each record
 
 ## Related PRs
 
-| Goals | PR | Scope and state | Acceptance |
-|---|---|---|---|
-| G1, G4 | [FlagScale #1196](https://github.com/flagos-ai/FlagScale/pull/1196) | Merged Qwen3.5 model, conversion tools and 27B/35B-A3B recipes. | T1–T4 pending across three platforms. |
-| G1, G4 | [FlagScale #1195](https://github.com/flagos-ai/FlagScale/pull/1195) | Merged DeepSeek-V4 training entry and reduced-size functional case. | Full Flash-Base recipe and acceptance pending. |
-| G1, G2 | [Megatron-LM-FL #202](https://github.com/flagos-ai/Megatron-LM-FL/pull/202), [#218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218), [#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225), [#240](https://github.com/flagos-ai/Megatron-LM-FL/pull/240) | Merged numerical and attention prerequisites, including mHC, DSA, CSA and packed CP. | Model/platform acceptance pending. |
-| G3, G4 | [FlagScale #1340](https://github.com/flagos-ai/FlagScale/pull/1340) | Open Enflame throughput configurations; includes Qwen3.5-27B, reduced-layer DeepSeek-V4 and Qwen3.6. | Partial benchmark infrastructure; does not cover the nine target combinations. |
+### FlagScale
+
+- `release/v2.2.0` · Qwen3.5 recipes, text-only batches and supervised fine-tuning — [#1196](https://github.com/flagos-ai/FlagScale/pull/1196), [#1317](https://github.com/flagos-ai/FlagScale/pull/1317), [#1335](https://github.com/flagos-ai/FlagScale/pull/1335).
+- `release/v2.2.0` · DeepSeek-V4 training, A100 loss reference and packed SFT — [#1195](https://github.com/flagos-ai/FlagScale/pull/1195), [#1324](https://github.com/flagos-ai/FlagScale/pull/1324), [#1343](https://github.com/flagos-ai/FlagScale/pull/1343).
+- `release/v2.2.0` · Training fixes backported to the release branch — [#1375](https://github.com/flagos-ai/FlagScale/pull/1375).
+
+### Megatron-LM-FL
+
+- `release/v0.4.0` · DeepSeek-V4 precision, expert overlap, attention and packed context parallelism — [#202](https://github.com/flagos-ai/Megatron-LM-FL/pull/202), [#214](https://github.com/flagos-ai/Megatron-LM-FL/pull/214), [#218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218), [#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225), [#240](https://github.com/flagos-ai/Megatron-LM-FL/pull/240).
+- `release/v0.4.0` · Training fixes backported to the release branch — [#272](https://github.com/flagos-ai/Megatron-LM-FL/pull/272).

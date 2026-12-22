@@ -115,18 +115,13 @@ Retain commands, numerical results, first-use/tuning measurements where applicab
 
 ## Related PRs
 
-Checked items mean merged implementation or prerequisites; acceptance of the selected operator/device pairs remains pending.
+### FlagTree
 
-- [x] **G1:** [FlagTree #1236](https://github.com/flagos-ai/FlagTree/pull/1236) — explicit configuration contracts and the T-Head MM model-package catalog entry.
-- [x] **G1:** [FlagTree #1478](https://github.com/flagos-ai/FlagTree/pull/1478) — independent child-model versions and shared MUSA graph benchmarking.
-- [x] **G1 prerequisite:** [FlagTree #1629](https://github.com/flagos-ai/FlagTree/pull/1629) — distinct FP8 model identities; hardware format support remains backend dependent.
-- [ ] **G1:** [FlagTree #1891](https://github.com/flagos-ai/FlagTree/pull/1891) — preserve runtime launch parameters, kernel arguments and hooks after ranking; open.
-- [x] **G2:** [FlagTree #1333](https://github.com/flagos-ai/FlagTree/pull/1333) — NVIDIA enhanced layout-conversion removal.
-- [ ] **G2:** implementation links and selected operator coverage on domestic accelerators — to be confirmed.
-- [x] **G3.1 prerequisite:** [FlagTree #1278](https://github.com/flagos-ai/FlagTree/pull/1278) — NVIDIA warp-specialized barriers across outlined helper calls.
-- [ ] **G3.2:** instruction reordering/fusion implementation and selected operator cases — to be confirmed.
-- [x] **G4.1:** [FlagTree #1116](https://github.com/flagos-ai/FlagTree/pull/1116) and [#1189](https://github.com/flagos-ai/FlagTree/pull/1189) — PPU and Moore Threads low-precision capability contracts, conversions and integer-dot support; includes existing paths and extensions.
-- [x] **G4.2:** [FlagTree #1401](https://github.com/flagos-ai/FlagTree/pull/1401) — Moore Threads compatible FP32 accumulator reuse across mixed-precision SQMMA.
-- [x] **G4.1:** [FlagTree #1493](https://github.com/flagos-ai/FlagTree/pull/1493) — MetaX low-precision conversions, matrix operations and data movement.
-- [ ] **G4.1:** [FlagTree #1587](https://github.com/flagos-ai/FlagTree/pull/1587) — HCU FP8/FP4 and integer paths; open.
-- [ ] **G5:** [FlagTree #1166](https://github.com/flagos-ai/FlagTree/pull/1166) — NVIDIA barrier removal and TMA-store synchronization optimization; open.
+- `release/v0.8.0-triton3.6` · FlagTune ranking, platform model packages and dependency checks — [#1236](https://github.com/flagos-ai/FlagTree/pull/1236), [#1478](https://github.com/flagos-ai/FlagTree/pull/1478), [#1585](https://github.com/flagos-ai/FlagTree/pull/1585), [#1629](https://github.com/flagos-ai/FlagTree/pull/1629), [#1891](https://github.com/flagos-ai/FlagTree/pull/1891) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/95eebdb71282b15d6674b39c421bc28e530aaf02)), [#1950](https://github.com/flagos-ai/FlagTree/pull/1950) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/5be3d69e79b85b78716c845b66605cf23017c10e)).
+- `release/v0.8.0-triton3.5` · FlagTune ranking, platform model packages and dependency checks — [#1634](https://github.com/flagos-ai/FlagTree/pull/1634).
+- `release/v0.8.0-triton3.6` · Layout conversion, warp-specialized barriers and pipeline scheduling — [#1278](https://github.com/flagos-ai/FlagTree/pull/1278), [#1333](https://github.com/flagos-ai/FlagTree/pull/1333), [#1517](https://github.com/flagos-ai/FlagTree/pull/1517), [#1592](https://github.com/flagos-ai/FlagTree/pull/1592).
+- `release/v0.8.0-triton3.6` · Low-precision capability contracts, integer dot and accumulator reuse — [#1116](https://github.com/flagos-ai/FlagTree/pull/1116), [#1189](https://github.com/flagos-ai/FlagTree/pull/1189), [#1401](https://github.com/flagos-ai/FlagTree/pull/1401), [#1493](https://github.com/flagos-ai/FlagTree/pull/1493).
+
+### FlagGems
+
+- `release/v5.5.0` · FlagTune predictor dependency checks — [#11683](https://github.com/flagos-ai/FlagGems/pull/11683).

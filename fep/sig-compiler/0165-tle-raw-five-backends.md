@@ -128,21 +128,13 @@ For each agreed workload, record the Raw call site, inputs, dtype, accuracy tole
 
 ## Related PRs
 
-Checkboxes record merge status, not device acceptance.
+### FlagTree
 
-### G1 — backend integration
+- `release/v0.8.0-triton3.5` · Ascend Raw calls and Triton 3.5 Raw foundation — [#1238](https://github.com/flagos-ai/FlagTree/pull/1238), [#1321](https://github.com/flagos-ai/FlagTree/pull/1321).
+- `release/v0.8.0-triton3.6` · Enflame backend, deferred compilation and EFSHMEM — [#602](https://github.com/flagos-ai/FlagTree/pull/602), [#835](https://github.com/flagos-ai/FlagTree/pull/835), [#1619](https://github.com/flagos-ai/FlagTree/pull/1619), [#1653](https://github.com/flagos-ai/FlagTree/pull/1653).
+- `release/v0.8.0-triton3.6` · Kunlunxin, Iluvatar and Hygon Raw paths and operator examples — [#1155](https://github.com/flagos-ai/FlagTree/pull/1155), [#1184](https://github.com/flagos-ai/FlagTree/pull/1184), [#1330](https://github.com/flagos-ai/FlagTree/pull/1330), [#1508](https://github.com/flagos-ai/FlagTree/pull/1508), [#1613](https://github.com/flagos-ai/FlagTree/pull/1613), [#1633](https://github.com/flagos-ai/FlagTree/pull/1633).
+- `release/v0.8.0-triton3.6` · HCU Raw test exclusion — [#1685](https://github.com/flagos-ai/FlagTree/pull/1685).
 
-- [x] [FlagTree #602](https://github.com/flagos-ai/FlagTree/pull/602) (`triton_v3.6.x`) and [#835](https://github.com/flagos-ai/FlagTree/pull/835) (`main`) — Enflame Raw integration and deferred TOPS compilation.
-- [x] [FlagTree #1619](https://github.com/flagos-ai/FlagTree/pull/1619) — Enflame backend/TOPS runtime updates and G2 TopK examples on `main`.
-- [x] [FlagTree #1653](https://github.com/flagos-ai/FlagTree/pull/1653) — Related runtime work: per-kernel Raw initialization hooks and Enflame EFSHMEM integration.
-- [x] [FlagTree #1184](https://github.com/flagos-ai/FlagTree/pull/1184) — Iluvatar Raw integration.
-- [x] [FlagTree #1321](https://github.com/flagos-ai/FlagTree/pull/1321) — Backport the Raw foundation to `triton_v3.5.x`.
-- [x] [FlagTree #1238](https://github.com/flagos-ai/FlagTree/pull/1238) — Ascend Raw call interface and CANN dialect on `triton_v3.5.x`.
-- [x] [FlagTree #1508](https://github.com/flagos-ai/FlagTree/pull/1508) — Hygon HIP/MLIR Raw support, DUSHMEM examples and G2 sorting example.
-- [x] [FlagTree #1613](https://github.com/flagos-ai/FlagTree/pull/1613) — HCU Raw code generation: conditional `dcc` selection with `aillvm` fallback.
-- [x] [FlagTree #1155](https://github.com/flagos-ai/FlagTree/pull/1155) and [#1330](https://github.com/flagos-ai/FlagTree/pull/1330) — Kunlunxin Raw integration.
+### FlagGems
 
-### G2 — operator consumers
-
-- [x] [FlagTree #1633](https://github.com/flagos-ai/FlagTree/pull/1633) — Iluvatar Raw sorting example.
-- [x] [FlagGems #6767](https://github.com/flagos-ai/FlagGems/pull/6767) (`master`) — Kunlunxin reflection-padding object payload and consumer call site; also supports G1 object-path validation.
+- `release/v5.5.0` · Kunlunxin reflection padding object and consumer — [#6767](https://github.com/flagos-ai/FlagGems/pull/6767).

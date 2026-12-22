@@ -159,15 +159,14 @@ Run the published templates/Skills examples against their supplied references an
 
 ## Related PRs
 
-Checked items indicate merged code, not acceptance. Ascend FlagTree PRs target `triton_v3.5.x`; MetaX FlagTree PRs and FLIR PRs target `main`.
+### FlagTree
 
-- [x] Baseline — [FlagTree #974](https://github.com/flagos-ai/FlagTree/pull/974): Ascend CommonIR PoC.
-- [x] G1.1 — [FlagTree #1426](https://github.com/flagos-ai/FlagTree/pull/1426), [FLIR #83](https://github.com/flagos-ai/flir/pull/83): Tensor View access/lowering.
-- [x] G1.1 — [FlagTree #1483](https://github.com/flagos-ai/FlagTree/pull/1483), [FLIR #87](https://github.com/flagos-ai/flir/pull/87): operator examples and bounds-check support. #1483 includes the changes from still-open [#1480](https://github.com/flagos-ai/FlagTree/pull/1480) and [#1482](https://github.com/flagos-ai/FlagTree/pull/1482).
-- [x] G1.1 prerequisite — [FlagTree #1740](https://github.com/flagos-ai/FlagTree/pull/1740): MLIR bytecode v4 for cross-CANN reader compatibility.
-- [ ] G1.1 — [FlagTree #1814](https://github.com/flagos-ai/FlagTree/pull/1814): additional Tensor View examples; open.
-- [x] G1.3 — [FlagTree #1306](https://github.com/flagos-ai/FlagTree/pull/1306), [FLIR #76](https://github.com/flagos-ai/flir/pull/76): lane vectorization and MHC regression.
-- [x] G2.1 base/prerequisite — [FlagTree #1764](https://github.com/flagos-ai/FlagTree/pull/1764): shared CommonIR→TTGIR integration, including MetaX; [#1873](https://github.com/flagos-ai/FlagTree/pull/1873): builder registration without MCTLE.
-- [ ] G2.1 — [FlagTree #1834](https://github.com/flagos-ai/FlagTree/pull/1834) and [FLIR #79](https://github.com/flagos-ai/flir/pull/79): explicit layouts and MMA layout autotuning; open. Earlier [FlagTree #1471](https://github.com/flagos-ai/FlagTree/pull/1471) closed unmerged.
-- [ ] G2.2 — [FLIR #81](https://github.com/flagos-ai/flir/pull/81): Warp IR infrastructure/conversions; open, MetaX end-to-end integration pending.
-- [ ] G1.2, remaining G2.1 cost-model scope, G3 — direct implementation/artifact links and acceptance evidence pending.
+- `release/v0.8.0-triton3.5` · Ascend CommonIR, lane vectorization and TensorView lowering/examples — [#974](https://github.com/flagos-ai/FlagTree/pull/974), [#1306](https://github.com/flagos-ai/FlagTree/pull/1306), [#1426](https://github.com/flagos-ai/FlagTree/pull/1426), [#1483](https://github.com/flagos-ai/FlagTree/pull/1483), [#1740](https://github.com/flagos-ai/FlagTree/pull/1740).
+- `release/v0.8.0-triton3.6` · CommonIR conversion and MetaX builder registration — [#1764](https://github.com/flagos-ai/FlagTree/pull/1764), [#1873](https://github.com/flagos-ai/FlagTree/pull/1873).
+- `release/v0.8.0-triton3.5` · FLIR dependency updates — [#1800](https://github.com/flagos-ai/FlagTree/pull/1800), [#1816](https://github.com/flagos-ai/FlagTree/pull/1816).
+- `release/v0.8.0-triton3.6` · FLIR dependency updates — [#1878](https://github.com/flagos-ai/FlagTree/pull/1878) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/67a558571fc2387f66b81dbef7d890f4b5f80476)).
+
+### FLIR pinned by FlagTree
+
+- `release/v0.8.0-triton3.5`, `release/v0.8.0-triton3.6` · Lane vectorization, TensorView access and bounds checks — [#76](https://github.com/flagos-ai/flir/pull/76), [#83](https://github.com/flagos-ai/flir/pull/83), [#87](https://github.com/flagos-ai/flir/pull/87).
+- `release/v0.8.0-triton3.6` · Layout tuning — [#79](https://github.com/flagos-ai/flir/pull/79).

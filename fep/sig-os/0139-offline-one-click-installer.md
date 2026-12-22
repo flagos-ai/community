@@ -138,8 +138,4 @@ For every bundled version, require dependency/integrity checks, T1–T3 results 
 
 ## Related PRs
 
-| Goals | PR / source | Scope and state | Acceptance |
-|---|---|---|---|
-| G1–G4 | [build-infra #1348](https://github.com/flagos-ai/build-infra/pull/1348) | Merged initial bundle builder, installer, workflow and offline verification into `main`. | Does not establish complete dependency/hash equality or model serving. |
-| G1, G3, G4 | [Current bundle implementation](https://github.com/flagos-ai/build-infra/tree/bbb26b07167e8ef5e2302e6a2497d51cb40dcbfa/scripts/bundle) | Mainline installer and device/compiled-kernel smoke checks, with subsequent fixes. | T1–T3 release runs pending. |
-| G2 | TBD | Complete dependency/hash comparison and same-filename collision checks. | Pending. |
+No installer implementation PR verified on a FlagOS 2.3 RC branch.

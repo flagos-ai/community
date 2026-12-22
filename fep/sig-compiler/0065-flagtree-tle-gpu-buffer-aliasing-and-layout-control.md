@@ -325,7 +325,13 @@ lit -v \
 
 ## Related PRs
 
-- [FlagTree](https://github.com/flagos-ai/FlagTree) — API, compiler, and validation work governed by this FEP
+FlagOS 2.3 carry-over acceptance for shared-memory aliasing and explicit layouts.
+
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · Shared-memory alias allocation and backend lowering — [#826](https://github.com/flagos-ai/FlagTree/pull/826), [#1316](https://github.com/flagos-ai/FlagTree/pull/1316), [#1317](https://github.com/flagos-ai/FlagTree/pull/1317), [#1320](https://github.com/flagos-ai/FlagTree/pull/1320).
+- `release/v0.8.0-triton3.6` · Explicit layouts on PPU, Iluvatar and HCU; propagation through memory and control flow — [#908](https://github.com/flagos-ai/FlagTree/pull/908), [#1367](https://github.com/flagos-ai/FlagTree/pull/1367), [#1409](https://github.com/flagos-ai/FlagTree/pull/1409), [#1410](https://github.com/flagos-ai/FlagTree/pull/1410), [#1536](https://github.com/flagos-ai/FlagTree/pull/1536).
+- `release/v0.8.0-triton3.6` · Enflame alias test exclusions — [#1387](https://github.com/flagos-ai/FlagTree/pull/1387).
 
 ## Implementation History
 

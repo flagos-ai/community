@@ -150,7 +150,14 @@ Decode TPOT excludes prefill and the first token. FlagMega timing includes state
 
 ## Related PRs
 
+### FlagMega
+
+- `release/v0.1.0` · Qwen3.8 IQ4_XS decode and GGUF kernels — [#4](https://github.com/flagos-ai/FlagMega/pull/4), [#8](https://github.com/flagos-ai/FlagMega/pull/8), [#10](https://github.com/flagos-ai/FlagMega/pull/10), [#11](https://github.com/flagos-ai/FlagMega/pull/11).
+- `release/v0.1.0` · FP8 output dtype and context-split attention — [#7](https://github.com/flagos-ai/FlagMega/pull/7), [#9](https://github.com/flagos-ai/FlagMega/pull/9).
+- `release/v0.1.0` · NVIDIA/AMD CI, ROCm test guards and CPU example checks — [#1](https://github.com/flagos-ai/FlagMega/pull/1), [#6](https://github.com/flagos-ai/FlagMega/pull/6), [#12](https://github.com/flagos-ai/FlagMega/pull/12).
+
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · Model compiler, standalone package integration and CUDA lowering — [#1794](https://github.com/flagos-ai/FlagTree/pull/1794), [#1844](https://github.com/flagos-ai/FlagTree/pull/1844) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/cfbfb14ef9fd028251565abe1875aeccf6650d39)), [#1850](https://github.com/flagos-ai/FlagTree/pull/1850) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/050953148ac3eeb78cab915ad3f4e0cda9ad51a1)).
+
 - Prior FEP: [FEP-0096](https://github.com/flagos-ai/community/blob/main/fep/sig-compiler/0096-flagtree-tle-megakernel-and-distributed.md).
-- [x] [FlagTree #1364](https://github.com/flagos-ai/FlagTree/pull/1364) — AMD targets and Qwen3 decode.
-- [x] [FlagTree #1439](https://github.com/flagos-ai/FlagTree/pull/1439) — AMD decode optimization and correctness fixes.
-- [ ] [FlagTree #1498](https://github.com/flagos-ai/FlagTree/pull/1498) — AMD Qwen3.8 IQ4_XS support and regression fixes.

@@ -129,14 +129,8 @@ G1–G3 require the declared capability matrix, passing installed-wheel tests, u
 
 ## Related PRs
 
-These Torch-FL PRs target `main`. Merge state is separate from FlagOS 2.3 acceptance.
+### Torch-FL
 
-| Goals | Implementation / supporting evidence | Acceptance |
-|---|---|---|
-| G1, G3 | [#514](https://github.com/flagos-ai/Torch-FL/pull/514), merged: initial Iluvatar platform and FlagGems integration; [#527](https://github.com/flagos-ai/Torch-FL/pull/527), merged: native ixdnn/ixblas backend. | Historical foundation; use current build/configuration, not the initial route counts or ABI settings. T1–T3 pending for release. |
-| G1, G3 | [#593](https://github.com/flagos-ai/Torch-FL/pull/593), merged: independent CoreX runtime, stream ownership and CPU-PyTorch linkage. | T1/T2 and the selected release environment remain to be qualified. |
-| G1, G2 | [#660](https://github.com/flagos-ai/Torch-FL/pull/660), merged: BF16 vendor GEMM and transposed-weight handling; [#797](https://github.com/flagos-ai/Torch-FL/pull/797), merged: device dtype-cast path. | Bounded operator changes; T3 and complete workload acceptance pending. |
-| G1, G2 | [#784](https://github.com/flagos-ai/Torch-FL/pull/784) / [#790](https://github.com/flagos-ai/Torch-FL/pull/790), merged: fused attention and the extended eligibility gate. | T3/T4; historical measurements do not establish all attention shapes or release-model coverage. |
-| G1–G3 | [#569](https://github.com/flagos-ai/Torch-FL/pull/569), merged: BI-V150 build/test lane and installed CPU-core audit. | Infrastructure; a complete release run and model qualification remain pending. |
-| G3 | [#1028](https://github.com/flagos-ai/Torch-FL/pull/1028), open Draft: a single default Native Host CI wheel and compiler caching. | Proposed build/test-flow changes; not the current main default or completed hardware acceptance. |
-| G2 | Release-model qualification PRs/evidence: TBD. | T4 with the agreed references and full workload matrix. |
+- `release/v2.10.1` · BI-V150 backend registration, native runtime and build/test lane — [#514](https://github.com/flagos-ai/Torch-FL/pull/514), [#527](https://github.com/flagos-ai/Torch-FL/pull/527), [#569](https://github.com/flagos-ai/Torch-FL/pull/569), [#593](https://github.com/flagos-ai/Torch-FL/pull/593), [#698](https://github.com/flagos-ai/Torch-FL/pull/698).
+- `release/v2.10.1` · Operator routing, vendor GEMM, attention and device casts — [#518](https://github.com/flagos-ai/Torch-FL/pull/518), [#605](https://github.com/flagos-ai/Torch-FL/pull/605), [#660](https://github.com/flagos-ai/Torch-FL/pull/660), [#697](https://github.com/flagos-ai/Torch-FL/pull/697), [#745](https://github.com/flagos-ai/Torch-FL/pull/745), [#784](https://github.com/flagos-ai/Torch-FL/pull/784), [#790](https://github.com/flagos-ai/Torch-FL/pull/790), [#797](https://github.com/flagos-ai/Torch-FL/pull/797), [#808](https://github.com/flagos-ai/Torch-FL/pull/808).
+- `release/v2.10.1` · Legacy SDPA test exclusion — [#787](https://github.com/flagos-ai/Torch-FL/pull/787).
