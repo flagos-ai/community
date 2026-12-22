@@ -150,21 +150,14 @@ Compare tuned execution with `autotune=False` on identical workloads, using the 
 
 ## Related PRs
 
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · Kunlunxin and Hygon distributed backends, FlagCX integration and HCU CI — [#1436](https://github.com/flagos-ai/FlagTree/pull/1436) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/d3de18dd9a20dda3841e13cd1796f3d33d893a5f)), [#1441](https://github.com/flagos-ai/FlagTree/pull/1441), [#1580](https://github.com/flagos-ai/FlagTree/pull/1580), [#1788](https://github.com/flagos-ai/FlagTree/pull/1788).
+- `release/v0.8.0-triton3.6` · Function-level local and distributed autotuning — [#1446](https://github.com/flagos-ai/FlagTree/pull/1446).
+- `release/v0.8.0-triton3.6` · Iluvatar distributed test disabled in CI — [#1855](https://github.com/flagos-ai/FlagTree/pull/1855).
+
+### FlagCX
+
+- `release/v0.15.0` · Device IR prerequisites for Hygon and Kunlunxin — [#667](https://github.com/flagos-ai/FlagCX/pull/667), [#678](https://github.com/flagos-ai/FlagCX/pull/678).
+
 - Prior FEP: [FEP-0096](https://github.com/flagos-ai/community/blob/main/fep/sig-compiler/0096-flagtree-tle-megakernel-and-distributed.md).
-
-Checkboxes record merge status, not acceptance.
-
-### G1 — backend integration
-
-- [x] [FlagCX #667](https://github.com/flagos-ai/FlagCX/pull/667) — Prerequisite: Hygon device bitcode and unified Device IR packaging.
-- [x] [FlagCX #678](https://github.com/flagos-ai/FlagCX/pull/678) — Prerequisite: six Kunlunxin device-IR entry points for rank queries, peer pointers and barriers.
-- [ ] [FlagTree #1436](https://github.com/flagos-ai/FlagTree/pull/1436) — Kunlunxin TLE distributed backend.
-- [x] [FlagTree #1441](https://github.com/flagos-ai/FlagTree/pull/1441) — Hygon TLE/FlagCX integration and two-device test workflow; also adds the G2 AllGather + GEMM example.
-
-### G2 — fused operators
-
-- [ ] [FlagTree #1599](https://github.com/flagos-ai/FlagTree/pull/1599) — RS/RMSNorm/AG and Q/KV RMSNorm/AG examples; backend and reference gaps are described in the Test Plan.
-
-### G3 — autotuning
-
-- [x] [FlagTree #1446](https://github.com/flagos-ai/FlagTree/pull/1446) — Function-level local/distributed autotuning and local regressions; graph acceptance remains pending.

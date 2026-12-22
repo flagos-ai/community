@@ -158,42 +158,18 @@ Before `Implementable`, resolve the test-plan gaps above. Before `Implemented`, 
 
 ## Related PRs
 
-Checked = merged; release acceptance is tracked separately. Optional implementations do not enlarge the required scope.
+### FlagCX
 
-### G1 — Device API, IR and bitcode
-
-- [x] [FlagCX #608](https://github.com/flagos-ai/FlagCX/pull/608) — Iluvatar Default path.
-- [x] [#643](https://github.com/flagos-ai/FlagCX/pull/643), [#667](https://github.com/flagos-ai/FlagCX/pull/667) — Hygon HIP/Default API, IR and bitcode.
-- [x] [#676](https://github.com/flagos-ai/FlagCX/pull/676), [#678](https://github.com/flagos-ai/FlagCX/pull/678), [#701](https://github.com/flagos-ai/FlagCX/pull/701) — Kunlunxin bitcode, IR and device-init/signal/counter entry points.
-- [x] [#705](https://github.com/flagos-ai/FlagCX/pull/705), [#741](https://github.com/flagos-ai/FlagCX/pull/741), [#748](https://github.com/flagos-ai/FlagCX/pull/748) — Ascend Default, cann-shmem and AIV/AIC bitcode paths.
-- [x] [#719](https://github.com/flagos-ai/FlagCX/pull/719), [#736](https://github.com/flagos-ai/FlagCX/pull/736) — PPU Default API/IR and bitcode.
-- [x] [#722](https://github.com/flagos-ai/FlagCX/pull/722), [#738](https://github.com/flagos-ai/FlagCX/pull/738) — MUSA Device API and MUSA 5.2 API/IR/kernel/CI integration.
-- [x] [#737](https://github.com/flagos-ai/FlagCX/pull/737) — MetaX Default API/IR and bitcode.
-- [x] [#712](https://github.com/flagos-ai/FlagCX/pull/712), [#749](https://github.com/flagos-ai/FlagCX/pull/749) — Enflame intra-/inter-node Device API paths.
-- [ ] [#707](https://github.com/flagos-ai/FlagCX/pull/707) — Optional DUSHMEM path; open.
-- [ ] [#768](https://github.com/flagos-ai/FlagCX/pull/768) — Enflame unified-IR test suites; open.
-
-### G2 — CI and Torch compatibility
-
-- [x] [#669](https://github.com/flagos-ai/FlagCX/pull/669), [#670](https://github.com/flagos-ai/FlagCX/pull/670), [#671](https://github.com/flagos-ai/FlagCX/pull/671), [#672](https://github.com/flagos-ai/FlagCX/pull/672), [#675](https://github.com/flagos-ai/FlagCX/pull/675) — Ascend, Iluvatar, Kunlunxin, Enflame and MUSA CI.
-- [x] [#690](https://github.com/flagos-ai/FlagCX/pull/690), [#709](https://github.com/flagos-ai/FlagCX/pull/709) — Torch Python coverage and Ascend Torch tests.
-- [x] [#739](https://github.com/flagos-ai/FlagCX/pull/739) — L0–L3 CI levels and explicit platform exclusions.
-
-### G3 — Fused execution and interoperability
-
-- [x] [#697](https://github.com/flagos-ai/FlagCX/pull/697), [#713](https://github.com/flagos-ai/FlagCX/pull/713) — UniRunner fused collectives, CUDA/Hygon kernels and experimental tests.
-- [x] [#733](https://github.com/flagos-ai/FlagCX/pull/733), [#738](https://github.com/flagos-ai/FlagCX/pull/738), [#752](https://github.com/flagos-ai/FlagCX/pull/752), [#750](https://github.com/flagos-ai/FlagCX/pull/750) — PPU, MUSA and MetaX UniRunner/experimental CI extensions.
-- [ ] [#761](https://github.com/flagos-ai/FlagCX/pull/761) — Open communicator-extension/tensor-lifetime foundation; does not implement HCCL name lookup. Earlier [#695](https://github.com/flagos-ai/FlagCX/pull/695) closed unmerged.
-
-### G4 — PD transport prerequisites
-
-- [x] [#700](https://github.com/flagos-ai/FlagCX/pull/700), [#706](https://github.com/flagos-ai/FlagCX/pull/706) — Ascend IPC/GPU registration and VMM/RMA prerequisites; model integration links remain TBD.
-
-### G5 — Network providers
-
-- [x] [#694](https://github.com/flagos-ai/FlagCX/pull/694) — G5.1 DefaultBackend provider-dispatch foundation.
-- [x] [#732](https://github.com/flagos-ai/FlagCX/pull/732) — G5.1 NVIDIA + XPU NetIO GDA integration and tests.
-- [ ] G5.2 INC — Implementation association pending scope/design confirmation.
+- `release/v0.15.0` · Device API, backend dispatch and bitcode: Hygon, Iluvatar and Kunlunxin — [#608](https://github.com/flagos-ai/FlagCX/pull/608), [#643](https://github.com/flagos-ai/FlagCX/pull/643), [#667](https://github.com/flagos-ai/FlagCX/pull/667), [#668](https://github.com/flagos-ai/FlagCX/pull/668), [#676](https://github.com/flagos-ai/FlagCX/pull/676), [#678](https://github.com/flagos-ai/FlagCX/pull/678), [#681](https://github.com/flagos-ai/FlagCX/pull/681), [#701](https://github.com/flagos-ai/FlagCX/pull/701), [#714](https://github.com/flagos-ai/FlagCX/pull/714).
+- `release/v0.15.0` · Ascend Device API, cann-shmem and unified IR — [#705](https://github.com/flagos-ai/FlagCX/pull/705), [#741](https://github.com/flagos-ai/FlagCX/pull/741), [#748](https://github.com/flagos-ai/FlagCX/pull/748), [#754](https://github.com/flagos-ai/FlagCX/pull/754), [#766](https://github.com/flagos-ai/FlagCX/pull/766), [#772](https://github.com/flagos-ai/FlagCX/pull/772) ([RC commit](https://github.com/flagos-ai/FlagCX/commit/2964e5da8c06b10beb5048b174545d9850a49463)).
+- `release/v0.15.0` · PPU, MUSA and MetaX Device API and bitcode — [#719](https://github.com/flagos-ai/FlagCX/pull/719), [#722](https://github.com/flagos-ai/FlagCX/pull/722), [#736](https://github.com/flagos-ai/FlagCX/pull/736), [#737](https://github.com/flagos-ai/FlagCX/pull/737), [#756](https://github.com/flagos-ai/FlagCX/pull/756).
+- `release/v0.15.0` · Enflame intra/inter-node API and IR — [#712](https://github.com/flagos-ai/FlagCX/pull/712), [#749](https://github.com/flagos-ai/FlagCX/pull/749), [#768](https://github.com/flagos-ai/FlagCX/pull/768).
+- `release/v0.15.0` · Device API lifecycle, synchronization, tests and IR caching — [#726](https://github.com/flagos-ai/FlagCX/pull/726), [#735](https://github.com/flagos-ai/FlagCX/pull/735), [#753](https://github.com/flagos-ai/FlagCX/pull/753), [#767](https://github.com/flagos-ai/FlagCX/pull/767) ([RC commit](https://github.com/flagos-ai/FlagCX/commit/fdb97c5a0d403550f41fc6be34f7e81bff8aabe9)).
+- `release/v0.15.0` · Optional Hygon DUSHMEM backend — [#707](https://github.com/flagos-ai/FlagCX/pull/707) ([RC commit](https://github.com/flagos-ai/FlagCX/commit/14b1da6d0d4765650a925876f1b1f3b6f7e7be89)).
+- `release/v0.15.0` · Platform CI, runtime images and Torch coverage — [#665](https://github.com/flagos-ai/FlagCX/pull/665), [#669](https://github.com/flagos-ai/FlagCX/pull/669), [#670](https://github.com/flagos-ai/FlagCX/pull/670), [#671](https://github.com/flagos-ai/FlagCX/pull/671), [#672](https://github.com/flagos-ai/FlagCX/pull/672), [#675](https://github.com/flagos-ai/FlagCX/pull/675), [#690](https://github.com/flagos-ai/FlagCX/pull/690), [#709](https://github.com/flagos-ai/FlagCX/pull/709), [#731](https://github.com/flagos-ai/FlagCX/pull/731), [#739](https://github.com/flagos-ai/FlagCX/pull/739), [#747](https://github.com/flagos-ai/FlagCX/pull/747), [#755](https://github.com/flagos-ai/FlagCX/pull/755), [#757](https://github.com/flagos-ai/FlagCX/pull/757), [#758](https://github.com/flagos-ai/FlagCX/pull/758), [#759](https://github.com/flagos-ai/FlagCX/pull/759), [#762](https://github.com/flagos-ai/FlagCX/pull/762).
+- `release/v0.15.0` · UniRunner fused kernels and experimental CI — [#697](https://github.com/flagos-ai/FlagCX/pull/697), [#713](https://github.com/flagos-ai/FlagCX/pull/713), [#733](https://github.com/flagos-ai/FlagCX/pull/733), [#738](https://github.com/flagos-ai/FlagCX/pull/738), [#750](https://github.com/flagos-ai/FlagCX/pull/750), [#752](https://github.com/flagos-ai/FlagCX/pull/752).
+- `release/v0.15.0` · Ascend IPC, memory registration and symmetric-memory prerequisites for PD transport — [#700](https://github.com/flagos-ai/FlagCX/pull/700), [#706](https://github.com/flagos-ai/FlagCX/pull/706).
+- `release/v0.15.0` · Network provider dispatch and NVIDIA GDA through XPU NetIO — [#694](https://github.com/flagos-ai/FlagCX/pull/694), [#732](https://github.com/flagos-ai/FlagCX/pull/732), [#776](https://github.com/flagos-ai/FlagCX/pull/776) ([RC commit](https://github.com/flagos-ai/FlagCX/commit/f8e3a3422f3fcb16ed5b6d3fe5b22cc5e8ac33d0)).
 
 [baseline]: https://github.com/flagos-ai/community/blob/main/release/2.2/release-2.2.yaml
 [platforms]: https://github.com/flagos-ai/FlagCX/blob/733bff39668108f745f0d52ced29329e880d24c5/.github/configs/platforms.yml

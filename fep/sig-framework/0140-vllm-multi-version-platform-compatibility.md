@@ -193,21 +193,19 @@ Repeat for native/plugin × eager/graph in separate run directories, keeping the
 
 ## Related PRs
 
-### vLLM 0.24 adaptations for FlagOS 2.3
+### vllm-plugin-FL
 
-- [x] [#391](https://github.com/flagos-ai/vllm-plugin-FL/pull/391) — Sunrise attention backend.
-- [x] [#447](https://github.com/flagos-ai/vllm-plugin-FL/pull/447) — Tsingmicro TXDA backend.
-- [x] [#464](https://github.com/flagos-ai/vllm-plugin-FL/pull/464) — Enflame S60 adaptation.
-- [x] [#516](https://github.com/flagos-ai/vllm-plugin-FL/pull/516) — Kunlunxin adaptation.
-- [x] [#561](https://github.com/flagos-ai/vllm-plugin-FL/pull/561) — Kunlunxin P800 CI.
-- [x] [#606](https://github.com/flagos-ai/vllm-plugin-FL/pull/606) — Ascend Qwen3.6 and full-decode graphs.
+- `release/v0.3.1` · vLLM 0.24 platform adapters and graph capture — [#391](https://github.com/flagos-ai/vllm-plugin-FL/pull/391), [#447](https://github.com/flagos-ai/vllm-plugin-FL/pull/447), [#464](https://github.com/flagos-ai/vllm-plugin-FL/pull/464), [#516](https://github.com/flagos-ai/vllm-plugin-FL/pull/516), [#546](https://github.com/flagos-ai/vllm-plugin-FL/pull/546), [#561](https://github.com/flagos-ai/vllm-plugin-FL/pull/561), [#569](https://github.com/flagos-ai/vllm-plugin-FL/pull/569), [#578](https://github.com/flagos-ai/vllm-plugin-FL/pull/578), [#606](https://github.com/flagos-ai/vllm-plugin-FL/pull/606), [#619](https://github.com/flagos-ai/vllm-plugin-FL/pull/619), [#625](https://github.com/flagos-ai/vllm-plugin-FL/pull/625), [#649](https://github.com/flagos-ai/vllm-plugin-FL/pull/649).
+- `release/v0.3.1` · Operator profiling on 0.24 — [#422](https://github.com/flagos-ai/vllm-plugin-FL/pull/422), [#593](https://github.com/flagos-ai/vllm-plugin-FL/pull/593).
+- `release/v0.5.0` · vLLM 0.32 platform adapters — [#615](https://github.com/flagos-ai/vllm-plugin-FL/pull/615), [#659](https://github.com/flagos-ai/vllm-plugin-FL/pull/659), [#674](https://github.com/flagos-ai/vllm-plugin-FL/pull/674), [#675](https://github.com/flagos-ai/vllm-plugin-FL/pull/675), [#693](https://github.com/flagos-ai/vllm-plugin-FL/pull/693), [#697](https://github.com/flagos-ai/vllm-plugin-FL/pull/697), [#703](https://github.com/flagos-ai/vllm-plugin-FL/pull/703), [#706](https://github.com/flagos-ai/vllm-plugin-FL/pull/706), [#711](https://github.com/flagos-ai/vllm-plugin-FL/pull/711), [#715](https://github.com/flagos-ai/vllm-plugin-FL/pull/715), [#726](https://github.com/flagos-ai/vllm-plugin-FL/pull/726), [#766](https://github.com/flagos-ai/vllm-plugin-FL/pull/766), [#818](https://github.com/flagos-ai/vllm-plugin-FL/pull/818).
+- `release/v0.5.0` · vLLM 0.32 graph, worker and kernel dispatch fixes — [#737](https://github.com/flagos-ai/vllm-plugin-FL/pull/737), [#742](https://github.com/flagos-ai/vllm-plugin-FL/pull/742), [#855](https://github.com/flagos-ai/vllm-plugin-FL/pull/855), [#866](https://github.com/flagos-ai/vllm-plugin-FL/pull/866), [#883](https://github.com/flagos-ai/vllm-plugin-FL/pull/883), [#895](https://github.com/flagos-ai/vllm-plugin-FL/pull/895), [#898](https://github.com/flagos-ai/vllm-plugin-FL/pull/898), [#899](https://github.com/flagos-ai/vllm-plugin-FL/pull/899), [#901](https://github.com/flagos-ai/vllm-plugin-FL/pull/901), [#938](https://github.com/flagos-ai/vllm-plugin-FL/pull/938), [#946](https://github.com/flagos-ai/vllm-plugin-FL/pull/946).
+- `release/v0.5.0` · vLLM 0.32 adaptation tests and CI environments — [#758](https://github.com/flagos-ai/vllm-plugin-FL/pull/758), [#770](https://github.com/flagos-ai/vllm-plugin-FL/pull/770), [#785](https://github.com/flagos-ai/vllm-plugin-FL/pull/785), [#844](https://github.com/flagos-ai/vllm-plugin-FL/pull/844), [#845](https://github.com/flagos-ai/vllm-plugin-FL/pull/845), [#846](https://github.com/flagos-ai/vllm-plugin-FL/pull/846), [#849](https://github.com/flagos-ai/vllm-plugin-FL/pull/849), [#853](https://github.com/flagos-ai/vllm-plugin-FL/pull/853), [#863](https://github.com/flagos-ai/vllm-plugin-FL/pull/863), [#867](https://github.com/flagos-ai/vllm-plugin-FL/pull/867), [#876](https://github.com/flagos-ai/vllm-plugin-FL/pull/876), [#884](https://github.com/flagos-ai/vllm-plugin-FL/pull/884), [#919](https://github.com/flagos-ai/vllm-plugin-FL/pull/919), [#942](https://github.com/flagos-ai/vllm-plugin-FL/pull/942), [#943](https://github.com/flagos-ai/vllm-plugin-FL/pull/943), [#949](https://github.com/flagos-ai/vllm-plugin-FL/pull/949).
+- `release/v0.5.0` · Operator profiling on 0.32 — [#617](https://github.com/flagos-ai/vllm-plugin-FL/pull/617).
 
-### vLLM 0.32
+### FlagGems-vllm
 
-- [x] [#615](https://github.com/flagos-ai/vllm-plugin-FL/pull/615) — NVIDIA native CUDA runtime and CI adaptation.
+- `release/v0.3.0` · P800 sampling and grammar; MetaX MoE invalid-route handling — [#1932](https://github.com/flagos-ai/FlagGems-vllm/pull/1932), [#1995](https://github.com/flagos-ai/FlagGems-vllm/pull/1995).
 
-### Operator profiling
+### FlagGems
 
-- [x] [#422](https://github.com/flagos-ai/vllm-plugin-FL/pull/422) — Initial operator profiling workflow.
-- [x] [#593](https://github.com/flagos-ai/vllm-plugin-FL/pull/593) — Eager-reference support and regression tests.
-- [x] [#617](https://github.com/flagos-ai/vllm-plugin-FL/pull/617) — Operator profiling integration and NVIDIA test commands.
+- `release/v5.5.0` · MoE alignment with invalid padding expert IDs — [#12328](https://github.com/flagos-ai/FlagGems/pull/12328).

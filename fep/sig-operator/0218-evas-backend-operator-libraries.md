@@ -268,23 +268,20 @@ Each row describes a tested configuration or execution path. The reports include
 
 ## Related PRs
 
-Baseline and cross-SIG references:
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · EVAS compiler and runtime prerequisite — [#1671](https://github.com/flagos-ai/FlagTree/pull/1671).
+
+### FlagGems
+
+- `release/v5.5.0` · EVAS backend, graph capture and reduction operators — [#12313](https://github.com/flagos-ai/FlagGems/pull/12313).
+
+### FlagGems-vllm
+
+- `release/v0.3.0` · EVAS inference backend, attention and MoE operators — [#1928](https://github.com/flagos-ai/FlagGems-vllm/pull/1928).
+
 - [FEP-0168](../sig-compiler/0168-flagtree-device-enablement.md) — FlagTree EVAS compiler/runtime backend (`G1.3`).
 - [FEP-0020](./0020-flaggems-vllm-operator-library.md) — FlagGems-vLLM fused operator library baseline.
-
-### Merged implementation baselines
-
-| PR | Branch | Merge commit | Scope |
-| --- | --- | --- | --- |
-| [FlagTree #1671](https://github.com/flagos-ai/FlagTree/pull/1671) | `main` | `aebed788` | EVAS compiler and runtime registration, build and wheel packaging |
-| [FlagGems #10830](https://github.com/flagos-ai/FlagGems/pull/10830) | `master` | `f56f0094` | EVAS runtime, core and compatibility operators, tuning and device checks |
-| [FlagGems-vLLM #1593](https://github.com/flagos-ai/FlagGems-vllm/pull/1593) | `main` | `1dc1ba99` | EVAS runtime, inference operators and backend tooling |
-
-### Follow-up PRs under review as of 2026-12-17
-
-- [FlagTree #1972](https://github.com/flagos-ai/FlagTree/pull/1972) updates FLIR, wheel packaging and LPU Graph capture. Track compiler acceptance in [community #189](https://github.com/flagos-ai/community/issues/189).
-- [FlagGems #11840](https://github.com/flagos-ai/FlagGems/pull/11840) fixes operators and adds sum reductions.
-- [FlagGems-vLLM #1823](https://github.com/flagos-ai/FlagGems-vllm/pull/1823) adds GDN, strided KV-cache and ViT attention support.
 
 ## Implementation History
 

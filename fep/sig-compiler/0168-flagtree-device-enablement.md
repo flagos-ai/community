@@ -365,21 +365,19 @@ Where PyTorch Inductor is supported, compare the compiled workload with eager ex
 
 ## Related PRs
 
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · EVAS compiler backend, wheel build and CI — [#1671](https://github.com/flagos-ai/FlagTree/pull/1671), [#1941](https://github.com/flagos-ai/FlagTree/pull/1941) ([RC commit](https://github.com/flagos-ai/FlagTree/commit/1bf342706feef5db97b0ca459c66b4a00b1c089e)).
+- `release/v0.8.0-triton3.6` · Hygon BW1100 CI and Ascend Triton 3.6 backend — [#1514](https://github.com/flagos-ai/FlagTree/pull/1514), [#1597](https://github.com/flagos-ai/FlagTree/pull/1597), [#1637](https://github.com/flagos-ai/FlagTree/pull/1637).
+- `release/v0.8.0-triton3.6` · MetaX, Iluvatar and XPU backend specialization — [#1107](https://github.com/flagos-ai/FlagTree/pull/1107), [#1293](https://github.com/flagos-ai/FlagTree/pull/1293), [#1395](https://github.com/flagos-ai/FlagTree/pull/1395).
+- `release/v0.8.0-triton3.6` · Shared FlagGems and FlagGems-vllm test infrastructure — [#1443](https://github.com/flagos-ai/FlagTree/pull/1443), [#1647](https://github.com/flagos-ai/FlagTree/pull/1647).
+
+### FlagGems
+
+- `release/v5.5.0` · EVAS operator integration for the G1.3 backend — [#12313](https://github.com/flagos-ai/FlagGems/pull/12313).
+
+### FlagGems-vllm
+
+- `release/v0.3.0` · EVAS inference operator integration for G1.3 — [#1928](https://github.com/flagos-ai/FlagGems-vllm/pull/1928).
+
 Baseline: [FEP-0098](https://github.com/flagos-ai/community/blob/main/fep/sig-compiler/0098-flagtree-multi-backend-architecture.md).
-
-| Function | Implementation / related PRs | Acceptance |
-|---|---|---|
-| G1.1 | [#1598](https://github.com/flagos-ai/FlagTree/pull/1598), merged into `triton_v3.8.x`: Intellifusion backend, CModel CI and wheel-delivery workflow. | T1/T2: wheel and physical-device results pending; FlagGems/framework scope TBD. |
-| G1.2 | Implementation PRs TBD. | T1/T2: S600 backend, SDK, hardware and operator scope unconfirmed. |
-| G1.3 | [#1671](https://github.com/flagos-ai/FlagTree/pull/1671), merged into `main`: EVAS compiler/runtime backend and wheel packaging. [#1972](https://github.com/flagos-ai/FlagTree/pull/1972) proposes the FLIR upgrade, mask lowering, module-cache limits, wheel checks and LPU Graph capture. [FlagGems #10830](https://github.com/flagos-ai/FlagGems/pull/10830) and [FlagGems-vLLM #1593](https://github.com/flagos-ai/FlagGems-vllm/pull/1593) merged the initial [operator backends](../sig-operator/0218-evas-backend-operator-libraries.md). | T1/T2: SDK-matched wheel and physical-device acceptance pending; FlagGems and FlagGems-vLLM operator-suite acceptance tracked alongside the `sig-operator` EVAS FEP. |
-| G2.1 | Existing NVIDIA 3.6 backend; B200-specific implementation PRs, if needed, TBD. | T1/T2: B200 package and device acceptance pending. |
-| G2.2 | Vendor adaptation and implementation PRs TBD. | T1/T2: SDK, package and hardware acceptance pending. |
-| G2.3 | Existing PPU backend and Qwen benchmark infrastructure; 890-specific PRs TBD. | T1/T2: exact SKU, SDK/driver and device acceptance pending. |
-| G2.4 | [#1514](https://github.com/flagos-ai/FlagTree/pull/1514) and [#1597](https://github.com/flagos-ai/FlagTree/pull/1597), merged: BW1100 build, FlagGems and Qwen CI configurations. | T1–T4 where supported: release-environment acceptance pending. |
-| G2.5 | [#1637](https://github.com/flagos-ai/FlagTree/pull/1637), merged: Ascend 3.6 backend port, including 950 architecture detection and related compilation handling; complete 950 support scope remains to be confirmed. | T1/T2: 950 toolchain, hardware and device acceptance pending. |
-| G3.1 | [#1422](https://github.com/flagos-ai/FlagTree/pull/1422), open against `main`: XPU Python specialization. Remaining item-to-PR mapping TBD. | T6, applicable T5 regressions and the specialization checklist pending. |
-| G3.2 | Existing `main` foundations: [#1107](https://github.com/flagos-ai/FlagTree/pull/1107) (MetaX) and [#1293](https://github.com/flagos-ai/FlagTree/pull/1293) (Iluvatar), merged; #1293 retains CMake work for a later step. [#985](https://github.com/flagos-ai/FlagTree/pull/985), Draft: MThreads C++ specialization. Remaining item-to-PR mapping TBD. | T6, applicable T5 regressions and completion of the planned checklist remain pending. |
-| G4.1 | Required API implementation PRs TBD. Related [#1507](https://github.com/flagos-ai/FlagTree/pull/1507) is open and restores `triton_key` on Ascend 3.5 only. | T4: required API inventory and caller coverage pending; #1507 does not establish 3.7 API coverage. |
-| G4.2–G4.3 | Existing examples and FlagGems tests linked in T2/T3; additional compatibility-fix PRs TBD. | T2/T3/T5 and full operator regression pending for the agreed release configurations. |
-
-Test infrastructure: [#1443](https://github.com/flagos-ai/FlagTree/pull/1443) and [#1647](https://github.com/flagos-ai/FlagTree/pull/1647), merged, provide the shared FlagGems CI assets and FlagGems-vllm test integration. [#1874](https://github.com/flagos-ai/FlagTree/pull/1874), open, restores EVAS build/test CI; it is separate from the merged backend and device acceptance.

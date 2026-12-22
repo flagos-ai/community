@@ -107,10 +107,7 @@ T1–T3 must pass on the selected model/device matrix using the published wheel 
 
 ## Related PRs
 
-| Goals | PR / source | Scope and state | Acceptance |
-|---|---|---|---|
-| G1 | [Plugin packaging](https://github.com/flagos-ai/lightx2v-plugin-FL/blob/2f21452d4a5ad090f6aa1b4d0b6a8b4f5cebc9bd/pyproject.toml) | Existing wheel metadata, entry point and configurations. | T1 runtime compatibility pending. |
-| G1 | [LightX2V #1126](https://github.com/ModelTC/LightX2V/pull/1126) | Merged upstream platform-plugin discovery hook. | Pin and qualify the upstream/plugin pair. |
-| G2, G3 | [Plugin #7](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/7) | Open norm/attention backend policy and failure-handling changes. | Kernel-path and generation acceptance pending. |
-| G2, G3 | [Plugin #8](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/8) | Open H3 operators, launch examples and documentation. | H3 target-device acceptance pending. |
-| G2, G3 | [Plugin #9](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/9) | Open PPU-ZW810E H3 configurations/documentation; depends on #8. | Specific configuration evidence only; full matrix pending. |
+### lightx2v-plugin-FL
+
+- `release/v0.1.0` · Plugin norm interface and FlagGems attention/RoPE dispatch — [#1](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/1), [#2](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/2), [#3](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/3).
+- `release/v0.1.0` · PPU container build — [#4](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/4).

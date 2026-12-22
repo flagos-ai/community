@@ -189,12 +189,9 @@ Complete the frozen G1 inventory, the declared G2/G3 capability matrices and the
 
 ## Related PRs
 
-Merge state tracks code or test infrastructure, not FlagOS 2.3 acceptance. All PRs below target Torch-FL `main`.
+### Torch-FL
 
-| Goals | Implementation / supporting evidence | Acceptance |
-|---|---|---|
-| G1 | [#236](https://github.com/flagos-ai/Torch-FL/pull/236), merged: official Transformers per-architecture test harness. | T1/T2 and the full seven-platform inventory remain pending. |
-| G2 | [#31](https://github.com/flagos-ai/Torch-FL/pull/31), merged: initial C++ wrappers/tests; [#56](https://github.com/flagos-ai/Torch-FL/pull/56), merged: MetaX integration baseline. Historical switches/routes have since changed; use current build records/configuration. | T1/T3; Hygon dependency/integration PRs and end-to-end acceptance pending. |
-| G3 | [#219](https://github.com/flagos-ai/Torch-FL/pull/219), merged: shared MetaX/Hygon software FP8/FP4 foundation; [#945](https://github.com/flagos-ai/Torch-FL/pull/945), merged: E4M3FN scaled GEMM and packed-FP4 RHS correction. | T1/T4; complete format/platform matrix and release quality evidence pending. |
-| G3 | [#1026](https://github.com/flagos-ai/Torch-FL/pull/1026), open: BW1000-specific FP8 launch path and qualification in Hygon CI. | Proposed implementation/validation work; not merged support or an acceptance result. |
-| G4 | [#62](https://github.com/flagos-ai/Torch-FL/pull/62), merged: MetaX FSDP2 fixes and 0.6B baseline tests. Qwen3-30B optimization PRs: TBD. | T5 on both target vendors remains pending. |
+- `release/v2.10.1` · FlagGems dispatch, MetaX FSDP2 and native execution — [#31](https://github.com/flagos-ai/Torch-FL/pull/31), [#56](https://github.com/flagos-ai/Torch-FL/pull/56), [#62](https://github.com/flagos-ai/Torch-FL/pull/62), [#826](https://github.com/flagos-ai/Torch-FL/pull/826), [#850](https://github.com/flagos-ai/Torch-FL/pull/850), [#851](https://github.com/flagos-ai/Torch-FL/pull/851), [#1131](https://github.com/flagos-ai/Torch-FL/pull/1131), [#1132](https://github.com/flagos-ai/Torch-FL/pull/1132), [#1133](https://github.com/flagos-ai/Torch-FL/pull/1133).
+- `release/v2.10.1` · Low-precision emulation and scaled GEMM — [#219](https://github.com/flagos-ai/Torch-FL/pull/219), [#945](https://github.com/flagos-ai/Torch-FL/pull/945).
+- `release/v2.10.1` · Model coverage and device-placement regressions — [#236](https://github.com/flagos-ai/Torch-FL/pull/236), [#717](https://github.com/flagos-ai/Torch-FL/pull/717), [#1137](https://github.com/flagos-ai/Torch-FL/pull/1137), [#1143](https://github.com/flagos-ai/Torch-FL/pull/1143).
+- `release/v2.10.1` · Native builds and RC dependencies for Linux CI — [#1124](https://github.com/flagos-ai/Torch-FL/pull/1124), [#1129](https://github.com/flagos-ai/Torch-FL/pull/1129).

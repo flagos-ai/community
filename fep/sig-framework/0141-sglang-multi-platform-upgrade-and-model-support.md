@@ -81,8 +81,12 @@ For G3, verify W8A8 loading and accuracy for the selected models on NVIDIA and t
 
 ## Related PRs
 
-- [x] 0.5.18 upgrades: [NVIDIA #89](https://github.com/flagos-ai/sglang-plugin-FL/pull/89), [MUSA #95](https://github.com/flagos-ai/sglang-plugin-FL/pull/95), [Ascend #131](https://github.com/flagos-ai/sglang-plugin-FL/pull/131), [Hygon #138](https://github.com/flagos-ai/sglang-plugin-FL/pull/138), [Iluvatar #139](https://github.com/flagos-ai/sglang-plugin-FL/pull/139).
-- [ ] 0.5.18 integrations: [T-Head #160](https://github.com/flagos-ai/sglang-plugin-FL/pull/160) (derived [#170](https://github.com/flagos-ai/sglang-plugin-FL/pull/170)), [Kunlunxin #155](https://github.com/flagos-ai/sglang-plugin-FL/pull/155) (derived [#169](https://github.com/flagos-ai/sglang-plugin-FL/pull/169)), [MetaX #167](https://github.com/flagos-ai/sglang-plugin-FL/pull/167), [Enflame #168](https://github.com/flagos-ai/sglang-plugin-FL/pull/168).
-- [x] Basic backends: [MetaX #50](https://github.com/flagos-ai/sglang-plugin-FL/pull/50), [Tsingmicro #33](https://github.com/flagos-ai/sglang-plugin-FL/pull/33).
-- [ ] Tsingmicro compatibility and KV-cache fixes: [#133](https://github.com/flagos-ai/sglang-plugin-FL/pull/133).
-- [ ] 0.5.11 Empty integration: [Ascend #74](https://github.com/flagos-ai/sglang-plugin-FL/pull/74), [FLA/MoE operators #120](https://github.com/flagos-ai/sglang-plugin-FL/pull/120), [Hygon #124](https://github.com/flagos-ai/sglang-plugin-FL/pull/124), [Kunlunxin #136](https://github.com/flagos-ai/sglang-plugin-FL/pull/136), [T-Head #145](https://github.com/flagos-ai/sglang-plugin-FL/pull/145).
+### sglang-plugin-FL
+
+- `release/v0.4.0` · SGLang 0.5.18 platform adapters — [#89](https://github.com/flagos-ai/sglang-plugin-FL/pull/89), [#95](https://github.com/flagos-ai/sglang-plugin-FL/pull/95), [#131](https://github.com/flagos-ai/sglang-plugin-FL/pull/131), [#138](https://github.com/flagos-ai/sglang-plugin-FL/pull/138), [#139](https://github.com/flagos-ai/sglang-plugin-FL/pull/139), [#155](https://github.com/flagos-ai/sglang-plugin-FL/pull/155), [#160](https://github.com/flagos-ai/sglang-plugin-FL/pull/160), [#167](https://github.com/flagos-ai/sglang-plugin-FL/pull/167), [#168](https://github.com/flagos-ai/sglang-plugin-FL/pull/168), [#187](https://github.com/flagos-ai/sglang-plugin-FL/pull/187).
+- `release/v0.4.0` · Empty-runtime operators and model execution — [#132](https://github.com/flagos-ai/sglang-plugin-FL/pull/132), [#149](https://github.com/flagos-ai/sglang-plugin-FL/pull/149), [#153](https://github.com/flagos-ai/sglang-plugin-FL/pull/153), [#198](https://github.com/flagos-ai/sglang-plugin-FL/pull/198), [#211](https://github.com/flagos-ai/sglang-plugin-FL/pull/211).
+- `release/v0.4.0` · Vendor CI and Ascend dependency compatibility — [#171](https://github.com/flagos-ai/sglang-plugin-FL/pull/171), [#181](https://github.com/flagos-ai/sglang-plugin-FL/pull/181), [#248](https://github.com/flagos-ai/sglang-plugin-FL/pull/248).
+
+### FlagGems
+
+- `release/v5.5.0` · Hygon division with singleton broadcast strides — [#12263](https://github.com/flagos-ai/FlagGems/pull/12263).

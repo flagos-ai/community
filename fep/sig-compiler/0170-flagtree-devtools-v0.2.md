@@ -188,13 +188,13 @@ All mandatory entries in the agreed five-backend checklist must have usable pack
 
 ## Related PRs
 
-Merge state below tracks implementation only; release acceptance remains pending.
+The FlagOS 2.3 manifest selects FlagPrism v0.1.0. The v0.2 feature set remains unverified.
 
-| Goals | PRs and implementation scope | Acceptance |
-|---|---|---|
-| G1–G3 | [FlagTree #916](https://github.com/flagos-ai/FlagTree/pull/916), merged into `triton_v3.5.x`: Ascend integration baseline. | Retained baseline regression; not evidence for all five targets. |
-| G1–G3 | [FlagTree #1239](https://github.com/flagos-ai/FlagTree/pull/1239) and [FlagPrism #12](https://github.com/flagos-ai/FlagPrism/pull/12), merged into `main`: Enflame compiler/launcher and component support. [FlagPrism #17](https://github.com/flagos-ai/FlagPrism/pull/17), merged: SDK dependency fix. | T1–T4 for the selected Enflame configuration; v0.2 delta/checklist pending. |
-| G1–G3 | [FlagTree #1496](https://github.com/flagos-ai/FlagTree/pull/1496) and [FlagPrism #18](https://github.com/flagos-ai/FlagPrism/pull/18), merged into `main`: MetaX build/launch and MACA/MCPTI component integration. | T1–T4 for the selected MetaX configuration. |
-| G1–G3 | [FlagTree #1661](https://github.com/flagos-ai/FlagTree/pull/1661) and [FlagPrism #19](https://github.com/flagos-ai/FlagPrism/pull/19), merged into `main`: HCU build/launch and HIP/DTK collection. | T1–T4 for the same selected HCU device/SDK across both repositories. |
-| G1–G3 | Kunlunxin and T-Head integration PRs: TBD. | Build support, adapters and executable device tests pending. |
-| G1, G2, G4 | [FlagPrism #13](https://github.com/flagos-ai/FlagPrism/pull/13), merged into `main`: common operator runner. [#20](https://github.com/flagos-ai/FlagPrism/pull/20), merged: vendor adaptation guide; backend guides accompany adapter PRs. | Supporting test/documentation infrastructure; final checklist and T4 reproduction pending. |
+### FlagPrism
+
+- `release/v0.1.0` · v0.1 baseline: Enflame, MetaX and Hygon profiling/debugging — [#12](https://github.com/flagos-ai/FlagPrism/pull/12), [#17](https://github.com/flagos-ai/FlagPrism/pull/17), [#18](https://github.com/flagos-ai/FlagPrism/pull/18), [#19](https://github.com/flagos-ai/FlagPrism/pull/19).
+- `release/v0.1.0` · v0.1 baseline: operator tests, vendor instructions and host dialect compatibility — [#13](https://github.com/flagos-ai/FlagPrism/pull/13), [#20](https://github.com/flagos-ai/FlagPrism/pull/20), [#21](https://github.com/flagos-ai/FlagPrism/pull/21).
+
+### FlagTree
+
+- `release/v0.8.0-triton3.6` · Enflame, MetaX and Hygon integration — [#1239](https://github.com/flagos-ai/FlagTree/pull/1239), [#1496](https://github.com/flagos-ai/FlagTree/pull/1496), [#1661](https://github.com/flagos-ai/FlagTree/pull/1661).

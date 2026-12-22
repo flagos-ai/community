@@ -129,10 +129,8 @@ G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are
 
 ## Related PRs
 
-| Goal | PR / code reference | Scope and merge state | Acceptance |
-|---|---|---|---|
-| G1-G2 | [NVIDIA/TransformerEngine#3401](https://github.com/NVIDIA/TransformerEngine/pull/3401) | Merged to `main`; plugin entry point and attention override prerequisite. | T1-T2 and platform loading checks pending. |
-| G1-G2 | [NVIDIA/TransformerEngine#3513](https://github.com/NVIDIA/TransformerEngine/pull/3513) | Merged to `main`; device abstraction and optional patches hook prerequisite. | T1-T2 and device execution pending. |
-| G1-G2 | [Independent plugin source](https://github.com/lxd-cumt/TransformerEngine-Plugin-FL/tree/f345bd92d39723cfb9d9ab06d5b0b604e91d581f) | Implementation reference in a personal repository; release packaging/compatibility PRs pending. | T1-T2 and supporting checks required. |
-| G2 | [TransformerEngine-Plugin-FL#2](https://github.com/lxd-cumt/TransformerEngine-Plugin-FL/pull/2) | Merged to that repository's `main`; Hygon normalization shape adaptation only. | Device regression and generated-region consistency pending. |
-| G3 | Pending | Downstream integration and migration/checkpoint validation PRs to be linked. | T3 pending. |
+The release branch contains the existing TE-FL fork. No RC implementation PR was verified for the separately packaged upstream plugin.
+
+### TransformerEngine-FL
+
+- `release/v0.4.0` · Existing TE-FL fork: plugin portability tests and Enflame provider resolution — [#160](https://github.com/flagos-ai/TransformerEngine-FL/pull/160), [#165](https://github.com/flagos-ai/TransformerEngine-FL/pull/165).
