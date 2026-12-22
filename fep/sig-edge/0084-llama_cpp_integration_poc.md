@@ -105,9 +105,11 @@ python3 "$tools/spacemit_ttft.py" --build-dir "$build" --model "$dense" \
   --out-dir "$out" --ime-build "$out/no-ime" --cases cancel --quick
 ```
 
-Check both trials in `$out/ttft.jsonl`. Expect `finished_before_close=false`
-without a connection error and HTTP 200 on each follow-up. If data arrived
-before disconnect, mark that trial untested.
+Check both trials in `$out/ttft.jsonl`. Confirm the server accepted each long
+request via its HTTP 200 status line or a matching task in `$out/server-cancel.log`.
+Require `error=null`, `finished_before_close=false` and a close near 500 ms.
+If data arrived first, repeat that trial. Each follow-up must return HTTP 200
+with `as_asked=true`.
 
 ### Reporting
 
