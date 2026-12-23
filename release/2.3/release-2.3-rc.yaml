@@ -1,7 +1,7 @@
 # FlagOS 2.3 RC 发布计划（待创建）
 # release-stage: rc
 # version 为拟建 tag，创建并核验后方可用于 vcs import。
-# 固定发布分支，候选 tag 从 rc1 递增；修复合回 main/master。
+# 固定发布分支；修复合回 main/master。
 
 repositories:
 
@@ -202,6 +202,13 @@ repositories:
     type: git
     url: https://github.com/flagos-ai/lightx2v-plugin-FL.git
     version: v0.1.0rc1
+    # 基线分支: main
+    # 分支: release/v0.1.0
+
+  ggml-flagos:
+    type: git
+    url: https://github.com/flagos-ai/ggml-flagos.git
+    version: v0.1.0rc
     # 基线分支: main
     # 分支: release/v0.1.0
 
