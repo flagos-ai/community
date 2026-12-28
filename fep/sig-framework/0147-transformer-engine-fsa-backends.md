@@ -8,7 +8,7 @@
 
 **SIG:** sig-framework
 
-**Target Version:** FlagOS 2.3
+**Target Version:** Next FlagOS release (original target: FlagOS 2.3)
 
 ---
 
