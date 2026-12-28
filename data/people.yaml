@@ -9,98 +9,114 @@
 #     `{org: X, from: <date their new-org contributions begin>}` and close the
 #     prior one with `to:` at that same date; non-overlapping bands keep history
 #     exact (pre-date commits → old org, post-date → new org).
-# orgs: affiliation targets; `domains` is a corporate-domain fallback so
-#   people on that domain need no explicit listing.
-# Governance (sigs, projects) references people by github id as a foreign key.
+# orgs:
 
 orgs:
+
+  - id: advancedcompiler
+    name: AdvancedCompiler
+    name_cn: AdvancedCompiler
+
   - id: baai
     name: BAAI
     name_cn: 智源研究院
     domains: [baai.ac.cn]
-  - id: metax
-    name: MetaX
-    name_cn: 沐曦
-    domains: [metax-tech.com]
+
   - id: cambricon
     name: Cambricon
     name_cn: 寒武纪
     domains: [cambricon.com, internal.cambricon.com]
-  - id: tsingmicro
-    name: TsingMicro
-    name_cn: 清微智能
-    domains: [tsingmicro.com]
+
   - id: enflame
     name: Enflame
     name_cn: 燧原科技
     domains: [enflame-tech.com]
-  - id: iluvatar
-    name: Iluvatar
-    name_cn: 天数智芯
-    domains: [iluvatar.com]
-  - id: mthreads
-    name: Moore Threads
-    name_cn: 摩尔线程
-    domains: [mthreads.com]
-  - id: kunlunxin
-    name: Kunlunxin
-    name_cn: 昆仑芯
-    domains: [kunlunxin.com]
-  - id: kmcompiler
-    name: KMCompiler
-    name_cn: KMCompiler
-    domains: [compiler-dev.com]
-  - id: advancedcompiler
-    name: AdvancedCompiler
-    name_cn: AdvancedCompiler
-  - id: siliconflow
-    name: SiliconFlow
-    name_cn: 硅基流动
-    domains: [siliconflow.cn]
-  - id: perfxlab
-    name: PerfXLab
-    name_cn: 澎峰科技
-  - id: qingcheng
-    name: Qingcheng.AI
-    name_cn: 清程极智
-  - id: sunrise
-    name: Sunrise（曦望）
-    name_cn: 曦望
-  - id: spacemit
-    name: SpaceMiT
-    name_cn: 进迭时空
-    domains: [spacemit.com]
-  - id: hygon
-    name: Hygon
-    name_cn: 海光
 
   - id: huawei
     name: Huawei
     name_cn: 华为
     domains: [huawei.com]
 
+  - id: hygon
+    name: Hygon
+    name_cn: 海光
+
+  - id: iluvatar
+    name: Iluvatar
+    name_cn: 天数智芯
+    domains: [iluvatar.com]
+
+  - id: kmcompiler
+    name: KMCompiler
+    name_cn: KMCompiler
+    domains: [compiler-dev.com]
+
   - id: kubuds
     name: Kubuds
     name_cn: Kubuds
 
-  - id: thead
-    name: T-Head
-    name_cn: 平头哥
+  - id: kunlunxin
+    name: Kunlunxin
+    name_cn: 昆仑芯
+    domains: [kunlunxin.com]
+
+  - id: metax
+    name: MetaX
+    name_cn: 沐曦
+    domains: [metax-tech.com]
+
+  - id: mthreads
+    name: Moore Threads
+    name_cn: 摩尔线程
+    domains: [mthreads.com]
 
   - id: nvidia
     name: NVIDIA
     name_cn: 英伟达
     domains: [nvidia.com]
+
+  - id: perfxlab
+    name: PerfXLab
+    name_cn: 澎峰科技
+
+  - id: qingcheng
+    name: Qingcheng.AI
+    name_cn: 清程极智
+
   - id: qujing
     name: Approaching.AI
     name_cn: 趋境科技
+
+  - id: siliconflow
+    name: SiliconFlow
+    name_cn: 硅基流动
+    domains: [siliconflow.cn]
+
+  - id: spacemit
+    name: SpaceMiT
+    name_cn: 进迭时空
+    domains: [spacemit.com]
+
+  - id: sunrise
+    name: Sunrise（曦望）
+    name_cn: 曦望
+
+  - id: thead
+    name: T-Head
+    name_cn: 平头哥
+
   - id: tiankuan
     name: Tiankuan
     name_cn: 天宽科技
 
+  - id: tsingmicro
+    name: TsingMicro
+    name_cn: 清微智能
+    domains: [tsingmicro.com]
+
 people:
 
-  - id: 0songhan
+  - id: "0songhan"
     name: 0songHan
     emails: ["150684670+0songhan@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
@@ -110,102 +126,147 @@ people:
     emails: ["wangzhen@baai.ac.cn", "23097963+0x45f@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
+  - id: "1016qqz"
+    name: 1016qqz
+    emails: ["41997126+1016qqz@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
   - id: "103yiran"
-    name: "103yiran"
+    name: 103yiran
     emails: ["1039105206@qq.com", "103915206@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: AdvancedCompiler
+  - id: "2005WUYU"
+    name: 许智程
+    emails: ["xuzhch27@mail2.sysu.edu.cn"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "AdvancedCompiler"
     name: AdvancedCompiler
     emails: ["pikachu_jun@outlook.com"]
     affiliations: [{ org: advancedcompiler }]
 
-  - id: alex-spacemit
+  - id: "alex-spacemit"
     name: alex-spacemit
     emails: ["jinghui.huang@spacemit.com"]
     affiliations: [{ org: spacemit }]
 
-  - id: alvin-ychen
+  - id: "alvin-ychen"
     name: Alvin-YCHEN
     emails: ["31070581+alvin-ychen@users.noreply.github.com", "chy_24@163.com"]
     affiliations: [{ org: metax }]
 
-  - id: ankaluoer
+  - id: "ankaluoer"
     name: Ankaluoer
     emails: ["131965967+ankaluoer@users.noreply.github.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: anxinqi
+  - id: "anxinqi"
     name: anxinqi
     emails: ["anxinqi@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: aoyulong
+  - id: "aoyulong"
     name: 敖玉龙
     emails: ["aoyulong@outlook.com"]
     affiliations: [{ org: baai }]
 
-  - id: arashifeng
+  - id: "arashifeng"
     name: arashifeng
     emails: ["63136177+arashifeng@users.noreply.github.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: armstrongttwalker-alt
+  - id: "armstrongttwalker-alt"
     name: 赵志强
     emails: ["armstrongttwalker@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: Ason93
+  - id: "Ason93"
     name: Ason93
     emails: ["18817617225@163.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: awayzjj
+  - id: "aswars"
+    name: aswars
+    emails: ["62996133+aswars@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "awayzjj"
     name: awayzjj
     emails: ["junjian.zhan@iluvatar.com", "zjj51234@foxmail.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: baoqi.liu
+  - id: "Baibaione"
+    name: 赵胤熙
+    emails: ["zhaoyinxi0@gmali.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "baoqi.liu"
     name: baoqi.liu
     emails: ["baoqi.liu@enflame-tech.com"]
     affiliations: [{ org: enflame }]
 
-  - id: baoqiliu
+  - id: "baoqiliu"
     name: 刘宝琦
     emails: ["147715075+baoqiliu@users.noreply.github.com"]
     affiliations: [{ org: enflame }]
 
-  - id: Bigeyes
+  - id: "Bigeyes"
     name: 全俊坤
     emails: ["qjk595391@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: bin913
+  - id: "bin913"
     name: 张宾
     emails: ["842884726@qq.com"]
     affiliations: [{ org: perfxlab }]
 
-  - id: Bowen12992
+  - id: "BingGeX"
+    name: 谢鸿斌
+    emails: ["xiehongbin@perfxlab.com"]
+    affiliations: [{ org: perfxlab }]
+
+  - id: "Bowen12992"
     name: 张博
     emails: ["zhangbluestars@gmail.com", "81504862+Bowen12992@users.noreply.github.com", "zhangbo.sjtu@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: bwbwzzz
+  - id: "brianlcy123"
+    name: brianlcy123
+    emails: ["brianlcy123@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "BrianPei"
+    name: BrianPei
+    emails: ["kaworu228@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "bwbwzzz"
     name: bwbwzzz
     emails: ["96050438+bwbwzzz@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: Caozhou1995
+  - id: "Caozhou1995"
     name: 曹州
     emails: ["caozhou@radi.ac.cn"]
     affiliations: [{ org: baai }]
 
-  - id: ceci3
+  - id: "ceci3"
     name: 吕梦思
     emails: ["592712189@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: cheersluvs
+  - id: "chai-xiaonan"
+    name: chai-xiaonan
+    emails: ["3072824838@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "changsci"
+    name: changsci
+    emails: ["89329967+changsci@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "cheersluvs"
     name: cheersluvs
     emails: ["52296506+cheersluvs@users.noreply.github.com"]
     affiliations: [{ org: kmcompiler }]
@@ -215,255 +276,385 @@ people:
     emails: ["hui.chen@enflame-tech.com"]
     affiliations: [{ org: enflame }]
 
-  - id: chen98038
+  - id: "chen98038"
     name: 陈浩
     emails: ["44060589+chen98038@users.noreply.github.com"]
     affiliations: [{ org: perfxlab }]
+
+  - id: "chencjcj"
+    name: 陈军
+    emails: ["1179242018@qq.com"]
+    affiliations: [{ org: siliconflow }]
 
   - id: "Cheng Li"
     name: Cheng Li
     emails: ["shiptux@gmail.com"]
     affiliations: [{ org: kubuds }]
 
-  - id: cheng874
+  - id: "cheng874"
     name: 李程
     emails: ["licheng_0205@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: chengjiahui
+  - id: "chengjiahui"
     name: chengjiahui
     emails: ["jiahui.cheng@metax-tech.com"]
     affiliations: [{ org: metax }]
 
-  - id: chenkc2025
+  - id: "chenkc2025"
     name: chenkc2025
     emails: ["chenkc2025@163.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: chenmiao1919
+  - id: "chenmiao1919"
     name: chenmiao1919
     emails: ["165134474+chenmiao1919@users.noreply.github.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: CherryLemon
+  - id: "Chenrui.He"
+    name: Chenrui.He
+    emails: ["hechenrui123@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "CherryLemon"
     name: 武永基
     emails: ["cherrylemon@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: chongzhouyang
+  - id: "chongzhouyang"
     name: chongzhouyang
     emails: ["chongzhou.yang@enflame-tech.com", "yang605439282@163.com"]
     affiliations: [{ org: enflame }]
 
-  - id: chx7514
+  - id: "chx7514"
     name: chx7514
     emails: ["49188554+chx7514@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: clytou
+  - id: "cifar10"
+    name: cifar10
+    emails: ["41565156+cifar10@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "cjwystz"
+    name: 陈嘉伟
+    emails: ["2451427796@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "clytou"
     name: 陈旅游
     emails: ["142978647+clytou@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: cocytus486
+  - id: "cocytus486"
     name: Cocytus
     emails: ["150886841+cocytus486@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: coyechen
+  - id: "coyechen"
     name: Coye_Chen
     emails: ["52786734+coyechen@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: creaspoggg
+  - id: "creaspoggg"
     name: creaspoggg
     emails: ["30494669+creaspoggg@users.noreply.github.com"]
     affiliations: [{ org: hygon }]
 
-  - id: cuichaowen
+  - id: "cshujie131-bot"
+    name: 陈树杰
+    emails: ["1372963173@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "cuichaowen"
     name: cuichaowen
     emails: ["939136265@qq.com", "cuichaowen@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: cyber-pioneer
+  - id: "cuizihua"
+    name: 王若冰
+    emails: ["3166241284@qq.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "cyber-pioneer"
     name: 陈卓
     emails: ["chenzhuo@tju.edu.cn"]
     affiliations: [{ org: baai }]
 
-  - id: cyx11111
+  - id: "cyx11111"
     name: cyx11111
     emails: ["1643042751@qq.com"]
     affiliations: [{ org: sunrise }]
 
-  - id: DannyP0
+  - id: "Da Liu"
+    name: 刘炟
+    emails: ["liud33787@gmail.com"]
+    affiliations: [{ org: siliconflow }]
+
+  - id: "DannyP0"
     name: DannyP0
     emails: ["fanglai.peng@iluvatar.com", "14259448+dannyp0@users.noreply.github.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: Dayrker
+  - id: "darryl233"
+    name: darryl233
+    emails: ["75082260+darryl233@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Dayrker"
     name: Dayrker
     emails: ["421712389@qq.com", "dayrker@zju.edu.cn"]
     affiliations: [{ org: sunrise }]
 
-  - id: Denis
+  - id: "DCc688"
+    name: 陈亮亮
+    emails: ["1037574435@qq.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "deeptecher"
+    name: deeptecher
+    emails: ["47837991+deeptecher@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Denis"
     name: Denis
     emails: ["zhentao.du@mthreads.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: dinghaodhd
+  - id: "dinghaodhd"
     name: dinghaodhd
     emails: ["986165956@qq.com"]
     affiliations: [{ org: metax }]
 
-  - id: dingxingdi
+  - id: "dingxingdi"
     name: Dingxingdi
     emails: ["203511052+dingxingdi@users.noreply.github.com", "784318034@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: Dongxu-H
+  - id: "Dongxu-H"
     name: Dongxu-H
     emails: ["dongxu.han@baai.ac.cn", "dxhan@baai.ac.cn"]
     affiliations: [{ org: baai }]
 
-  - id: douxetpur
+  - id: "Doris-xm"
+    name: 杜心敏
+    emails: ["dorisxmm@gmail.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "douxetpur"
     name: 刘馨鸿
     emails: ["liuxh0217@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: duanyaqi
+  - id: "duanyaqi"
     name: 段亚齐
     emails: ["30496905+duanyaqi@users.noreply.github.com", "duanyaqiduanyaqi@gmail.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: elllzat
+  - id: "elllzat"
     name: 艾力扎提
     emails: ["163713563+elllzat@users.noreply.github.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: f-theworld
+  - id: "Envarolet155"
+    name: 吴智承
+    emails: ["wzc2356731@mail.ustc.edu.cn"]
+    affiliations: [{ org: qujing }]
+
+  - id: "ethanZZZZZZZZZZZZ"
+    name: 邹毅
+    emails: ["2499009810@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "f-theworld"
     name: f-theworld
     emails: ["130728707+f-theworld@users.noreply.github.com"]
     affiliations: [{ org: sunrise }]
 
-  - id: factnn
+  - id: "factnn"
     name: 臧珮瑜
     emails: ["166481866+factnn@users.noreply.github.com", "1050552884@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: fanfanfanWu
+  - id: "fanfanfanWu"
     name: Fan Wu
     emails: ["62191792+fanfanfanWu@users.noreply.github.com"]
     affiliations: [{ org: enflame }]
 
-  - id: fangzexian
+  - id: "fangzexian"
     name: fangzexian
     emails: ["62974631+fangzexian@users.noreply.github.com"]
     affiliations: [{ org: hygon }]
 
-  - id: fantasy666
+  - id: "fantasy666"
     name: fantasy666
     emails: ["39185229+fantasy666@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: fattysand
+  - id: "fattysand"
     name: fattysand
     emails: ["44150064+fattysand@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: finneyyan
+  - id: "FENGZIYI0711"
+    name: 冯子贻
+    emails: ["1193751691@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "fenxixiao"
+    name: fenxixiao
+    emails: ["97865038+fenxixiao@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "finneyyan"
     name: finneyyan
     emails: ["yanfengnian123@gmail.com"]
     affiliations: [{ org: huawei }]
 
-  - id: FlagQuantum
+  - id: "FlagQuantum"
     name: 柳伟
     emails: ["liuwei.chem.phys@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: Galaxy1458
+  - id: "Galaxy1458"
     name: 杨锐林
     emails: ["rlyanger01@gmail.com", "55453380+Galaxy1458@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: gao0624
+  - id: "gao0624"
     name: gao0624
     emails: ["77333149+gao0624@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: gavin0x01
+  - id: "gavin0x01"
     name: 杨广宇
     emails: ["yanggyc@outlook.com"]
     affiliations: [{ org: baai }]
 
-  - id: ggbondbest
+  - id: "ggbondbest"
     name: ggbondbest
     emails: ["2106767038@qq.com"]
     affiliations: [{ org: qingcheng }]
 
-  - id: Hanting Ma
+  - id: "Haitao Wang"
+    name: Haitao Wang
+    emails: ["onehaitao@foxmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Hanting Ma"
     name: Hanting Ma
     emails: ["19025408700@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: heavyrain-lzy
+  - id: "haoranhuang-mt"
+    name: haoranhuang-mt
+    emails: ["112457788+haoranhuang-mt@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "heavyrain-lzy"
     name: 李志宇
     emails: ["1528794076@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: hexi
+  - id: "hermiahuan"
+    name: hermiahuan
+    emails: ["134184360+hermiahuan@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "hexi"
     name: hexi
     emails: ["hexi@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: huanglianghong
+  - id: "Honor4Lj"
+    name: Honor4Lj
+    emails: ["lijunx16@outlook.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "hooray03"
+    name: hooray03
+    emails: ["3117681419@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "huanglianghong"
     name: huanglianghong
     emails: ["48401384+huanglianghong@users.noreply.github.com"]
     affiliations: [{ org: metax }]
 
-  - id: huangyiqun
+  - id: "huangxu0914"
+    name: 黄旭
+    emails: ["a15531238359@126.com"]
+    affiliations: [{ org: siliconflow }]
+
+  - id: "huangyiqun"
     name: 黄轶群
     emails: ["huangyiqun@mail.bnu.edu.cn", "63465798+huangyiqun@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: huatuo.li
+  - id: "huatuo.li"
     name: huatuo.li
     emails: ["huatuoli@126.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: huxinxin04-kunlunxin
+  - id: "huxinxin04-kunlunxin"
     name: huxinxin04-kunlunxin
     emails: ["huxinxin04@kunlunxin.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: hxl0809
+  - id: "hxl0809"
     name: 韩晓雷
     emails: ["hxl0809@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: i3wanna2
+  - id: "i3wanna2"
     name: 刘笑妍
     emails: ["15910307812@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: iclementine
+  - id: "iclementine"
     name: 陈飞宇
     emails: ["iclementine@outlook.com"]
     affiliations: [{ org: baai }]
 
-  - id: jack
+  - id: "icpcccpc"
+    name: icpcccpc
+    emails: ["71310923+icpcccpc@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "ilikeineine"
+    name: ilikeineine
+    emails: ["37239608+ilikeineine@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "jack"
     name: jack
     emails: ["hellojack163@gmail.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: jia-heng
+  - id: "jdai0"
+    name: 戴嘉珩
+    emails: ["jd4136@columbia.edu"]
+    affiliations: [{ org: qujing }]
+
+  - id: "JerryJonny"
+    name: 温正柯
+    emails: ["2568814396@qq.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "jia-heng"
     name: jianheng
     emails: ["52306276+jia-heng@users.noreply.github.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: jiamingwang-mt
+  - id: "jiamingwang-mt"
     name: jiamingwang-mt
     emails: ["jiaming.wang@mthreads.com"]
     affiliations: [{ org: mthreads }]
+
+  - id: "Jianbin Chang"
+    name: Jianbin Chang
+    emails: ["shjwudp@gmail.com"]
+    affiliations: [{ org: independent }]
 
   - id: "Jiang Jinghui"
     name: Jiang Jinghui
@@ -475,217 +666,332 @@ people:
     emails: ["zhengjianhua@siliconflow.cn"]
     affiliations: [{ org: siliconflow }]
 
-  - id: Jingze
+  - id: "jiaruifu-04"
+    name: 伏家睿
+    emails: ["2098368965@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "Jingze"
     name: Jingze
     emails: ["losercheems@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: Joiin0392
+  - id: "John"
+    name: John
+    emails: ["zhouyouisme@163.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Joiin0392"
     name: Joiin0392
     emails: ["184679216@qq.com"]
     affiliations: [{ org: huawei }]
 
-  - id: JosephNew
+  - id: "JosephNew"
     name: 牛金健
     emails: ["bcoc2121@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: july-h5kf3
+  - id: "july-h5kf3"
     name: H5KF3
     emails: ["155284769+july-h5kf3@users.noreply.github.com"]
     affiliations: [{ org: qingcheng }]
 
-  - id: kevinzs2048
+  - id: "July-h5kf3"
+    name: 刘迪乘
+    emails: ["2312810@mail.nankai.edu.cn"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "kevinzs2048"
     name: Kevin Zhao
     emails: ["kevinzs2048@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: kiddyjinjin
+  - id: "kiddyjinjin"
     name: 田津津
     emails: ["kiddyjinjin@gmail.com", "54064850+kiddyjinjin@users.noreply.github.com", "kiddyjinjin@gmailcom"]
     affiliations: [{ org: baai }]
 
-  - id: kingsleyliu-nv
+  - id: "kingsleyliu-nv"
     name: kingsleyliu
     emails: ["70677813+kingsleyliu-nv@users.noreply.github.com"]
     affiliations: [{ org: nvidia }]
 
-  - id: kkkwb
+  - id: "kkkwb"
     name: kkkwb
     emails: ["125181785+kkkwb@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: Kylin1207
+  - id: "kunlunl"
+    name: kunlunl
+    emails: ["94586211+kunlunl@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Kylin1207"
     name: Kylin1207
     emails: ["13345006231@163.com", "qilin.gai@mthreads.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: ldwang
+  - id: "ldwang"
     name: ldwang
     emails: ["ftgreat@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: lelongmask-cmp
+  - id: "lelongmask-cmp"
     name: lelongmask-cmp
     emails: ["lelongmask@gmail.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: liangjiabao
+  - id: "li199959"
+    name: 李向彬
+    emails: ["74005582+li199959@users.noreply.github.com"]
+    affiliations: [{ org: siliconflow }]
+
+  - id: "liangjiabao"
     name: liangjiabao
     emails: ["liangjiabao@siliconflow.cn", "jiabao18437907605@gmail.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: lihaiqiang
+  - id: "lihaiqiang"
     name: lihaiqiang
     emails: ["lihaiqiang@dev.com", "lihaiqiang@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: lingfeng.qiu
+  - id: "lihongyang1990"
+    name: 李虹阳
+    emails: ["119582226+lihongyang1990@users.noreply.github.com"]
+    affiliations: [{ org: perfxlab }]
+
+  - id: "limylily"
+    name: 李梦雨
+    emails: ["18309580782@163.com"]
+    affiliations: [{ org: perfxlab }]
+
+  - id: "lingfeng.qiu"
     name: lingfeng.qiu
     emails: ["lingfeng.qiu@mthreads.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: lingfengqiu
+  - id: "lingfengqiu"
     name: lingfengqiu
     emails: ["71885245+lingfengqiu@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: littlekid-zxt
+  - id: "linye0"
+    name: 林烨
+    emails: ["2629442736@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "littlekid-zxt"
     name: littlekid-zxt
     emails: ["291586685@qq.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: littleshun1214
+  - id: "littleshun1214"
     name: littleshun1214
     emails: ["95418258+littleshun1214@users.noreply.github.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: liuxiao-hnc
+  - id: "liuxiao-hnc"
     name: liuxiao-hnc
     emails: ["xiao.liu@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: liwener
+  - id: "liuzeyu"
+    name: liuzeyu
+    emails: ["958354467@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "liwener"
     name: liwener
     emails: ["liwen.chen@iluvatar.com", "liwener.c@gmail.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: lizhangyu258
+  - id: "lixiao2010"
+    name: lixiao2010
+    emails: ["35392550+lixiao2010@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "lizhangyu258"
     name: lizhangyu258
     emails: ["zhangyu.li@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: llaboon
+  - id: "llaboon"
     name: binliu
     emails: ["87918526+llaboon@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: lukatao
+  - id: "ltllt1"
+    name: ltllt1
+    emails: ["119106423+ltllt1@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "lucifer-holly"
+    name: 宋伊晨
+    emails: ["63133305+lucifer-holly@users.noreply.github.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "lukatao"
     name: 陶健
     emails: ["60033270+lukatao@users.noreply.github.com", "60033270+schopenhauer-loves-hegel@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: lvxu2020
+  - id: "luoyc123"
+    name: luoyc123
+    emails: ["53106103+luoyc123@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "luyaoljq"
+    name: 刘佳奇
+    emails: ["617156621@qq.com"]
+    affiliations: [{ org: qujing }]
+
+  - id: "lvxu2020"
     name: lvxu
     emails: ["61312335+lvxu2020@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: lyujheng
+  - id: "lxd-cumt"
+    name: lxd-cumt
+    emails: ["30922914+lxd-cumt@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "lyujheng"
     name: lyujheng
     emails: ["lyujheng@gmail.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: MARD1NO
+  - id: "lzk-ctrl"
+    name: 刘志坤
+    emails: ["2952747069@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "majiangn"
+    name: majiangn
+    emails: ["jiangnan.ma@intel.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "mandoxzhang"
+    name: mandoxzhang
+    emails: ["111039218+mandoxzhang@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "MARD1NO"
     name: MARD1NO
     emails: ["359521840@qq.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: MC952-arch
+  - id: "MC952-arch"
     name: 常韬
     emails: ["mc952-arch@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: meinie
+  - id: "meinie"
     name: 梅子圆
     emails: ["929449726@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: menchunlei
+  - id: "menchunlei"
     name: 门春雷
     emails: ["menchunlei@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: Mike7180
+  - id: "Mike7180"
     name: Mike7180
     emails: ["2440863591@qq.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: mikethegoblin
+  - id: "mikethegoblin"
     name: 顾泽宇
     emails: ["mikegu0508@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: mikiya1991
+  - id: "mikiya1991"
     name: mikiya1991
     emails: ["anakinlancer@gmail.com", "wangrun06@baidu.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: modao1234
+  - id: "modao1234"
     name: 苏畅
     emails: ["78893168+modao1234@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: motinwing
+  - id: "monellz"
+    name: 钟润鑫
+    emails: ["rxzhong@outlook.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "motinwing"
     name: 张智晖
     emails: ["85692926+motinwing@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: mx-flaggems-user
+  - id: "mx-flaggems-user"
     name: mx-flaggems-user
     emails: ["m01080@metax-tech.com", "mingwei.zhang@metax-tech.com"]
     affiliations: [{ org: metax }]
 
-  - id: nianqi-tian
+  - id: "nianqi-tian"
     name: nianqi-tian
     emails: ["85143461+nianqi-tian@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: oslomayor
+  - id: "oslomayor"
     name: oslomayor
     emails: ["34310801+oslomayor@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
 
-  - id: pengyang1
+  - id: "pengyang1"
     name: pengyang1
     emails: ["pengyang1@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: purerli98
+  - id: "phoenixdong"
+    name: phoenixdong
+    emails: ["42799804+phoenixdong@users.noreply.github.com", "liang_dong@foxmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Physics"
+    name: Physics
+    emails: ["3150105638@zju.edu.cn"]
+    affiliations: [{ org: independent }]
+
+  - id: "purerli98"
     name: purerli98
     emails: ["82259540+purerli98@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: qhait
+  - id: "qhait"
     name: qhait
     emails: ["2329292023@qq.com"]
     affiliations: [{ org: kmcompiler }]
+
+  - id: "qqjxzxq"
+    name: qqjxzxq
+    emails: ["114602943+qqjxzxq@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
 
   - id: "Raul Puri"
     name: Raul Puri
     emails: ["raulp@nvidia.com", "raulpuric@berkeley.edu"]
     affiliations: [{ org: nvidia }]
 
-  - id: rdzhu225
+  - id: "rdzhu225"
     name: 朱瑞迪
     emails: ["zedith0903@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: robertluobo
+  - id: "robertluobo"
     name: RobertLuobo
     emails: ["39897093+robertluobo@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: ruantingfeng
+  - id: "rowman-g"
+    name: rowman-g
+    emails: ["49429015+rowman-g@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "ruantingfeng"
     name: ruantingfeng
     emails: ["ruantingfeng@cambricon.com"]
     affiliations: [{ org: cambricon }]
@@ -695,12 +1001,12 @@ people:
     emails: ["rxzhong@outlook.com"]
     affiliations: [{ org: qingcheng }]
 
-  - id: rye985
+  - id: "rye985"
     name: rye985
     emails: ["1246761649@qq.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: Salamanca
+  - id: "Salamanca"
     name: Salamanca
     emails: ["liwei.dai@iluvatar.com"]
     affiliations: [{ org: iluvatar }]
@@ -710,102 +1016,147 @@ people:
     emails: ["yy19902439@126.com"]
     affiliations: []
 
-  - id: sgjzfzzf
+  - id: "sans1j"
+    name: sans1j
+    emails: ["62932620+sans1j@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "sgjzfzzf"
     name: 刘津榤
     emails: ["jinjie.liu@usc.edu", "68475640+sgjzfzzf@users.noreply.github.com", "jjliu@baai.ac.cn"]
     affiliations: [{ org: baai }]
 
-  - id: sh1653487844
+  - id: "sh1653487844"
     name: sh1653487844
     emails: ["103512696+sh1653487844@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: shawnsying
+  - id: "shawnsying"
     name: Ying Shuangshuang
     emails: ["114674425+shawnsying@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: shh2000
+  - id: "shenzhu1993"
+    name: shenzhu1993
+    emails: ["141821969+shenzhu1993@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "shh2000"
     name: 石浤澔
     emails: ["13820618441@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: ssuurrffaaccee
+  - id: "shuailong616"
+    name: shuailong616
+    emails: ["80105174+shuailong616@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "shuyq10"
+    name: shuyq10
+    emails: ["100571538+shuyq10@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "ssuurrffaaccee"
     name: ssuurrffaaccee
     emails: ["455013643@qq.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: starkhu
+  - id: "starkhu"
     name: huyongan
     emails: ["30859191+starkhu@users.noreply.github.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: StrongSpoon
+  - id: "StrongSpoon"
     name: 李之昕
     emails: ["strongspoon@outlook.com", "35829812+StrongSpoon@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: sunge666-ui
+  - id: "suenphey"
+    name: suenphey
+    emails: ["34848377+suenphey@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "SummerMiku"
+    name: 王丰
+    emails: ["211295692@qq.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "sunge666-ui"
     name: sunge666-ui
     emails: ["1760274456@qq.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: sunnycase
+  - id: "sunnycase"
     name: 郭晖
     emails: ["sunnycase@live.cn"]
     affiliations: [{ org: baai }]
 
-  - id: suxiangm
+  - id: "suxiangm"
     name: suxiangM
     emails: ["161282354+suxiangm@users.noreply.github.com", "maxiang992@126.com", "maxiang992@128.com"]
     affiliations: [{ org: hygon }]
 
-  - id: tengqm
+  - id: "teeeio"
+    name: teeeio
+    emails: ["100214921+teeeio@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "tengqm"
     name: Qiming Teng
     emails: ["tengqm@outlook.com"]
     affiliations: [{ org: baai }]
 
-  - id: tianxiao-baai
+  - id: "TianHe007"
+    name: 钟腾宇
+    emails: ["2452679756@qq.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "tianxiao-baai"
     name: 田霄
     emails: ["tianxiao@baai.ac.cn"]
     affiliations: [{ org: baai }]
 
-  - id: titikim
+  - id: "titikim"
     name: titikim
     emails: ["50958753+titikim@users.noreply.github.com"]
     affiliations: [{ org: huawei }]
 
-  - id: tongxin
+  - id: "tongxin"
     name: 白童心
     emails: ["waffle.bai@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: tsingmicro
+  - id: "treasureppy"
+    name: treasureppy
+    emails: ["52589566+treasureppy@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "tsingmicro"
     name: tsingmicro
     emails: ["ruanchunyang@tsingmicro.com", "taozhiwei@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: tsingmicro-public
+  - id: "tsingmicro-public"
     name: tsingmicro-public
     emails: ["guohuijiang@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: tsingmicro-public-e
+  - id: "tsingmicro-public-e"
     name: tsingmicro-public-e
     emails: ["wangzhongxiang@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: tsm-code
+  - id: "tsm-code"
     name: tsm-code
     emails: ["malin@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: up-to-star
+  - id: "up-to-star"
     name: up-to-star
     emails: ["63030526+up-to-star@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: V2yield
+  - id: "V2yield"
     name: V2yield
     emails: ["wye2207256537@gmail.com"]
     affiliations: [{ org: perfxlab }]
@@ -815,37 +1166,52 @@ people:
     emails: ["vincent.xiao.me@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: w1120029931-bit
+  - id: "w1120029931-bit"
     name: w1120029931-bit
     emails: ["w1120029931@gmail.com"]
     affiliations: [{ org: advancedcompiler }]
 
-  - id: wanghairui
+  - id: "wanghairui"
     name: wanghairui
     emails: ["hairui.wang@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: wangjiahui-99
+  - id: "wangjiahui-99"
     name: wangjiahui-99
     emails: ["wangjiahui17@kunlunxin.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: wbavon
+  - id: "wanglei19991004"
+    name: wanglei19991004
+    emails: ["113115173+wanglei19991004@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "wangxshuai"
+    name: wangxshuai
+    emails: ["1940692628@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "wbavon"
     name: 王蕴博
     emails: ["wbtigergithub@126.com"]
     affiliations: [{ org: baai }]
 
-  - id: wendell
+  - id: "wendell"
     name: wendell
     emails: ["wendell@wenobug.com"]
     affiliations: [{ org: hygon }]
+
+  - id: "wenqingqian"
+    name: wenqingqian
+    emails: ["wenqingqian3@gmail.com", "wenqq3@outlook.com"]
+    affiliations: [{ org: independent }]
 
   - id: "Wentao Wu"
     name: Wentao Wu
     emails: ["wuwentao2000@126.com"]
     affiliations: [{ org: baai }]
 
-  - id: whollo
+  - id: "whollo"
     name: whollo
     emails: ["128107323+whollo@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
@@ -855,112 +1221,172 @@ people:
     emails: ["xjh1178@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: winfan1314
+  - id: "winfan1314"
     name: winfan1314
     emails: ["59993589+winfan1314@users.noreply.github.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: wuhansky
+  - id: "wuhansky"
     name: wuhansky
     emails: ["138176408+wuhansky@users.noreply.github.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: wuhulalala
+  - id: "wuhulalala"
     name: 张舒涵
     emails: ["114969601+wuhulalala@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: wyc202008
+  - id: "wyc202008"
     name: wyc
     emails: ["70201210+wyc202008@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: xdali-adora
+  - id: "wzj09"
+    name: wzj09
+    emails: ["1781877310@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "xdali-adora"
     name: xdali-adora
     emails: ["50559954+xdali-adora@users.noreply.github.com"]
     affiliations: [{ org: sunrise }]
 
-  - id: xdyuanzhulee
+  - id: "xdyuanzhulee"
     name: xdyuanzhulee
     emails: ["93123184+xdyuanzhulee@users.noreply.github.com"]
     affiliations: [{ org: baai }]
+
+  - id: "xiao2cai"
+    name: 胡正宇
+    emails: ["w2414096961@163.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "xiaow190"
+    name: xiaow190
+    emails: ["129650879+xiaow190@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Xiaoyahuya"
+    name: 李福鹏
+    emails: ["3169914431@qq.com"]
+    affiliations: [{ org: qingcheng }]
 
   - id: "XIE Xuan"
     name: XIE Xuan
     emails: ["xiexuanx2@gmail.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: xin2an
+  - id: "xiemingda-1002"
+    name: 谢明达
+    emails: ["xiemingda1002@gmail.com"]
+    affiliations: [{ org: tiankuan }]
+
+  - id: "xin2an"
     name: xin2an
     emails: ["yuxinan@perfxlab.com"]
     affiliations: [{ org: perfxlab }]
 
-  - id: xingxing.li
+  - id: "xingxing.li"
     name: Xingxing Li
     emails: ["xingxing.li@enflame-tech.com"]
     affiliations: [{ org: enflame }]
 
-  - id: xingxing588
+  - id: "xingxing588"
     name: xingxingjiang
     emails: ["xingxingjiang@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: XingZibo-666
+  - id: "XingZibo-666"
     name: XingZibo-666
     emails: ["xingzibo@tsingmicro.com"]
     affiliations: [{ org: tsingmicro }]
 
-  - id: XMing
+  - id: "xinxin12345"
+    name: 侯鑫
+    emails: ["18305154989@163.com"]
+    affiliations: [{ org: perfxlab }]
+
+  - id: "XMing"
     name: 胡小明
     emails: ["xmhubj@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: xuanzhengdu-eng
+  - id: "xuanzhengdu-eng"
     name: xuanzhengdu-eng
     emails: ["xuanzhengdu@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: xuexingtu
+  - id: "xuexingtu"
     name: xuexingtu
     emails: ["88195961+xuexingtu@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: xuhao
+  - id: "xufeng102403"
+    name: 刘峰
+    emails: ["xf20210618@126.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "xuhao"
     name: xuhao
     emails: ["xuhao@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: YangLong114514
+  - id: "YangLong114514"
     name: YangLong114514
     emails: ["long.yang@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: yangyang0906c
+  - id: "yanguan619"
+    name: yanguan619
+    emails: ["57136036+yanguan619@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "yangyang0906c"
     name: yangyang0906c
     emails: ["108457377+yangyang0906c@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: yanminjia
+  - id: "yanminjia"
     name: 贾彦民
     emails: ["jiayanmin@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: yaoxu
+  - id: "yanqingliu35-stack"
+    name: yanqingliu35-stack
+    emails: ["yanqingliu35@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "yaoxu"
     name: 徐遥
     emails: ["yaoxu@baai.ac.cn", "44971199+yaooxu@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: yejuntao
+  - id: "yejuntao"
     name: yejuntao
     emails: ["yejuntao@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: youseeyouonedayday
+  - id: "yilongma0110"
+    name: yilongma0110
+    emails: ["yilongma0110@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "YongpengZhang"
+    name: YongpengZhang
+    emails: ["darrenzhang1007@163.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "Yopry"
+    name: 任逸冉
+    emails: ["1610167835@qq.com"]
+    affiliations: [{ org: siliconflow }]
+
+  - id: "youseeyouonedayday"
     name: 小兔子爱吃大灰狼
     emails: ["81555989+youseeyouonedayday@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: yuanbaofen
+  - id: "yuanbaofen"
     name: yuanbaofen
     emails: ["yuanbaofen@cambricon.com"]
     affiliations: [{ org: cambricon }]
@@ -970,72 +1396,97 @@ people:
     emails: ["1254271288@qq.com", "sgyshi37@liverpool.ac.uk"]
     affiliations: [{ org: baai }]
 
-  - id: yukun-cui
+  - id: "Yukun Sun"
+    name: Yukun Sun
+    emails: ["lentil1016@gmail.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "yukun-cui"
     name: KK
     emails: ["102746679+yukun-cui@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: Yupu
+  - id: "Yupu"
     name: Yupu
     emails: ["ypfeng@baai.ac.cn", "feng.yu.pu0330@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: YY4994
+  - id: "YY4994"
     name: 黄宇瑶
     emails: ["15141404368@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: yysheng26
+  - id: "yysheng26"
     name: 于越晟
     emails: ["yysheng2025@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: yzhang35
+  - id: "yzhang35"
     name: 张琰
     emails: ["yzhang35@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: yzw1128
+  - id: "yzw1128"
     name: yzw1128
     emails: ["120315675+yzw1128@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: zacliu2023
+  - id: "yzw234"
+    name: 喻志威
+    emails: ["2992390122@qq.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "zacliu2023"
     name: 刘广
     emails: ["aaronlg2010@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: zengping
+  - id: "zengping"
     name: zengping
     emails: ["sethbrin@gmail.com", "zengping@cambricon.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: zeno
+  - id: "ZenithJoyH"
+    name: ZenithJoyH
+    emails: ["1355922182@qq.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "zeno"
     name: zeno
     emails: ["4pyqm84rz7@privaterelay.appleid.com"]
     affiliations: [{ org: kunlunxin }]
 
-  - id: zeroherolin
+  - id: "zeroherolin"
     name: 周霖
     emails: ["88987692+zeroherolin@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
-  - id: zfu82
+  - id: "zfu82"
     name: zfu82
     emails: ["east1_fu@163.com", "fuzhendong97@gmail.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: zhangjie
+  - id: "zhaiyansen"
+    name: 翟彦森
+    emails: ["1977740375@qq.com"]
+    affiliations: [{ org: qujing }]
+
+  - id: "zhangjie"
     name: zhangjie
     emails: ["zhangjie@baai.ac.cn"]
     affiliations: [{ org: baai }]
 
-  - id: zhangpeiyang
+  - id: "zhangpeiyang"
     name: 张沛阳
     emails: ["583932508@qq.com"]
     affiliations: [{ org: baai }]
 
-  - id: zhaoyinglia
+  - id: "zhangsanfeng2022"
+    name: zhangsanfeng2022
+    emails: ["99704344+zhangsanfeng2022@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "zhaoyinglia"
     name: 赵英利
     emails: ["yinglizhao@outlook.com"]
     affiliations: [{ org: baai }]
@@ -1045,7 +1496,7 @@ people:
     emails: ["zhendong.fu@iluvatar.com"]
     affiliations: [{ org: iluvatar }]
 
-  - id: zhengliutao
+  - id: "zhengliutao"
     name: zhengliutao
     emails: ["zhengliutao@internal.cambricon.com"]
     affiliations: [{ org: cambricon }]
@@ -1055,30 +1506,60 @@ people:
     emails: ["317132773@qq.com"]
     affiliations: [{ org: cambricon }]
 
-  - id: ZhiwenDeng
+  - id: "ZhiwenDeng"
     name: ZhiwenDeng
     emails: ["dzw13054973993@163.com"]
     affiliations: [{ org: baai }]
 
-  - id: zhongsanming
+  - id: "zhongsanming"
     name: zhongsanming
     emails: ["116532846+zhongsanming@users.noreply.github.com", "sanming.zhong@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: zhoubo567
+  - id: "zhoubo567"
     name: zhoubo567
     emails: ["781266327@qq.com"]
     affiliations: [{ org: advancedcompiler }]
 
-  - id: zhujiaxiaowang
+  - id: "zhujiaxiaowang"
     name: zhujiaxiaowang
     emails: ["54239200+zhujiaxiaowang@users.noreply.github.com"]
     affiliations: [{ org: metax }]
 
-  - id: zhzhcookie
+  - id: "zhzhcookie"
     name: 郑杨
     emails: ["zhengyang@baai.ac.cn", "zhengyang_pku@163.com"]
     affiliations: [{ org: baai }]
+
+  - id: "zichen-kuuga"
+    name: zichen-kuuga
+    emails: ["wangzichen_c@163.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "zihugithub"
+    name: zihugithub
+    emails: ["103628180+zihugithub@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "zlkanyo009"
+    name: zlkanyo009
+    emails: ["69022634+zlkanyo009@users.noreply.github.com"]
+    affiliations: [{ org: independent }]
+
+  - id: "zylGOUP"
+    name: 张艳玲
+    emails: ["zyl_1567@163.com"]
+    affiliations: [{ org: qingcheng }]
+
+  - id: "喻新安"
+    name: vllm-plugin-FL:海光模型适配和优化
+    emails: ["澎峰科技"]
+    affiliations: [{ org: independent }]
+
+  - id: "张欢"
+    name: 张欢
+    emails: ["z8hanghuan@126.com"]
+    affiliations: [{ org: independent }]
 
   - id: "於琦"
     name: 於琦
@@ -1089,468 +1570,3 @@ people:
     name: 龚细军
     emails: ["1005267096@qq.com"]
     affiliations: [{ org: enflame }]
-
-  - id: phoenixdong
-    name: phoenixdong
-    emails: ["42799804+phoenixdong@users.noreply.github.com", "liang_dong@foxmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: lxd-cumt
-    name: lxd-cumt
-    emails: ["30922914+lxd-cumt@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Chenrui.He
-    name: Chenrui.He
-    emails: ["hechenrui123@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: zihugithub
-    name: zihugithub
-    emails: ["103628180+zihugithub@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: darryl233
-    name: darryl233
-    emails: ["75082260+darryl233@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Physics
-    name: Physics
-    emails: ["3150105638@zju.edu.cn"]
-    affiliations: [{ org: independent }]
-
-  - id: yanqingliu35-stack
-    name: yanqingliu35-stack
-    emails: ["yanqingliu35@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: luoyc123
-    name: luoyc123
-    emails: ["53106103+luoyc123@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Honor4Lj
-    name: Honor4Lj
-    emails: ["lijunx16@outlook.com"]
-    affiliations: [{ org: independent }]
-
-  - id: lihongyang1990
-    name: 李虹阳
-    emails: ["119582226+lihongyang1990@users.noreply.github.com"]
-    affiliations: [{ org: perfxlab }]
-
-  - id: cifar10
-    name: cifar10
-    emails: ["41565156+cifar10@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: brianlcy123
-    name: brianlcy123
-    emails: ["brianlcy123@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: yanguan619
-    name: yanguan619
-    emails: ["57136036+yanguan619@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: rowman-g
-    name: rowman-g
-    emails: ["49429015+rowman-g@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: wenqingqian
-    name: wenqingqian
-    emails: ["wenqingqian3@gmail.com", "wenqq3@outlook.com"]
-    affiliations: [{ org: independent }]
-
-  - id: hermiahuan
-    name: hermiahuan
-    emails: ["134184360+hermiahuan@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: wzj09
-    name: wzj09
-    emails: ["1781877310@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Da Liu
-    name: 刘炟
-    emails: ["liud33787@gmail.com"]
-    affiliations: [{ org: siliconflow }]
-
-  - id: haoranhuang-mt
-    name: haoranhuang-mt
-    emails: ["112457788+haoranhuang-mt@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: John
-    name: John
-    emails: ["zhouyouisme@163.com"]
-    affiliations: [{ org: independent }]
-
-  - id: shuailong616
-    name: shuailong616
-    emails: ["80105174+shuailong616@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: shuyq10
-    name: shuyq10
-    emails: ["100571538+shuyq10@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Yukun Sun
-    name: Yukun Sun
-    emails: ["lentil1016@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: 1016qqz
-    name: 1016qqz
-    emails: ["41997126+1016qqz@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: BrianPei
-    name: BrianPei
-    emails: ["kaworu228@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: hooray03
-    name: hooray03
-    emails: ["3117681419@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: li199959
-    name: 李向彬
-    emails: ["74005582+li199959@users.noreply.github.com"]
-    affiliations: [{ org: siliconflow }]
-
-  - id: majiangn
-    name: majiangn
-    emails: ["jiangnan.ma@intel.com"]
-    affiliations: [{ org: independent }]
-
-  - id: shenzhu1993
-    name: shenzhu1993
-    emails: ["141821969+shenzhu1993@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: treasureppy
-    name: treasureppy
-    emails: ["52589566+treasureppy@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: wanglei19991004
-    name: wanglei19991004
-    emails: ["113115173+wanglei19991004@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: YongpengZhang
-    name: YongpengZhang
-    emails: ["darrenzhang1007@163.com"]
-    affiliations: [{ org: independent }]
-
-  - id: ZenithJoyH
-    name: ZenithJoyH
-    emails: ["1355922182@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: zlkanyo009
-    name: zlkanyo009
-    emails: ["69022634+zlkanyo009@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: chai-xiaonan
-    name: chai-xiaonan
-    emails: ["3072824838@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: ilikeineine
-    name: ilikeineine
-    emails: ["37239608+ilikeineine@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Jianbin Chang
-    name: Jianbin Chang
-    emails: ["shjwudp@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: suenphey
-    name: suenphey
-    emails: ["34848377+suenphey@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: yilongma0110
-    name: yilongma0110
-    emails: ["yilongma0110@gmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: 张欢
-    name: 张欢
-    emails: ["z8hanghuan@126.com"]
-    affiliations: [{ org: independent }]
-
-  - id: aswars
-    name: aswars
-    emails: ["62996133+aswars@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: changsci
-    name: changsci
-    emails: ["89329967+changsci@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: deeptecher
-    name: deeptecher
-    emails: ["47837991+deeptecher@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: fenxixiao
-    name: fenxixiao
-    emails: ["97865038+fenxixiao@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: Haitao Wang
-    name: Haitao Wang
-    emails: ["onehaitao@foxmail.com"]
-    affiliations: [{ org: independent }]
-
-  - id: icpcccpc
-    name: icpcccpc
-    emails: ["71310923+icpcccpc@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: kunlunl
-    name: kunlunl
-    emails: ["94586211+kunlunl@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: liuzeyu
-    name: liuzeyu
-    emails: ["958354467@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: lixiao2010
-    name: lixiao2010
-    emails: ["35392550+lixiao2010@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: mandoxzhang
-    name: mandoxzhang
-    emails: ["111039218+mandoxzhang@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: qqjxzxq
-    name: qqjxzxq
-    emails: ["114602943+qqjxzxq@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: sans1j
-    name: sans1j
-    emails: ["62932620+sans1j@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: teeeio
-    name: teeeio
-    emails: ["100214921+teeeio@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: wangxshuai
-    name: wangxshuai
-    emails: ["1940692628@qq.com"]
-    affiliations: [{ org: independent }]
-
-  - id: xiaow190
-    name: xiaow190
-    emails: ["129650879+xiaow190@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: zhangsanfeng2022
-    name: zhangsanfeng2022
-    emails: ["99704344+zhangsanfeng2022@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: zichen-kuuga
-    name: zichen-kuuga
-    emails: ["wangzichen_c@163.com"]
-    affiliations: [{ org: independent }]
-
-  - id: ltllt1
-    name: ltllt1
-    emails: ["119106423+ltllt1@users.noreply.github.com"]
-    affiliations: [{ org: independent }]
-
-  - id: xiemingda-1002
-    name: 谢明达
-    emails: ["xiemingda1002@gmail.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: cjwystz
-    name: 陈嘉伟
-    emails: ["2451427796@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: SummerMiku
-    name: 王丰
-    emails: ["211295692@qq.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: Doris-xm
-    name: 杜心敏
-    emails: ["dorisxmm@gmail.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: July-h5kf3
-    name: 刘迪乘
-    emails: ["2312810@mail.nankai.edu.cn"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: Envarolet155
-    name: 吴智承
-    emails: ["wzc2356731@mail.ustc.edu.cn"]
-    affiliations: [{ org: qujing }]
-
-  - id: 2005WUYU
-    name: 许智程
-    emails: ["xuzhch27@mail2.sysu.edu.cn"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: cuizihua
-    name: 王若冰
-    emails: ["3166241284@qq.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: lucifer-holly
-    name: 宋伊晨
-    emails: ["63133305+lucifer-holly@users.noreply.github.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: zhaiyansen
-    name: 翟彦森
-    emails: ["1977740375@qq.com"]
-    affiliations: [{ org: qujing }]
-
-  - id: TianHe007
-    name: 钟腾宇
-    emails: ["2452679756@qq.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: jdai0
-    name: 戴嘉珩
-    emails: ["jd4136@columbia.edu"]
-    affiliations: [{ org: qujing }]
-
-  - id: JerryJonny
-    name: 温正柯
-    emails: ["2568814396@qq.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: FENGZIYI0711
-    name: 冯子贻
-    emails: ["1193751691@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: ethanZZZZZZZZZZZZ
-    name: 邹毅
-    emails: ["2499009810@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: xufeng102403
-    name: 刘峰
-    emails: ["xf20210618@126.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: yzw234
-    name: 喻志威
-    emails: ["2992390122@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: cshujie131-bot
-    name: 陈树杰
-    emails: ["1372963173@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: lzk-ctrl
-    name: 刘志坤
-    emails: ["2952747069@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: Baibaione
-    name: 赵胤熙
-    emails: ["zhaoyinxi0@gmali.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: DCc688
-    name: 陈亮亮
-    emails: ["1037574435@qq.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: xiao2cai
-    name: 胡正宇
-    emails: ["w2414096961@163.com"]
-    affiliations: [{ org: tiankuan }]
-
-  - id: linye0
-    name: 林烨
-    emails: ["2629442736@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: chencjcj
-    name: 陈军
-    emails: ["1179242018@qq.com"]
-    affiliations: [{ org: siliconflow }]
-
-  - id: huangxu0914
-    name: 黄旭
-    emails: ["a15531238359@126.com"]
-    affiliations: [{ org: siliconflow }]
-
-  - id: Yopry
-    name: 任逸冉
-    emails: ["1610167835@qq.com"]
-    affiliations: [{ org: siliconflow }]
-
-  - id: 喻新安
-    name: vllm-plugin-FL:海光模型适配和优化
-    emails: ["澎峰科技"]
-    affiliations: [{ org: independent }]
-
-  - id: xinxin12345
-    name: 侯鑫
-    emails: ["18305154989@163.com"]
-    affiliations: [{ org: perfxlab }]
-
-  - id: limylily
-    name: 李梦雨
-    emails: ["18309580782@163.com"]
-    affiliations: [{ org: perfxlab }]
-
-  - id: BingGeX
-    name: 谢鸿斌
-    emails: ["xiehongbin@perfxlab.com"]
-    affiliations: [{ org: perfxlab }]
-
-  - id: jiaruifu-04
-    name: 伏家睿
-    emails: ["2098368965@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: Xiaoyahuya
-    name: 李福鹏
-    emails: ["3169914431@qq.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: monellz
-    name: 钟润鑫
-    emails: ["rxzhong@outlook.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: zylGOUP
-    name: 张艳玲
-    emails: ["zyl_1567@163.com"]
-    affiliations: [{ org: qingcheng }]
-
-  - id: luyaoljq
-    name: 刘佳奇
-    emails: ["617156621@qq.com"]
-    affiliations: [{ org: qujing }]
