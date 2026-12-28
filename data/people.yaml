@@ -756,6 +756,11 @@ people:
     emails: ["lelongmask@gmail.com"]
     affiliations: [{ org: kmcompiler }]
 
+  - id: "lentil1016"
+    name: 孙宇鲲
+    emails: ["lentil1016@gmail.com", "12230071+lentil1016@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
   - id: "li199959"
     name: 李向彬
     emails: ["74005582+li199959@users.noreply.github.com"]
@@ -1466,11 +1471,6 @@ people:
   - id: "Yufan Shi"
     name: Yufan Shi
     emails: ["1254271288@qq.com", "sgyshi37@liverpool.ac.uk"]
-    affiliations: [{ org: baai }]
-
-  - id: "Yukun Sun"
-    name: Yukun Sun
-    emails: ["lentil1016@gmail.com"]
     affiliations: [{ org: baai }]
 
   - id: "yukun-cui"
