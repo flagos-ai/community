@@ -1027,6 +1027,11 @@ people:
     emails: ["114602943+qqjxzxq@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
+  - id: "rainlyxp"
+    name: rainlyxp
+    emails: ["28295308+rainlyxp@users.noreply.github.com"]
+    affiliations: [{ org: kunlunxin }]
+
   - id: "Raul Puri"
     name: Raul Puri
     emails: ["raulp@nvidia.com", "raulpuric@berkeley.edu"]
