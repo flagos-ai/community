@@ -801,6 +801,16 @@ people:
     emails: ["95418258+littleshun1214@users.noreply.github.com"]
     affiliations: [{ org: kmcompiler }]
 
+  - id: "liuhaoyutz"
+    name: 刘昊昱
+    emails: ["8408261+liuhaoyutz@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
+  - id: "liuhycs"
+    name: 刘宏宇
+    emails: ["liuhycs@gmail.com"]
+    affiliations: [{ org: baai }]
+
   - id: "liuxiao-hnc"
     name: liuxiao-hnc
     emails: ["xiao.liu@compiler-dev.com"]
@@ -825,11 +835,6 @@ people:
     name: lizhangyu258
     emails: ["zhangyu.li@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
-
-  - id: "liuhycs"
-    name: 刘宏宇
-    emails: ["liuhycs@gmail.com"]
-    affiliations: [{ org: baai }]
 
   - id: "llaboon"
     name: binliu
@@ -987,6 +992,11 @@ people:
     emails: ["3150105638@zju.edu.cn"]
     affiliations: [{ org: baai }]
 
+  - id: "physics31415926"
+    name: 王凌霄
+    emails: ["34238896+physics31415926@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
   - id: "purerli98"
     name: purerli98
     emails: ["82259540+purerli98@users.noreply.github.com"]
@@ -1061,6 +1071,11 @@ people:
     name: sh1653487844
     emails: ["103512696+sh1653487844@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
+
+  - id: "ShawnLiuxinghong"
+    name: 刘星宏
+    emails: ["50430228+ShawnLiuxinghong@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
 
   - id: "shawnsying"
     name: 应霜霜
@@ -1160,6 +1175,11 @@ people:
   - id: "tongxin"
     name: 白童心
     emails: ["waffle.bai@gmail.com"]
+    affiliations: [{ org: baai }]
+
+  - id: "tonyh168"
+    name: 宋子恒
+    emails: ["297140102+tonyh168@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
   - id: "treasureppy"
@@ -1402,6 +1422,11 @@ people:
     name: yejuntao
     emails: ["yejuntao@cambricon.com"]
     affiliations: [{ org: cambricon }]
+
+  - id: "yequ6154"
+    name: 熊雷
+    emails: ["35886705+yequ6154@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
 
   - id: "yilongma0110"
     name: yilongma0110
