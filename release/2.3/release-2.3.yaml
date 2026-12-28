@@ -259,7 +259,7 @@ repositories:
     url: https://github.com/flagos-ai/ggml-fl.git
     version: v0.1.0
     # release-branch: release/v0.1.0
-    # target-commit: 906bf64fe00c202975f5f572705fbfdb4653b2f7
+    # target-commit: 93045a26b7a7564917ee95d22ef26019d30b7296
     # tag-status: existing
 
   # ===========================================================================
