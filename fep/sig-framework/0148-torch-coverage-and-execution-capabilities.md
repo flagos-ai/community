@@ -18,7 +18,7 @@ Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of t
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
 
-The tag includes software FP8 GEMM and MetaX FSDP2 regressions. The Qwen3-30B optimization on both Hygon and MetaX and the required HF architecture matrix remain unverified. [MetaX baseline](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/tests/manual/metax/test_qwen3_fsdp2_metax.py)
+The tag includes software FP8 GEMM and MetaX FSDP2 regressions. The Qwen3-30B optimization on both Hygon and MetaX and the required HF architecture matrix remain unverified. [MetaX baseline](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/tests/manual/metax/test_qwen3_fsdp2_metax.py) The December 28 Torch-FL release tally records 56/56 component checks complete.
 
 ## Motivation
 

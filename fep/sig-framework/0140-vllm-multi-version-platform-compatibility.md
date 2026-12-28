@@ -1,6 +1,6 @@
 # FEP-0140: Multi-version Platform Compatibility and Operator Profiling for vLLM-Plugin-FL
 
-**Status:** `Implemented`
+**Status:** `Implementable`
 
 **Created:** 2026-10-14
 
@@ -20,7 +20,7 @@ Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upst
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0) · [FlagGems-vllm `v0.3.0`](https://github.com/flagos-ai/FlagGems-vllm/tree/v0.3.0)
 
-Plugin v0.3.1 includes the five additional vLLM 0.24 backends. Plugin v0.5.0 includes all twelve vLLM 0.32 backends. Both tags ship operator profiling. The exporter records kernel call counts and durations and maps available shape and dtype metadata. [Profiling results](https://github.com/flagos-ai/vllm-plugin-FL/pull/593)
+Plugin v0.3.1 includes the five additional vLLM 0.24 backends. Plugin v0.5.0 includes all twelve vLLM 0.32 backends. Both tags ship operator profiling. The exporter records kernel call counts and durations and maps available shape and dtype metadata. [Profiling results](https://github.com/flagos-ai/vllm-plugin-FL/pull/593) December 28 release tests: 106/114 complete. Eight Ascend and Tsingmicro accuracy or performance checks remain open. [Acceptance #239](https://github.com/flagos-ai/community/issues/239)
 
 ## Motivation
 
