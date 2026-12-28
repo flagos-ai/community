@@ -20,17 +20,13 @@ Upgrade [SGLang-Plugin-FL](https://github.com/flagos-ai/sglang-plugin-FL) to SGL
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [sglang-plugin-FL `v0.4.0`](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0) · [FlagGems-sglang `v0.2.0`](https://github.com/flagos-ai/FlagGems-sglang/tree/v0.2.0)
 
-The v0.4.0 plugin targets SGLang 0.5.18. It includes Iluvatar fused operators and Hygon eager Qwen3.6 MTP decode. The tagged package configurations declare 0.4.0 and 0.2.0 respectively. [sglang-plugin-FL#132](https://github.com/flagos-ai/sglang-plugin-FL/pull/132) [sglang-plugin-FL#149](https://github.com/flagos-ai/sglang-plugin-FL/pull/149)
-
-**Open acceptance:** Complete the ten-platform 0.5.18 matrix, Qwen3.6-27B and 35B-A3B Empty-mode checks, and the W8A8 comparison. Link the P800 long-run memory retest to the tested image. [P800 tracking](https://github.com/flagos-ai/FlagTree/issues/2100)
+The SGLang 0.5.18 plugin contains the ten vendor backends. The selected W8A8 model, NVIDIA throughput gain and second-device result remain unconfirmed. [Platform implementations](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0/sglang_fl/dispatch/backends/vendor)
 
 ## Goals
 
 - **G1 — Platform support:** Support 0.5.18 on NVIDIA, Huawei Ascend, Moore Threads, T-Head, MetaX, Hygon, Iluvatar, Enflame, Kunlunxin and Tsingmicro. Validate MetaX's integrated runtime and complete Tsingmicro's configuration-compatibility and basic-functionality regressions.
 - **G2 — Empty mode:** Complete the remaining vendor adaptations for Qwen3.6-27B and Qwen3.6-35B-A3B. Integrate the required FlagGems / FlagGems-sglang operators with verified coverage and accuracy. Use the 0.5.11 baseline, recording any retained 0.5.12 configuration explicitly.
 - **G3 — W8A8 models:** Start with DeepSeek-V4-Flash and DeepSeek-V4-Pro as candidate models; confirm the final selection in [issue #152](https://github.com/flagos-ai/community/issues/152). Optimize NVIDIA throughput with a 10% improvement objective and extend the work to at least one additional accelerator vendor.
-
-Complete implementation and cut rc0 by November 30, 2026; complete acceptance by December 25, per the [2.3 release schedule](https://github.com/flagos-ai/community/blob/main/release/2.3/schedule.md).
 
 ## Packaging
 

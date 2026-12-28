@@ -22,9 +22,7 @@ Release [FlagMega v0.1.0](https://github.com/flagos-ai/FlagMega/tree/v0.1.0) for
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagMega `v0.1.0`](https://github.com/flagos-ai/FlagMega/tree/v0.1.0) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-The FlagMega tag contains the Qwen3.8-27B IQ4_XS tutorial for RTX 5060 Ti and native GGUF kernel changes. [FlagMega#4](https://github.com/flagos-ai/FlagMega/pull/4) [FlagMega#8](https://github.com/flagos-ai/FlagMega/pull/8)
-
-**Open acceptance:** Record full-model token parity and BS=1 vLLM decode on the selected NVIDIA, AMD and Iluvatar configurations. For GLM5.3 Flash, provide the paired four-H800 measurement against the >5% decode-throughput target.
+FlagMega ships Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD. The GLM5.3 Flash four-H800 comparison and the required CoreX 5.0 model path remain unverified. [Models and backends](https://github.com/flagos-ai/FlagMega/blob/d6ebd46796d876379bfbd23bdfec5aca8c297ea5/README.md)
 
 ## Goals
 

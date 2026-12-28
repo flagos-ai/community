@@ -22,9 +22,7 @@ Repository: https://github.com/flagos-ai/FlagTree
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-The Triton 3.6 tag includes shared-memory alias allocation and explicit tensor layouts. [FlagTree#826](https://github.com/flagos-ai/FlagTree/pull/826) [FlagTree#908](https://github.com/flagos-ai/FlagTree/pull/908)
-
-**Open acceptance:** For the acceptance carried over from 2.2, attach the tagged SM90 frontend and integration results for valid aliases, invalid offsets and bounds, layout propagation, and ordinary allocations.
+Both APIs and their compiler regressions are in Triton 3.6. On HCU, layout propagation across shared-memory operations and loops still requires the backend fix. [HCU layout fix #2075](https://github.com/flagos-ai/FlagTree/pull/2075)
 
 ## Motivation
 

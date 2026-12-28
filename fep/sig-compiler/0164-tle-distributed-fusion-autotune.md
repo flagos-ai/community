@@ -18,9 +18,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) TLE distributed primiti
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagCX `v0.15.0`](https://github.com/flagos-ai/FlagCX/tree/v0.15.0)
 
-The Triton 3.6 tag contains Hygon TLE communication primitives and function-level distributed autotuning. The FlagCX tag includes the Hygon device bitcode build. [FlagTree#1441](https://github.com/flagos-ai/FlagTree/pull/1441) [FlagTree#1446](https://github.com/flagos-ai/FlagTree/pull/1446) [FlagCX#667](https://github.com/flagos-ai/FlagCX/pull/667)
-
-**Open acceptance:** Verify multi-rank correctness and two fused operators per target on Iluvatar, Hygon, Kunlunxin and DAMO ACADEMY. Report the PyTorch comparison against the >20% goal and verify eager tuning, cache reuse and graph replay across ranks.
+The tag includes Hygon distributed primitives and cross-rank autotuning. The DAMO ACADEMY integration and two fused operators per target remain unverified. [Distributed tuning](https://github.com/flagos-ai/FlagTree/pull/1446)
 
 ## Goals
 
@@ -87,10 +85,9 @@ done
 
 **Expected:** Each rank reads the expected peer data; rank-query, barrier and signal assertions pass. Iluvatar arrive/wait and ordering checks pass across repeated executions. The D2D example only prints a mismatch: require a `PASSED` result from every rank and no `FAILED` result; exit code zero alone is insufficient. Retain per-rank logs and exit codes.
 
-For Kunlunxin, use #1436 with matching XPU SDK/XCCL/FlagCX dependencies and run the two-device signal tests:
+On Kunlunxin, run the two-device signal tests with matching XPU SDK, XCCL and FlagCX versions.
 
 ```bash
-# Requires FlagTree PR #1436 (not yet merged).
 NPROC_PER_NODE=2 NNODES=1 NODE_RANK=0 \
   bash third_party/xpu/test/test_tle_signal.sh
 NPROC_PER_NODE=2 NNODES=1 NODE_RANK=0 \

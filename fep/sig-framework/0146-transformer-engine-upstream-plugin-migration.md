@@ -20,9 +20,7 @@ Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [TransformerEngine-FL `v0.4.0`](https://github.com/flagos-ai/TransformerEngine-FL/tree/v0.4.0)
 
-The manifest ships the TE-FL fork, including plugin portability tests and Enflame provider resolution. It does not pin a separate upstream TE and FL plugin package pair. [TransformerEngine-FL#160](https://github.com/flagos-ai/TransformerEngine-FL/pull/160) [TransformerEngine-FL#165](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
-
-**Open acceptance:** Identify both packages and versions, verify backend selection on the migration matrix, and run Megatron-LM-FL and FlagScale training, checkpoint resume and rollback with the selected pair.
+GA ships the TE-FL fork with Enflame provider resolution. The separately versioned FL plugin and matching upstream TE release are absent from the manifest. [Provider integration](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
 
 ## Motivation
 

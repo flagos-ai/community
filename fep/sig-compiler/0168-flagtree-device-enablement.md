@@ -18,9 +18,7 @@ For FlagOS 2.3, extend [FlagTree](https://github.com/flagos-ai/FlagTree) to new 
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagTree `0.8.0+triton3.7`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.7)
 
-The Triton 3.6 tag includes the EVAS backend and the loop-lowering fix used by FlagGems broadcast multiplication backward. [FlagTree#1671](https://github.com/flagos-ai/FlagTree/pull/1671) [FlagTree#2129](https://github.com/flagos-ai/FlagTree/pull/2129)
-
-**Open acceptance:** Complete the package and device matrix for the three new backends and five new chips. Record the backend-specialization checklist and exercise the required Triton APIs through the vLLM 0.32 workload.
+EVAS is in the Triton 3.6 tag. The Intellifusion integration targets Triton 3.8, outside the three tagged compiler lines. S600 and BI300 coverage also remain unconfirmed. [EVAS implementation](https://github.com/flagos-ai/FlagTree/pull/1671)
 
 ## Motivation
 

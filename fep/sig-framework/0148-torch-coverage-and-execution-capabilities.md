@@ -18,9 +18,7 @@ Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of t
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
 
-The tag includes software FP8 scaled GEMM for Hygon and MetaX, plus MetaX multi-rank DTensor, tensor-parallel and FSDP2 regression tests. [Torch-FL#945](https://github.com/flagos-ai/Torch-FL/pull/945) [Torch-FL#1184](https://github.com/flagos-ai/Torch-FL/pull/1184)
-
-**Open acceptance:** Complete the seven-platform HF architecture matrix, native C++ dispatch and FP8/FP4 checks. For Qwen3-30B, compare FSDP2 on/off on MetaX and Hygon, including gradients, checkpoint resume, speed and memory.
+The tag includes software FP8 GEMM and MetaX FSDP2 regressions. The Qwen3-30B optimization on both Hygon and MetaX and the required HF architecture matrix remain unverified. [MetaX baseline](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/tests/manual/metax/test_qwen3_fsdp2_metax.py)
 
 ## Motivation
 

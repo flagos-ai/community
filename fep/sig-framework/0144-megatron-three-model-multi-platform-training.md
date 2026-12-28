@@ -20,9 +20,7 @@ Qualify Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base training on thre
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Megatron-LM-FL `v0.4.0`](https://github.com/flagos-ai/Megatron-LM-FL/tree/v0.4.0) · [FlagScale `v2.2.0`](https://github.com/flagos-ai/FlagScale/tree/v2.2.0)
 
-The releases include DeepSeek-V4 attention changes in Megatron-LM-FL and Qwen3.5 training recipes and a DeepSeek-V4 A100 loss reference in FlagScale. [Megatron-LM-FL#218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218) [FlagScale#1196](https://github.com/flagos-ai/FlagScale/pull/1196) [FlagScale#1324](https://github.com/flagos-ai/FlagScale/pull/1324)
-
-**Open acceptance:** Complete the nine model/platform rows for Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base. Record the recipe, loss and gradient checks, checkpoint resume, throughput, step time and peak memory for each row.
+FlagScale includes Qwen3.5-27B and 35B-A3B recipes and a DeepSeek-V4-Flash smoke configuration. The Enflame Flash throughput recipe uses eight layers. The nine full-model training and resume cases remain unverified. [Enflame recipe](https://github.com/flagos-ai/FlagScale/blob/017d8acedd3cd010dff2ff51f6192454cb5bd126/examples/enflame/deepseek_v4/conf/train_throughput_v4_flash_0731_8layer_enflame.yaml)
 
 ## Motivation
 

@@ -18,9 +18,7 @@ Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Tor
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
 
-The tag includes the BI-V150 backend and the non-inner-axis reduction fix. Three four-row regression cases passed on the PR build. The original vision model was unavailable for that rerun. [Torch-FL#514](https://github.com/flagos-ai/Torch-FL/pull/514) [Torch-FL#644](https://github.com/flagos-ai/Torch-FL/pull/644)
-
-**Open acceptance:** Record the installed BI-V150 wheel, CoreX and driver versions, selected device routes and fallbacks. Attach reference comparisons for the chosen inference and training cases, including gradients and optimizer updates.
+The tag ships the BI-V150 runtime, vendor dispatch and wheel build. The Qwen training smoke test checks finite losses and gradients. The separate vendor comparison requires a Native Host wheel on this backend; parity for the ordinary Iluvatar wheel remains unverified. [Model comparison](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/benchmarks/qwen3_vendor_parity.py)
 
 ## Motivation
 

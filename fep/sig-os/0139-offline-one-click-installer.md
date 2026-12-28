@@ -20,9 +20,7 @@ Provide an offline archive from [build-infra](https://github.com/flagos-ai/build
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0)
 
-The GA manifest lists vLLM 0.24.0 and 0.32.0 plugins. It lists no offline bundle. The [bundle configuration](https://github.com/flagos-ai/build-infra/blob/2da00067df391a0207b752fa0f28d335d781c3d1/packaging/vllm/app-versions.yaml) pins plugin 0.3.0 for vLLM 0.24.0, while GA selects v0.3.1 for that upstream version.
-
-**Open acceptance:** Link the Linux x86_64 CUDA 12.8 archive, checksum and wheel inventory. On a network-disabled host without Python, install it, execute a compiled kernel on the GPU and serve a local model through the bundled launcher.
+The offline installer and launcher are in build-infra. Its [vLLM 0.24 bundle recipe](https://github.com/flagos-ai/build-infra/blob/2da00067df391a0207b752fa0f28d335d781c3d1/packaging/vllm/app-versions.yaml) pins plugin 0.3.0. GA ships v0.3.1; the matching CUDA 12.8 offline archive remains unidentified.
 
 ## Motivation
 

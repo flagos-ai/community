@@ -20,9 +20,7 @@ Support ViT colocated training in [Megatron-LM-FL](https://github.com/flagos-ai/
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Megatron-LM-FL `v0.4.0`](https://github.com/flagos-ai/Megatron-LM-FL/tree/v0.4.0) · [FlagScale `v2.2.0`](https://github.com/flagos-ai/FlagScale/tree/v2.2.0)
 
-The Megatron-LM-FL tag includes DSA context-parallel support and CSA integration. [Megatron-LM-FL#218](https://github.com/flagos-ai/Megatron-LM-FL/pull/218) [Megatron-LM-FL#225](https://github.com/flagos-ai/Megatron-LM-FL/pull/225)
-
-**Open acceptance:** Identify the tagged ViT scheduler and placement recipe. Compare colocated and baseline runs for activation and gradient exchange, applicable attention paths, checkpoint resume, throughput and peak memory.
+The Megatron tag includes DSA and CSA attention. The FlagScale scheduler for independent vision and language placement is still an open PR. [FlagScale#1292](https://github.com/flagos-ai/FlagScale/pull/1292)
 
 ## Motivation
 

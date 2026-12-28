@@ -18,9 +18,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://gith
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-The Triton 3.5 tag includes Ascend lane vectorization and TensorView tile load/store lowering. The Triton 3.6 tag includes CommonIR conversion and MetaX builder registration. [FlagTree#1306](https://github.com/flagos-ai/FlagTree/pull/1306) [FlagTree#1426](https://github.com/flagos-ai/FlagTree/pull/1426) [FlagTree#1873](https://github.com/flagos-ai/FlagTree/pull/1873)
-
-**Open acceptance:** For Ascend and MetaX, attach generated IR, numerical results and paired timings against the 30% improvement target. Link the runnable optimization templates and the MetaX instruction benchmarks.
+Ascend TensorView lowering and lane vectorization are tagged, as is MetaX CommonIR registration. The complete MetaX layout cost model, Warp lowering and the 30% operator comparisons remain unverified. [Ascend lowering](https://github.com/flagos-ai/FlagTree/pull/1426) · [MetaX registration](https://github.com/flagos-ai/FlagTree/pull/1873)
 
 ## Motivation
 

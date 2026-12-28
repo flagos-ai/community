@@ -20,9 +20,7 @@ Provide Triton and CUDA Flash Sparse Attention (FSA) backends for [TransformerEn
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [TransformerEngine-FL `v0.4.0`](https://github.com/flagos-ai/TransformerEngine-FL/tree/v0.4.0)
 
-The GA manifest selects the TE-FL fork. A tagged implementation of both FSA kernels and the TE dispatch selector remains unverified.
-
-**Open acceptance:** Identify both kernels and the TE selector. Compare outputs and dQ/dK/dV against an independent reference, then record kernel latency, training throughput, step time and peak memory.
+No tagged implementation of both FSA kernels and their TE dispatch selector was identified. The Megatron context-parallel prototype closed without merge. [Megatron-LM-FL#88](https://github.com/flagos-ai/Megatron-LM-FL/pull/88)
 
 ## Motivation
 

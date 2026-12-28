@@ -18,9 +18,7 @@ Extend [FlagCX](https://github.com/flagos-ai/FlagCX) for FlagOS 2.3 with multi-b
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagCX `v0.15.0`](https://github.com/flagos-ai/FlagCX/tree/v0.15.0)
 
-The tag includes Hygon Device IR packaging and the Ascend Default Device API. The later merge commits for atomic completion, per-communicator Torch streams and the shared P2P engine are outside v0.15.0. [FlagCX#667](https://github.com/flagos-ai/FlagCX/pull/667) [FlagCX#705](https://github.com/flagos-ai/FlagCX/pull/705)
-
-**Open acceptance:** Attach the three-backend Device API and eight-backend regression matrices, fused-collective comparisons and GLM5.2/Qwen3.6 PD results. Record real-NIC GIN qualification and the INC feasibility decision separately.
+FlagCX ships Device IR and fused collective benchmarks. The GLM5.2 prefill/decode comparison against Mooncake and the five-platform Qwen3.6 deployment remain unverified. [AllGather+GEMM benchmark](https://github.com/flagos-ai/FlagCX/blob/fdb97c5a0d403550f41fc6be34f7e81bff8aabe9/test/perf/host_api/test_allgather_gemm.cpp)
 
 ## Motivation
 
