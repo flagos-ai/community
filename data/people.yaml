@@ -16,69 +16,87 @@
 orgs:
   - id: baai
     name: BAAI
+    name_cn: 智源研究院
     domains: [baai.ac.cn]
   - id: metax
     name: MetaX
+    name_cn: 沐曦
     domains: [metax-tech.com]
   - id: cambricon
     name: Cambricon
+    name_cn: 寒武纪
     domains: [cambricon.com, internal.cambricon.com]
   - id: tsingmicro
     name: TsingMicro
+    name_cn: 清微智能
     domains: [tsingmicro.com]
   - id: enflame
     name: Enflame
+    name_cn: 燧原科技
     domains: [enflame-tech.com]
   - id: iluvatar
     name: Iluvatar
+    name_cn: 天数智芯
     domains: [iluvatar.com]
   - id: mthreads
     name: Moore Threads
+    name_cn: 摩尔线程
     domains: [mthreads.com]
   - id: kunlunxin
     name: Kunlunxin
+    name_cn: 昆仑芯
     domains: [kunlunxin.com]
   - id: kmcompiler
     name: KMCompiler
+    name_cn: KMCompiler
     domains: [compiler-dev.com]
   - id: advancedcompiler
     name: AdvancedCompiler
+    name_cn: AdvancedCompiler
   - id: siliconflow
     name: SiliconFlow
+    name_cn: 硅基流动
     domains: [siliconflow.cn]
   - id: perfxlab
     name: PerfXLab
+    name_cn: 澎峰科技
   - id: qingcheng
     name: Qingcheng.AI
+    name_cn: 清程极智
   - id: sunrise
     name: Sunrise（曦望）
+    name_cn: 曦望
   - id: spacemit
     name: SpaceMiT
+    name_cn: 进迭时空
     domains: [spacemit.com]
   - id: hygon
     name: Hygon
+    name_cn: 海光
 
   - id: huawei
     name: Huawei
+    name_cn: 华为
     domains: [huawei.com]
 
   - id: kubuds
     name: Kubuds
+    name_cn: Kubuds
 
   - id: thead
     name: T-Head
+    name_cn: 平头哥
 
   - id: nvidia
     name: NVIDIA
+    name_cn: 英伟达
     domains: [nvidia.com]
-  - id: jili
-    name: 基流科技
-  - id: pengfeng
-    name: 澎峰科技
   - id: qujing
-    name: 趋境科技
+    name: Approaching.AI
+    name_cn: 趋境科技
   - id: tiankuan
-    name: 杭州天宽科技有限公司
+    name: Tiankuan
+    name_cn: 天宽科技
 
 people:
 
@@ -1076,504 +1094,421 @@ people:
     name: phoenixdong
     emails: ["42799804+phoenixdong@users.noreply.github.com", "liang_dong@foxmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：CI 测试与功能测试框架、GPU 监控
 
   - id: lxd-cumt
     name: lxd-cumt
     emails: ["30922914+lxd-cumt@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：训练框架升级（与 Megatron-LM 同步）、多平台训练支持；Megatron-LM-FL：交叉熵优化与沐曦 CI；TransformerEngine-FL：FL 多平台补丁与版本同步(v2.9/v2.14/v2.17)、Kunlunxin 注册修复
 
   - id: Chenrui.He
     name: Chenrui.He
     emails: ["hechenrui123@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：机器人(RoboBrain)训练、华为昇腾适配
 
   - id: zihugithub
     name: zihugithub
     emails: ["103628180+zihugithub@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：CI 平台迁移(FlagCICD)、Docker 构建流水线、基准测试
 
   - id: darryl233
     name: darryl233
     emails: ["75082260+darryl233@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：CI 流水线合并、MUSA 测试环境；Megatron-LM-FL：CI 集成与 FlagScale 对接；TransformerEngine-FL：昇腾 NPU 集成、TE QA 测试流水线
 
   - id: Physics
     name: Physics
     emails: ["3150105638@zju.edu.cn"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：强化学习(RL)配置；vLLM-plugin-FL：多芯片平台的后端适配（沐曦/摩尔线程/天数智芯/平头哥等芯片接入 vLLM），兼做 CI 与文档
 
   - id: yanqingliu35-stack
     name: yanqingliu35-stack
     emails: ["yanqingliu35@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：各芯片(华为/海光/沐曦/天数智芯)补丁历史维护
 
   - id: luoyc123
     name: luoyc123
     emails: ["53106103+luoyc123@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：Serve 云服务重构与 vllm 适配；vLLM-plugin-FL：多芯片后端支持（昆仑芯/MUSA/曦望/天数智芯）与安装修复
 
   - id: Honor4Lj
     name: Honor4Lj
     emails: ["lijunx16@outlook.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：DeepSeek-V4 训练支持；Megatron-LM-FL：DSA 融合算子与训练
 
   - id: lihongyang1990
     name: 李虹阳
     emails: ["119582226+lihongyang1990@users.noreply.github.com"]
-    affiliations: [{ org: pengfeng }]
-    # work: FlagScale：DeepSeek-V3 checkpoint 导出；TransformerEngine-FL：多后端架构、Triton 融合 RoPE、多张量优化器、SDPA；Megatron：对Hygon后端的优化。
+    affiliations: [{ org: perfxlab }]
 
   - id: cifar10
     name: cifar10
     emails: ["41565156+cifar10@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：寒武纪 MLU 训练与推理适配
 
   - id: brianlcy123
     name: brianlcy123
     emails: ["brianlcy123@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：昆仑芯模型适配(qwen/deepseek/llama)
 
   - id: yanguan619
     name: yanguan619
     emails: ["57136036+yanguan619@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：华为昇腾 Serve 代码补丁(kimi/deepseek/qwen)；vLLM-plugin-FL：华为昇腾（Ascend）的模型支持
 
   - id: rowman-g
     name: rowman-g
     emails: ["49429015+rowman-g@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：海光 vllm 与 FlagGems 适配
 
   - id: wenqingqian
     name: wenqingqian
     emails: ["wenqingqian3@gmail.com", "wenqq3@outlook.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：Qwen3.5 模型与 checkpoint 转换；Megatron-LM-FL：训练修复（engram/recompute）；TransformerEngine-FL：FlagOS layernorm 与 generic_gemm
 
   - id: hermiahuan
     name: hermiahuan
     emails: ["134184360+hermiahuan@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: vLLM-plugin-FL：CI/CD 流水线（给昆仑芯/海光/沐曦/燧原等芯片配测试流水线）
 
   - id: wzj09
     name: wzj09
     emails: ["1781877310@qq.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：CI 与推理测试
 
   - id: Da Liu
     name: 刘炟
     emails: ["liud33787@gmail.com"]
-    affiliations: [{ org: jili }]
-    # work: vLLM-plugin-FL：FlagCX 通信连接器、PD 分离（预填-解码分离）KV 传输
+    affiliations: [{ org: siliconflow }]
 
   - id: haoranhuang-mt
     name: haoranhuang-mt
     emails: ["112457788+haoranhuang-mt@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：MUSA 训练适配补丁
 
   - id: John
     name: John
     emails: ["zhouyouisme@163.com"]
     affiliations: [{ org: independent }]
-    # work: vLLM-plugin-FL：模型支持（GLM-5、Qwen3.5 等大模型接入）
 
   - id: shuailong616
     name: shuailong616
     emails: ["80105174+shuailong616@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：自动调优(AutoTuner)服务
 
   - id: shuyq10
     name: shuyq10
     emails: ["100571538+shuyq10@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：异构训练(自动调优/寒武纪混合)
 
   - id: Yukun Sun
     name: Yukun Sun
     emails: ["lentil1016@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: vLLM-plugin-FL：燧原/沐曦芯片适配与 CI
 
   - id: 1016qqz
     name: 1016qqz
     emails: ["41997126+1016qqz@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：机器人模型(pi0/gr00t)训练与推理
 
   - id: BrianPei
     name: BrianPei
     emails: ["kaworu228@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: Megatron-LM-FL：CI 流程迁移(FlagCICD)；TransformerEngine-FL：FlagCICD 流水线迁移与沐曦 runner
 
   - id: hooray03
     name: hooray03
     emails: ["3117681419@qq.com"]
     affiliations: [{ org: independent }]
-    # work: vLLM-plugin-FL：CI 流水线（天数智芯/昆仑芯）
 
   - id: li199959
     name: 李向彬
     emails: ["74005582+li199959@users.noreply.github.com"]
-    affiliations: [{ org: jili }]
-    # work: vLLM-plugin-FL：BGE-M3 模型测试、平头哥 CUDA graph、NPU
+    affiliations: [{ org: siliconflow }]
 
   - id: majiangn
     name: majiangn
     emails: ["jiangnan.ma@intel.com"]
     affiliations: [{ org: independent }]
-    # work: Megatron-LM-FL：昆仑芯(XME)平台支持（Intel）；TransformerEngine-FL：昆仑芯(KunLunXin)后端补丁，Intel 邮箱
 
   - id: shenzhu1993
     name: shenzhu1993
     emails: ["141821969+shenzhu1993@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：沐曦/天数智芯训练补丁
 
   - id: treasureppy
     name: treasureppy
     emails: ["52589566+treasureppy@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：海光模型补丁(llama3-70b)
 
   - id: wanglei19991004
     name: wanglei19991004
     emails: ["113115173+wanglei19991004@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：GPU 健康检查与弹性训练诊断
 
   - id: YongpengZhang
     name: YongpengZhang
     emails: ["darrenzhang1007@163.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：天数智芯适配(BI150/deepseek)
 
   - id: ZenithJoyH
     name: ZenithJoyH
     emails: ["1355922182@qq.com"]
     affiliations: [{ org: independent }]
-    # work: vLLM-plugin-FL：平头哥（T-Head）芯片的 attention 后端
 
   - id: zlkanyo009
     name: zlkanyo009
     emails: ["69022634+zlkanyo009@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：昆仑芯早期训练支持
 
   - id: chai-xiaonan
     name: chai-xiaonan
     emails: ["3072824838@qq.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：分布式 checkpoint 与优化器修复；TransformerEngine-FL：FlagOS te_groups_gemm 算子
 
   - id: ilikeineine
     name: ilikeineine
     emails: ["37239608+ilikeineine@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：沐曦 C550 vllm 补丁
 
   - id: Jianbin Chang
     name: Jianbin Chang
     emails: ["shjwudp@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: Megatron-LM-FL：Megatron-FSDP 修复
 
   - id: suenphey
     name: suenphey
     emails: ["34848377+suenphey@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：沐曦模型补丁(llama3-70B/llava)
 
   - id: yilongma0110
     name: yilongma0110
     emails: ["yilongma0110@gmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：机器人模型(pi0.5/gr00t)checkpoint 修复
 
   - id: 张欢
     name: 张欢
     emails: ["z8hanghuan@126.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：昆仑芯训练与 aquila 微调支持
 
   - id: aswars
     name: aswars
     emails: ["62996133+aswars@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：RWKV 模型支持
 
   - id: changsci
     name: changsci
     emails: ["89329967+changsci@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：配置字段修复
 
   - id: deeptecher
     name: deeptecher
     emails: ["47837991+deeptecher@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：沐曦 C550 vllm 补丁
 
   - id: fenxixiao
     name: fenxixiao
     emails: ["97865038+fenxixiao@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：MUSA(MTT) DeepSeek-R1 适配
 
   - id: Haitao Wang
     name: Haitao Wang
     emails: ["onehaitao@foxmail.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：华为昇腾训练脚本(Aquila2)
 
   - id: icpcccpc
     name: icpcccpc
     emails: ["71310923+icpcccpc@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：强化学习后端(verl)与测试
 
   - id: kunlunl
     name: kunlunl
     emails: ["94586211+kunlunl@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: Megatron-LM-FL：FP8 参数 CUDA graph
 
   - id: liuzeyu
     name: liuzeyu
     emails: ["958354467@qq.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：性能监控与慢节点检测
 
   - id: lixiao2010
     name: lixiao2010
     emails: ["35392550+lixiao2010@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：沐曦 Llama3-70B 补丁
 
   - id: mandoxzhang
     name: mandoxzhang
     emails: ["111039218+mandoxzhang@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：摩尔线程训练支持(aquila)
 
   - id: qqjxzxq
     name: qqjxzxq
     emails: ["114602943+qqjxzxq@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: TransformerEngine-FL：CI 流水线(CUDA 单测覆盖/沐曦 MACA)
 
   - id: sans1j
     name: sans1j
     emails: ["62932620+sans1j@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：华为昇腾 checkpoint 与 Llama3-70B 补丁
 
   - id: teeeio
     name: teeeio
     emails: ["100214921+teeeio@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：机器人(RoboBrain)工具与文档
 
   - id: wangxshuai
     name: wangxshuai
     emails: ["1940692628@qq.com"]
     affiliations: [{ org: independent }]
-    # work: TransformerEngine-FL：海光(hygon) HCU 多张量算子与库路径修复
 
   - id: xiaow190
     name: xiaow190
     emails: ["129650879+xiaow190@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：Agent 环境信息记录
 
   - id: zhangsanfeng2022
     name: zhangsanfeng2022
     emails: ["99704344+zhangsanfeng2022@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：昆仑芯 R300p llava 补丁
 
   - id: zichen-kuuga
     name: zichen-kuuga
     emails: ["wangzichen_c@163.com"]
     affiliations: [{ org: independent }]
-    # work: FlagScale：MUSA vllm 补丁
 
   - id: ltllt1
     name: ltllt1
     emails: ["119106423+ltllt1@users.noreply.github.com"]
     affiliations: [{ org: independent }]
-    # work: TransformerEngine-FL：昇腾 MegatronAdaptor 原生集成
 
   - id: xiemingda-1002
     name: 谢明达
     emails: ["xiemingda1002@gmail.com"]
     affiliations: [{ org: tiankuan }]
-    # work: Vllm-plugin-FL：昇腾(Ascend)模型支持；Flaggems：Ascend算子修复
 
   - id: cjwystz
     name: 陈嘉伟
     emails: ["2451427796@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagScale、Megatron-LM-FL、TransformerEngine-FL：MetaX训练适配支持与优化
 
   - id: SummerMiku
     name: 王丰
     emails: ["211295692@qq.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagScale：Ascend模型训练与适配；Megatron-LM-FL：Ascend性能优化；TransformerEngine-FL：ascend vendor适配与优化、flagos适配与优化；FlagGems：FlagGems ascend专用算子适配与优化
 
   - id: Doris-xm
     name: 杜心敏
     emails: ["dorisxmm@gmail.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagGems，FlagGems-vllm: 海光算子开发优化
 
   - id: July-h5kf3
     name: 刘迪乘
     emails: ["2312810@mail.nankai.edu.cn"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagTree:编译器后端优化 FlagGems & FlagGems-vllm：算子开发优化
 
   - id: Envarolet155
     name: 吴智承
     emails: ["wzc2356731@mail.ustc.edu.cn"]
     affiliations: [{ org: qujing }]
-    # work: SGLang-plugin-FL: 模型支持（摩尔线程:DeepSeek, MiniMax）
 
   - id: 2005WUYU
     name: 许智程
     emails: ["xuzhch27@mail2.sysu.edu.cn"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagRand：全平台（C550、BW1000、910C、PPU、BI-V150）开发与性能优化
 
   - id: cuizihua
     name: 王若冰
     emails: ["3166241284@qq.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagGems：FlagGems ascend专用算子适配与优化
 
   - id: lucifer-holly
     name: 宋伊晨
     emails: ["63133305+lucifer-holly@users.noreply.github.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagGems：FlagGems ascend专用算子适配与优化
 
   - id: zhaiyansen
     name: 翟彦森
     emails: ["1977740375@qq.com"]
     affiliations: [{ org: qujing }]
-    # work: sgl-plugin-fl:模型支持（摩尔线程：Qwen）
 
   - id: TianHe007
     name: 钟腾宇
     emails: ["2452679756@qq.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagScale：Ascend模型训练与适配；Megatron-LM-FL：Ascend性能优化；TransformerEngine-FL：ascend vendor适配与优化、flagos适配与优化
 
   - id: jdai0
     name: 戴嘉珩
     emails: ["jd4136@columbia.edu"]
     affiliations: [{ org: qujing }]
-    # work: sgl-plugin-fl:模型支持（摩尔线程：GLM）
 
   - id: JerryJonny
     name: 温正柯
     emails: ["2568814396@qq.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagScale：Ascend模型训练与适配；Megatron-LM-FL：Ascend性能优化；TransformerEngine-FL：ascend vendor适配与优化、flagos适配与优化；FlagGems：FlagGems ascend专用算子适配与优化
 
   - id: FENGZIYI0711
     name: 冯子贻
     emails: ["1193751691@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagGems，FlagGems-vllm: 沐曦算子开发优化
 
   - id: ethanZZZZZZZZZZZZ
     name: 邹毅
     emails: ["2499009810@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: Pytorch-Plugin-FL：沐曦海光平台适配与优化
 
   - id: xufeng102403
     name: 刘峰
     emails: ["xf20210618@126.com"]
     affiliations: [{ org: qingcheng }]
-    # work: Pytorch-Plugin-FL：沐曦海光平台适配与优化
 
   - id: yzw234
     name: 喻志威
     emails: ["2992390122@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagTensor：张量算子库开发和完善
 
   - id: cshujie131-bot
     name: 陈树杰
     emails: ["1372963173@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: vllm-plugin-FL:沐曦模型适配和优化
 
   - id: lzk-ctrl
     name: 刘志坤
     emails: ["2952747069@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagGems，FlagGems-vllm: 平头哥算子开发优化
 
   - id: Baibaione
     name: 赵胤熙
     emails: ["zhaoyinxi0@gmali.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagScale、Megatron-LM-FL、TransformerEngine-FL：MetaX训练适配支持
 
   - id: DCc688
     name: 陈亮亮
     emails: ["1037574435@qq.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagScale：Ascend模型训练与适配；Megatron-LM-FL：Ascend性能优化；TransformerEngine-FL：ascend vendor适配与优化、flagos适配与优化
 
   - id: xiao2cai
     name: 胡正宇
     emails: ["w2414096961@163.com"]
     affiliations: [{ org: tiankuan }]
-    # work: FlagScale：Ascend模型训练与适配；Megatron-LM-FL：Ascend性能优化；TransformerEngine-FL：ascend vendor适配与优化、flagos适配与优化
 
   - id: linye0
     name: 林烨
     emails: ["2629442736@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: vllm-plugin-FL:沐曦模型适配和优化
 
   - id: chencjcj
     name: 陈军
     emails: ["1179242018@qq.com"]
-    affiliations: [{ org: jili }]
-    # work: FlagScale：摩尔训练适配
+    affiliations: [{ org: siliconflow }]
 
   - id: huangxu0914
     name: 黄旭
     emails: ["a15531238359@126.com"]
-    affiliations: [{ org: jili }]
-    # work: sglang-plugin-FL: 多芯片平台的后端适配与社区仓库维护
+    affiliations: [{ org: siliconflow }]
 
   - id: Yopry
     name: 任逸冉
     emails: ["1610167835@qq.com"]
-    affiliations: [{ org: jili }]
+    affiliations: [{ org: siliconflow }]
 
   - id: 喻新安
     name: vllm-plugin-FL:海光模型适配和优化
@@ -1583,47 +1518,39 @@ people:
   - id: xinxin12345
     name: 侯鑫
     emails: ["18305154989@163.com"]
-    affiliations: [{ org: pengfeng }]
-    # work: SGLang-plugin-FL开发、多平台适配、CI测试
+    affiliations: [{ org: perfxlab }]
 
   - id: limylily
     name: 李梦雨
     emails: ["18309580782@163.com"]
-    affiliations: [{ org: pengfeng }]
-    # work: SGLang-plugin-FL开发、多平台适配、CI测试
+    affiliations: [{ org: perfxlab }]
 
   - id: BingGeX
     name: 谢鸿斌
     emails: ["xiehongbin@perfxlab.com"]
-    affiliations: [{ org: pengfeng }]
-    # work: vllm-plugin-FL插件开发与模型适配、CI测试
+    affiliations: [{ org: perfxlab }]
 
   - id: jiaruifu-04
     name: 伏家睿
     emails: ["2098368965@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagGems，FlagGems-vllm: 摩尔算子开发优化
 
   - id: Xiaoyahuya
     name: 李福鹏
     emails: ["3169914431@qq.com"]
     affiliations: [{ org: qingcheng }]
-    # work: vllm-plugin-FL:沐曦模型适配和优化
 
   - id: monellz
     name: 钟润鑫
     emails: ["rxzhong@outlook.com"]
     affiliations: [{ org: qingcheng }]
-    # work: FlagGems，FlagGems-vllm: 关键算子开发优化
 
   - id: zylGOUP
     name: 张艳玲
     emails: ["zyl_1567@163.com"]
     affiliations: [{ org: qingcheng }]
-    # work: vllm-plugin-FL:沐曦模型适配和优化
 
   - id: luyaoljq
     name: 刘佳奇
     emails: ["617156621@qq.com"]
     affiliations: [{ org: qujing }]
-    # work: sgl-plugin-fl:模型支持（摩尔线程：Qwen）
