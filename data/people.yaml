@@ -15,7 +15,7 @@ orgs:
 
   - id: advancedcompiler
     name: AdvancedCompiler
-    name_cn: AdvancedCompiler
+    name_cn: 先进编译
 
   - id: baai
     name: BAAI
