@@ -16,6 +16,14 @@
 
 Upgrade [SGLang-Plugin-FL](https://github.com/flagos-ai/sglang-plugin-FL) to SGLang 0.5.18, complete the remaining Empty-mode adaptations from the 0.5.11 line, and finish basic-functionality validation on MetaX and Tsingmicro. Support and optimize selected W8A8 models on 0.5.18.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [sglang-plugin-FL `v0.4.0`](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0) · [FlagGems-sglang `v0.2.0`](https://github.com/flagos-ai/FlagGems-sglang/tree/v0.2.0)
+
+The v0.4.0 plugin targets SGLang 0.5.18. It includes Iluvatar fused operators and Hygon eager Qwen3.6 MTP decode. The tagged package configurations declare 0.4.0 and 0.2.0 respectively. [sglang-plugin-FL#132](https://github.com/flagos-ai/sglang-plugin-FL/pull/132) [sglang-plugin-FL#149](https://github.com/flagos-ai/sglang-plugin-FL/pull/149)
+
+**Open acceptance:** Complete the ten-platform 0.5.18 matrix, Qwen3.6-27B and 35B-A3B Empty-mode checks, and the W8A8 comparison. Link the P800 long-run memory retest to the tested image. [P800 tracking](https://github.com/flagos-ai/FlagTree/issues/2100)
+
 ## Goals
 
 - **G1 — Platform support:** Support 0.5.18 on NVIDIA, Huawei Ascend, Moore Threads, T-Head, MetaX, Hygon, Iluvatar, Enflame, Kunlunxin and Tsingmicro. Validate MetaX's integrated runtime and complete Tsingmicro's configuration-compatibility and basic-functionality regressions.

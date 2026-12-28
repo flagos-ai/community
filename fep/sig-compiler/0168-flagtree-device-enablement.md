@@ -14,6 +14,14 @@
 
 For FlagOS 2.3, extend [FlagTree](https://github.com/flagos-ai/FlagTree) to new backends and accelerator generations, complete the planned unified Python/C++ backend specialization, and prioritize the Triton 3.7 Python APIs required by [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) for vLLM 0.32.0. Preserve existing Triton 3.6 interfaces so FlagGems operators do not need implementation changes for API compatibility.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagTree `0.8.0+triton3.7`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.7)
+
+The Triton 3.6 tag includes the EVAS backend and the loop-lowering fix used by FlagGems broadcast multiplication backward. [FlagTree#1671](https://github.com/flagos-ai/FlagTree/pull/1671) [FlagTree#2129](https://github.com/flagos-ai/FlagTree/pull/2129)
+
+**Open acceptance:** Complete the package and device matrix for the three new backends and five new chips. Record the backend-specialization checklist and exercise the required Triton APIs through the vLLM 0.32 workload.
+
 ## Motivation
 
 Backend adaptations that directly modify shared code or duplicate the source tree make it harder to reuse common functionality and follow Triton upgrades. FlagTree needs a common specialization mechanism that keeps backend-specific implementations in backend directories while reusing shared code, supporting both new backend integration and device-generation upgrades. In parallel, vLLM-Plugin-FL's move to vLLM 0.32.0 requires identifying and providing the Triton Python APIs used by that stack while preserving existing 3.6 interfaces, so API differences do not force changes to FlagGems operator implementations.

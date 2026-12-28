@@ -16,6 +16,14 @@
 
 Provide Triton and CUDA Flash Sparse Attention (FSA) backends for [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL), with explicit backend selection, forward/backward correctness tests and training benchmarks.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [TransformerEngine-FL `v0.4.0`](https://github.com/flagos-ai/TransformerEngine-FL/tree/v0.4.0)
+
+The GA manifest selects the TE-FL fork. A tagged implementation of both FSA kernels and the TE dispatch selector remains unverified.
+
+**Open acceptance:** Identify both kernels and the TE selector. Compare outputs and dQ/dK/dV against an independent reference, then record kernel latency, training throughput, step time and peak memory.
+
 ## Motivation
 
 Sparse attention needs a defined numerical contract and capability checks before training can safely select an optimized kernel. Kernel speed alone does not establish correct gradients or an end-to-end training benefit.
@@ -85,4 +93,4 @@ T1–T3 must pass for the agreed matrix using installable release artifacts. Mis
 
 ## Related PRs
 
-No Triton or CUDA FSA implementation PR verified on a FlagOS 2.3 RC branch.
+No merged FSA kernel or selector PR identified for TransformerEngine-FL `v0.4.0`.

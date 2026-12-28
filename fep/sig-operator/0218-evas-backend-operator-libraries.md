@@ -16,6 +16,14 @@
 
 Add EVAS Intelligence (`EPOCH100` dual-die LPU) backend support to [FlagGems](https://github.com/flagos-ai/FlagGems) and [FlagGems-vLLM](https://github.com/flagos-ai/FlagGems-vllm), built on top of FlagTree's EVAS compiler and runtime backend ([FEP-0168](../sig-compiler/0168-flagtree-device-enablement.md)). This enables PyTorch and vLLM inference workloads on `torch_lpu` (`PrivateUse1` device `"lpu"`) to execute vendor-neutral Triton operators with automatic dual-die scheduling, LPU Graph capture compatibility, and read-only weight replica reuse, with proposed coverage detailed below. See [Related PRs](#related-prs) for the merged baselines and outstanding changes.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagGems `v5.5.0`](https://github.com/flagos-ai/FlagGems/tree/v5.5.0) · [FlagGems-vllm `v0.3.0`](https://github.com/flagos-ai/FlagGems-vllm/tree/v0.3.0) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+The tags include EVAS reductions and graph capture, fused attention and MoE, and the broadcast-backward compiler fix. The compiler PR reports 12 passing EPOCH100 gradient cases. [FlagGems#12313](https://github.com/flagos-ai/FlagGems/pull/12313) [FlagGems-vllm#1928](https://github.com/flagos-ai/FlagGems-vllm/pull/1928) [FlagTree#2129](https://github.com/flagos-ai/FlagTree/pull/2129)
+
+**Open acceptance:** On the selected EPOCH100 wheels, record T1–T4 registration and numerical results, changed-input graph replay and read-only weight-replica reuse. Include the wheel hashes, SDK, torch_lpu version and pass/fail/skip counts.
+
 ## Motivation
 
 EVAS `EPOCH100` is a dual-die PCIe accelerator integrated with PyTorch through `torch_lpu` (`PrivateUse1` registered as `"lpu"`) and compiled through FlagTree (`FLAGTREE_BACKEND=evas`, target `GPUTarget("evaca", "epoch100", 0)`). While [FEP-0168](../sig-compiler/0168-flagtree-device-enablement.md) establishes compiler/runtime enablement in FlagTree, operator-library coverage is required to run real PyTorch and vLLM workloads without rewriting model code.

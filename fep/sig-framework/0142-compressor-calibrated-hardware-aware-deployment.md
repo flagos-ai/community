@@ -16,6 +16,14 @@
 
 Qualify GPTQ, AWQ and native AutoRound in [FlagOS-Compressor](https://github.com/flagos-ai/FlagOS-Compressor), including module-level mixed precision and hardware-compatible exports. Validate Qwen3.5/Qwen3.6 model quality, weight size and inference on NVIDIA and selected domestic platforms.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagOS-Compressor `v0.2.0`](https://github.com/flagos-ai/FlagOS-Compressor/tree/v0.2.0)
+
+The tag includes calibrated GPTQ, AWQ and native AutoRound, with per-module INT4/INT8 policies. [FlagOS-Compressor#6](https://github.com/flagos-ai/FlagOS-Compressor/pull/6) [FlagOS-Compressor#17](https://github.com/flagos-ai/FlagOS-Compressor/pull/17)
+
+**Open acceptance:** For each selected Qwen3.5/Qwen3.6 checkpoint and device, pair the export with its BF16 baseline. Record weight-file sizes, quality scores, selected kernel and serving results, including the NPU profile.
+
 ## Motivation
 
 Attention and MoE modules have different quantization sensitivity and runtime requirements. Calibration must cover the selected modules, preserve sensitive weights where required, and produce a format that the target inference kernels can execute.

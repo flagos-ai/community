@@ -14,6 +14,14 @@
 
 Extend [FlagTree](https://github.com/flagos-ai/FlagTree) TLE distributed primitives through [FlagCX](https://github.com/flagos-ai/FlagCX) to at least four domestic backends: Iluvatar, Hygon, Kunlunxin and DAMO ACADEMY. Deliver at least two communication-compute fused operators per backend from priority models such as GLM, targeting >20% performance improvement over equivalent PyTorch implementations. Support coordinated autotuning for eager and graph workflows.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagCX `v0.15.0`](https://github.com/flagos-ai/FlagCX/tree/v0.15.0)
+
+The Triton 3.6 tag contains Hygon TLE communication primitives and function-level distributed autotuning. The FlagCX tag includes the Hygon device bitcode build. [FlagTree#1441](https://github.com/flagos-ai/FlagTree/pull/1441) [FlagTree#1446](https://github.com/flagos-ai/FlagTree/pull/1446) [FlagCX#667](https://github.com/flagos-ai/FlagCX/pull/667)
+
+**Open acceptance:** Verify multi-rank correctness and two fused operators per target on Iluvatar, Hygon, Kunlunxin and DAMO ACADEMY. Report the PyTorch comparison against the >20% goal and verify eager tuning, cache reuse and graph replay across ranks.
+
 ## Goals
 
 | Goal | Deliverable |

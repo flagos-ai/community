@@ -14,6 +14,14 @@
 
 Extend [Torch-FL](https://github.com/flagos-ai/Torch-FL) with full coverage of the agreed Hugging Face Transformers architecture inventory on seven domestic platforms, FlagGems C++ dispatch with Hygon as the priority, low-bit dtype software emulation, and an FSDP2 optimization experiment. Each feature has its own platform scope and acceptance criteria.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
+
+The tag includes software FP8 scaled GEMM for Hygon and MetaX, plus MetaX multi-rank DTensor, tensor-parallel and FSDP2 regression tests. [Torch-FL#945](https://github.com/flagos-ai/Torch-FL/pull/945) [Torch-FL#1184](https://github.com/flagos-ai/Torch-FL/pull/1184)
+
+**Open acceptance:** Complete the seven-platform HF architecture matrix, native C++ dispatch and FP8/FP4 checks. For Qwen3-30B, compare FSDP2 on/off on MetaX and Hygon, including gradients, checkpoint resume, speed and memory.
+
 ## Motivation
 
 Broader Transformers coverage requires consistent execution across architectures and platforms. C++ dispatch can reduce operator dispatch overhead; software low precision needs explicit numerical and storage contracts; FSDP2 changes need training, checkpoint and performance validation.

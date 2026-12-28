@@ -14,6 +14,14 @@
 
 Complete [FlagTree](https://github.com/flagos-ai/FlagTree) TLE Raw integration on at least five domestic backends: Enflame GCU400, Iluvatar BI150, Huawei Ascend 910B, Hygon BW1000 and Kunlunxin P800. Enable Triton/TLE kernels to call vendor device code and exchange data with it. Use these calls to supplement TLE in operator workloads, prioritizing Hygon.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+The Triton 3.5 tag contains Ascend Raw calls and the common Raw infrastructure. The Triton 3.6 tag includes the Kunlunxin Raw frontend. [FlagTree#1238](https://github.com/flagos-ai/FlagTree/pull/1238) [FlagTree#1321](https://github.com/flagos-ai/FlagTree/pull/1321) [FlagTree#1155](https://github.com/flagos-ai/FlagTree/pull/1155)
+
+**Open acceptance:** Link installable artifacts and device-code call results for Enflame GCU400, Iluvatar BI150, Ascend 910B, Hygon BW1000 and Kunlunxin P800. Record correctness and reference latency for the selected operator workloads.
+
 ## Goals
 
 | Goal | Deliverable |

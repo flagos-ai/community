@@ -16,6 +16,14 @@
 
 Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL) to upstream TransformerEngine plus a separately versioned FL plugin. Move common functionality upstream, retain FL dispatch and backend implementations in the plugin, and validate the package pair with Megatron-LM-FL and FlagScale.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [TransformerEngine-FL `v0.4.0`](https://github.com/flagos-ai/TransformerEngine-FL/tree/v0.4.0)
+
+The manifest ships the TE-FL fork, including plugin portability tests and Enflame provider resolution. It does not pin a separate upstream TE and FL plugin package pair. [TransformerEngine-FL#160](https://github.com/flagos-ai/TransformerEngine-FL/pull/160) [TransformerEngine-FL#165](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
+
+**Open acceptance:** Identify both packages and versions, verify backend selection on the migration matrix, and run Megatron-LM-FL and FlagScale training, checkpoint resume and rollback with the selected pair.
+
 ## Motivation
 
 Separating shared TE functionality from FL-specific implementations reduces fork maintenance and upstream synchronization costs. A usable migration also requires compatible native extensions, explicit configuration changes and training/checkpoint regression coverage; a plugin import alone does not establish these contracts.
@@ -128,8 +136,6 @@ python tools/gen_vendor_ops.py --check
 G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are usable, and unresolved scope is handled explicitly through the FEP process. Record commands, failures and acceptance results in [#195](https://github.com/flagos-ai/community/issues/195).
 
 ## Related PRs
-
-The release branch contains the existing TE-FL fork. No RC implementation PR was verified for the separately packaged upstream plugin.
 
 ### TransformerEngine-FL
 

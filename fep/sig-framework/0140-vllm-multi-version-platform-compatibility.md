@@ -16,6 +16,14 @@
 
 Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upstream versions: complete the remaining 0.24 adaptations and deliver 0.32 as the main release version on all supported chips, adding AMD to the vendor roster. The 0.28 version is skipped. Provide matching deployment instructions, dependency versions and model configurations. Include the [operator profiling tool](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/tools/operator_profile/README.md) to identify operators and input shapes exercised during model execution and guide operator adaptation and optimization.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0) · [FlagGems-vllm `v0.3.0`](https://github.com/flagos-ai/FlagGems-vllm/tree/v0.3.0)
+
+The v0.3.1 plugin targets vLLM 0.24.0 and includes operator profiling. The v0.5.0 plugin targets vLLM 0.32.0 and includes native NVIDIA integration and AMD W7900D graph support. [vllm-plugin-FL#593](https://github.com/flagos-ai/vllm-plugin-FL/pull/593) [vllm-plugin-FL#615](https://github.com/flagos-ai/vllm-plugin-FL/pull/615) [vllm-plugin-FL#659](https://github.com/flagos-ai/vllm-plugin-FL/pull/659)
+
+**Open acceptance:** Record the remaining 0.24 vendor results and the 12-vendor 0.32 matrix against image digests. Attach serving accuracy, concurrency and stability results, plus a profile with kernel names, shapes, dtypes, call counts and durations.
+
 ## Motivation
 
 [FEP-0089](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0089-vllm-plugin-fl-flagos-2.2-features.md) covers vLLM 0.20.2 and the initial 0.24 Empty-mode scope. FlagOS 2.3 completes the remaining platform work and follows newer upstream releases to support Day-0 model adaptation.

@@ -14,6 +14,14 @@
 
 Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Torch-FL), covering the device runtime, selected operator and model workloads, and an installable wheel with a documented capability matrix. BI-V150 with CoreX 4.5.0 is the existing integration baseline.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
+
+The tag includes the BI-V150 backend and the non-inner-axis reduction fix. Three four-row regression cases passed on the PR build. The original vision model was unavailable for that rerun. [Torch-FL#514](https://github.com/flagos-ai/Torch-FL/pull/514) [Torch-FL#644](https://github.com/flagos-ai/Torch-FL/pull/644)
+
+**Open acceptance:** Record the installed BI-V150 wheel, CoreX and driver versions, selected device routes and fallbacks. Attach reference comparisons for the chosen inference and training cases, including gradients and optimizer updates.
+
 ## Motivation
 
 Torch-FL already has an Iluvatar build target, independent CoreX runtime, FlagGems and native vendor routes, and a hardware CI lane. Release support requires qualifying these components together against the delivered wheel and selected workloads.
