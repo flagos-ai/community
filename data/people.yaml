@@ -826,6 +826,11 @@ people:
     emails: ["zhangyu.li@compiler-dev.com"]
     affiliations: [{ org: kmcompiler }]
 
+  - id: "liuhycs"
+    name: 刘宏宇
+    emails: ["liuhycs@gmail.com"]
+    affiliations: [{ org: baai }]
+
   - id: "llaboon"
     name: binliu
     emails: ["87918526+llaboon@users.noreply.github.com"]
