@@ -1022,6 +1022,11 @@ people:
     emails: ["zedith0903@gmail.com"]
     affiliations: [{ org: baai }]
 
+  - id: "rikyaa"
+    name: 谢湲
+    emails: ["125478793+rikyaa@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
   - id: "robertluobo"
     name: RobertLuobo
     emails: ["39897093+robertluobo@users.noreply.github.com"]
