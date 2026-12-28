@@ -75,10 +75,6 @@ orgs:
     name_cn: 英伟达
     domains: [nvidia.com]
 
-  - id: openai
-    name: OpenAI
-    name_cn: OpenAI
-
   - id: perfxlab
     name: PerfXLab
     name_cn: 澎峰科技
@@ -234,11 +230,6 @@ people:
     name: 谢鸿斌
     emails: ["xiehongbin@perfxlab.com"]
     affiliations: [{ org: perfxlab }]
-
-  - id: "bmcfee"
-    name: Brian McFee
-    emails: []
-    affiliations: [{ org: baai }]
 
   - id: "Bowen12992"
     name: 张博
@@ -645,11 +636,6 @@ people:
     emails: ["hellojack163@gmail.com"]
     affiliations: [{ org: kmcompiler }]
 
-  - id: "jaredcasper"
-    name: Jared Casper
-    emails: []
-    affiliations: [{ org: nvidia }]
-
   - id: "jdai0"
     name: 戴嘉珩
     emails: ["jd4136@columbia.edu"]
@@ -710,16 +696,6 @@ people:
     emails: ["184679216@qq.com"]
     affiliations: [{ org: huawei }]
 
-  - id: "joker-eph"
-    name: Mehdi Amini
-    emails: ["mamini@nvidia.com"]
-    affiliations: [{ org: nvidia }]
-
-  - id: "Jokeren"
-    name: Keren Zhou
-    emails: []
-    affiliations: [{ org: baai }]
-
   - id: "JosephNew"
     name: 牛金健
     emails: ["bcoc2121@gmail.com"]
@@ -754,11 +730,6 @@ people:
     name: kkkwb
     emails: ["125181785+kkkwb@users.noreply.github.com"]
     affiliations: [{ org: baai }]
-
-  - id: "ko3n1g"
-    name: oliver könig
-    emails: []
-    affiliations: [{ org: nvidia }]
 
   - id: "kunlunl"
     name: kunlunl
@@ -920,16 +891,6 @@ people:
     emails: ["359521840@qq.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: "MaskRay"
-    name: Fangrui Song
-    emails: ["i@maskray.me"]
-    affiliations: [{ org: baai }]
-
-  - id: "matthias-springer"
-    name: Matthias Springer
-    emails: ["me@matthiasspringer.de"]
-    affiliations: [{ org: nvidia }]
-
   - id: "MC952-arch"
     name: 常韬
     emails: ["mc952-arch@qq.com"]
@@ -944,11 +905,6 @@ people:
     name: 门春雷
     emails: ["menchunlei@163.com"]
     affiliations: [{ org: baai }]
-
-  - id: "merrymercy"
-    name: Lianmin Zheng
-    emails: ["lianminzheng@gmail.com"]
-    affiliations: [{ org: openai }]
 
   - id: "Mike7180"
     name: Mike7180
@@ -1009,11 +965,6 @@ people:
     name: Physics
     emails: ["3150105638@zju.edu.cn"]
     affiliations: [{ org: baai }]
-
-  - id: "ptillet"
-    name: Philippe Tillet
-    emails: ["phil@openai.com"]
-    affiliations: [{ org: openai }]
 
   - id: "purerli98"
     name: purerli98
@@ -1164,11 +1115,6 @@ people:
     name: Qiming Teng
     emails: ["tengqm@outlook.com"]
     affiliations: [{ org: baai }]
-
-  - id: "ThomasRaoux"
-    name: Thomas Raoux
-    emails: []
-    affiliations: [{ org: openai }]
 
   - id: "TianHe007"
     name: 钟腾宇
