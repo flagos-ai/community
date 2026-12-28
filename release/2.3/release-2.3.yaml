@@ -1,31 +1,8 @@
-# =============================================================================
-# FlagOS 2.3 — Official release source repository manifest (vcstool format)
-# =============================================================================
-# Purpose: fetch the source of all modules at the FlagOS 2.3 official release.
-# Usage:
-#   pip install vcstool
-#   mkdir flagos-2.3 && cd flagos-2.3
-#   vcs import src < release-2.3.yaml
-#
-# Release policy:
-#   - version names the official tag; module versions are independent of FlagOS.
-#   - release-branch records the fixed branch from the 2.3 RC plan; its HEAD
-#     may differ from the official tag commit.
-#   - target-commit is the peeled commit of a verified tag, not its tag object.
-#   - tag-status: existing = tag matched target-commit when reviewed.
-#   - All 29 official tags are verified, including the 12 L1 operator libraries.
-#   - This manifest does not certify test results or artifact availability.
-#
-# Naming:
-#   - Official tag: v{X}.{Y}.{Z}, including flagtree-cpu.
-#   - FlagTree GPU variants retain 0.8.0+triton3.x, without a v prefix.
-# =============================================================================
+# FlagOS 2.3 official release (vcstool)
 
 repositories:
 
-  # ===========================================================================
-  # L0 — Infrastructure layer (compilers + communication + tools)
-  # ===========================================================================
+  # L0 — Compilers, communication and tools
 
   flagtree-triton3.6:
     type: git
@@ -33,7 +10,6 @@ repositories:
     version: 0.8.0+triton3.6
     # release-branch: release/v0.8.0-triton3.6
     # target-commit: d88ff461b0a523320bdf961512a42946de676499
-    # tag-status: existing
 
   flagtree-triton3.5:
     type: git
@@ -41,7 +17,6 @@ repositories:
     version: 0.8.0+triton3.5
     # release-branch: release/v0.8.0-triton3.5
     # target-commit: dbed19e8b579cb32cdd4791132aa0e670b541521
-    # tag-status: existing
 
   flagtree-triton3.7:
     type: git
@@ -49,7 +24,6 @@ repositories:
     version: 0.8.0+triton3.7
     # release-branch: release/v0.8.0-triton3.7
     # target-commit: c0f59e2a2c0b95da7970c9fab82f72e684f642d3
-    # tag-status: existing
 
   flagtree-cpu:
     type: git
@@ -57,7 +31,6 @@ repositories:
     version: v0.2.0
     # release-branch: release/v0.2.0
     # target-commit: 10ccfd9962e46c8a7c98c11e346dbdd283818239
-    # tag-status: existing
 
   flagcx:
     type: git
@@ -65,7 +38,6 @@ repositories:
     version: v0.15.0
     # release-branch: release/v0.15.0
     # target-commit: fdb97c5a0d403550f41fc6be34f7e81bff8aabe9
-    # tag-status: existing
 
   flagmega:
     type: git
@@ -73,7 +45,6 @@ repositories:
     version: v0.1.0
     # release-branch: release/v0.1.0
     # target-commit: d6ebd46796d876379bfbd23bdfec5aca8c297ea5
-    # tag-status: existing
 
   flagprism:
     type: git
@@ -81,11 +52,8 @@ repositories:
     version: v0.1.0
     # release-branch: release/v0.1.0
     # target-commit: a70d28e2462116b4d1dd7db0d2ffc88abd5dab1b
-    # tag-status: existing
 
-  # ===========================================================================
-  # L1 — Compute library layer (core operators + domain operators)
-  # ===========================================================================
+  # L1 — Operator libraries
 
   flaggems:
     type: git
@@ -93,7 +61,6 @@ repositories:
     version: v5.5.0
     # release-branch: release/v5.5.0
     # target-commit: 67e195caeb8d01d0c2ddc29903b6eca6c038a7b4
-    # tag-status: existing
 
   flagfft:
     type: git
@@ -101,7 +68,6 @@ repositories:
     version: v0.3.0
     # release-branch: release/v0.3.0
     # target-commit: e20693bb630ed4ce50ed72c15fe28207c9430996
-    # tag-status: existing
 
   flagsparse:
     type: git
@@ -109,7 +75,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: 8f1c19eed4575accb19746aae638bececc53cc27
-    # tag-status: existing
 
   flagdnn:
     type: git
@@ -117,7 +82,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: a84bcc18a172fa01597d2fc171ce3af680f3074a
-    # tag-status: existing
 
   flagblas:
     type: git
@@ -125,7 +89,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: 829509377632bf67247b0775771d52e6325dccad
-    # tag-status: existing
 
   flagtensor:
     type: git
@@ -133,7 +96,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: 4a35fe9dcca42ad299da4512744c2b2a8710f3e6
-    # tag-status: existing
 
   flagattention:
     type: git
@@ -141,7 +103,6 @@ repositories:
     version: v0.5.0
     # release-branch: release/v0.5.0
     # target-commit: 712f01610d2f598937cb8ecdae6ca8d8c25fc262
-    # tag-status: existing
 
   flagcv:
     type: git
@@ -149,7 +110,6 @@ repositories:
     version: v0.2.0
     # release-branch: release/v0.2.0
     # target-commit: 03f4dd3f8ac38bfdf7d1aca19842b3bbc73a14d9
-    # tag-status: existing
 
   flagrand:
     type: git
@@ -157,7 +117,6 @@ repositories:
     version: v0.1.0
     # release-branch: release/v0.1.0
     # target-commit: 77422deb6d1feedf11f516ec3467a9ee1f190ede
-    # tag-status: existing
 
   flagaudio:
     type: git
@@ -165,7 +124,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: dd80dd9da87529371554da81ef2b8c323213fdc8
-    # tag-status: existing
 
   flaggems-vllm:
     type: git
@@ -173,7 +131,6 @@ repositories:
     version: v0.3.0
     # release-branch: release/v0.3.0
     # target-commit: bcea18150dfbdb762cf7fd7aa1deb399f6e3a3de
-    # tag-status: existing
 
   flaggems-sglang:
     type: git
@@ -181,11 +138,8 @@ repositories:
     version: v0.2.0
     # release-branch: release/v0.2.0
     # target-commit: 55c8d49b7284acac184342abc4d4feab9fd24608
-    # tag-status: existing
 
-  # ===========================================================================
-  # L2 — Framework adaptation layer (training/inference + quantization)
-  # ===========================================================================
+  # L2 — Framework adaptation and quantization
 
   torch-fl:
     type: git
@@ -193,7 +147,6 @@ repositories:
     version: v2.10.1
     # release-branch: release/v2.10.1
     # target-commit: 543f7178a6d2b539e5200bda9c5e0a58aa3fc841
-    # tag-status: existing
 
   vllm-plugin-fl:
     type: git
@@ -201,8 +154,7 @@ repositories:
     version: v0.3.1
     # release-branch: release/v0.3.1
     # target-commit: 7f0e595a1918f72e1692ce3c4c66e93786bf5c68
-    # tag-status: existing
-    # vLLM 0.24.0 compatibility line.
+    # vLLM 0.24.0
 
   vllm-plugin-fl-vllm0.32:
     type: git
@@ -210,8 +162,7 @@ repositories:
     version: v0.5.0
     # release-branch: release/v0.5.0
     # target-commit: e95a7fcd338e943de2f691f002bd772d9b04b25c
-    # tag-status: existing
-    # vLLM 0.32.0 compatibility line.
+    # vLLM 0.32.0
 
   sglang-plugin-fl:
     type: git
@@ -219,8 +170,7 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: fc9811e5f2e2a2b6b6ab56735a26253cc9d2c70b
-    # tag-status: existing
-    # SGLang 0.5.18 compatibility line.
+    # SGLang 0.5.18
 
   transformerengine-fl:
     type: git
@@ -228,7 +178,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: 5e41e1a2a26c9129a0d5b2093d80603f28c07d55
-    # tag-status: existing
 
   megatron-lm-fl:
     type: git
@@ -236,7 +185,6 @@ repositories:
     version: v0.4.0
     # release-branch: release/v0.4.0
     # target-commit: 6cbee62724bcd9b6b22c33e35bba0075f0fce9f3
-    # tag-status: existing
 
   flagos-compressor:
     type: git
@@ -244,7 +192,6 @@ repositories:
     version: v0.2.0
     # release-branch: release/v0.2.0
     # target-commit: 628a782563ba85c74f86abb257f18931774a2f69
-    # tag-status: existing
 
   lightx2v-plugin-fl:
     type: git
@@ -252,7 +199,6 @@ repositories:
     version: v0.1.0
     # release-branch: release/v0.1.0
     # target-commit: 2f21452d4a5ad090f6aa1b4d0b6a8b4f5cebc9bd
-    # tag-status: existing
 
   ggml-fl:
     type: git
@@ -260,11 +206,8 @@ repositories:
     version: v0.1.0
     # release-branch: release/v0.1.0
     # target-commit: 93045a26b7a7564917ee95d22ef26019d30b7296
-    # tag-status: existing
 
-  # ===========================================================================
-  # L3 — Application layer
-  # ===========================================================================
+  # L3 — Applications
 
   flagscale:
     type: git
@@ -272,4 +215,3 @@ repositories:
     version: v2.2.0
     # release-branch: release/v2.2.0
     # target-commit: 017d8acedd3cd010dff2ff51f6192454cb5bd126
-    # tag-status: existing
