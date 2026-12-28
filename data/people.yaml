@@ -871,6 +871,11 @@ people:
     emails: ["60033270+lukatao@users.noreply.github.com", "60033270+schopenhauer-loves-hegel@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
+  - id: "luojung"
+    name: 陆勇
+    emails: ["45228811+luojung@users.noreply.github.com"]
+    affiliations: [{ org: hygon }]
+
   - id: "luoyc123"
     name: luoyc123
     emails: ["53106103+luoyc123@users.noreply.github.com"]
@@ -1428,7 +1433,7 @@ people:
     emails: ["yanqingliu35@gmail.com"]
     affiliations: [{ org: baai }]
 
-  - id: "yaoxu"
+  - id: "YaooXu"
     name: 徐遥
     emails: ["yaoxu@baai.ac.cn", "44971199+yaooxu@users.noreply.github.com"]
     affiliations: [{ org: baai }]
