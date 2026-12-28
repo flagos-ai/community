@@ -291,11 +291,6 @@ people:
     emails: ["1179242018@qq.com"]
     affiliations: [{ org: siliconflow }]
 
-  - id: "Cheng Li"
-    name: Cheng Li
-    emails: ["shiptux@gmail.com"]
-    affiliations: [{ org: kubuds }]
-
   - id: "cheng874"
     name: 李程
     emails: ["licheng_0205@qq.com"]
@@ -345,6 +340,11 @@ people:
     name: 陈嘉伟
     emails: ["2451427796@qq.com"]
     affiliations: [{ org: qingcheng }]
+
+  - id: "ckxud"
+    name: 徐长坤
+    emails: ["ckxud@baai.ac.cn"]
+    affiliations: [{ org: baai }]
 
   - id: "clytou"
     name: 陈旅游
@@ -681,9 +681,9 @@ people:
     emails: ["2098368965@qq.com"]
     affiliations: [{ org: qingcheng }]
 
-  - id: "Jingze"
-    name: Jingze
-    emails: ["losercheems@gmail.com"]
+  - id: "JiaryCoder"
+    name: 张家瑞
+    emails: ["jiarycoder@gmail.com"]
     affiliations: [{ org: baai }]
 
   - id: "John"
@@ -831,6 +831,11 @@ people:
     emails: ["87918526+llaboon@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
+  - id: "LoserCheems"
+    name: 石竞泽
+    emails: ["losercheems@gmail.com"]
+    affiliations: [{ org: baai }]
+
   - id: "ltllt1"
     name: ltllt1
     emails: ["119106423+ltllt1@users.noreply.github.com"]
@@ -861,9 +866,20 @@ people:
     emails: ["61312335+lvxu2020@users.noreply.github.com"]
     affiliations: [{ org: kunlunxin }]
 
+  - id: "lvyufeng"
+    name: 吕昱峰
+    emails: ["lvyufeng@baai.ac.cn"]
+    affiliations: [{ org: baai }]
+
   - id: "lxd-cumt"
     name: lxd-cumt
     emails: ["30922914+lxd-cumt@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
+
+  - id: "Lxiparer"
+    name: 张玉龙
+    emails: ["lxiparer@gmail.com"]
     affiliations: [{ org: baai }]
 
   - id: "lyujheng"
@@ -1056,6 +1072,11 @@ people:
     emails: ["13820618441@163.com"]
     affiliations: [{ org: baai }]
 
+  - id: "shiptux"
+    name: 李程
+    emails: ["shiptux@gmail.com"]
+    affiliations: [{ org: kubuds }]
+
   - id: "shuailong616"
     name: shuailong616
     emails: ["80105174+shuailong616@users.noreply.github.com"]
@@ -1215,16 +1236,11 @@ people:
     name: wenqingqian
     emails: ["wenqingqian3@gmail.com", "wenqq3@outlook.com"]
     affiliations: [{ org: baai }]
-
-  - id: "Wentao Wu"
-    name: Wentao Wu
-    emails: ["wuwentao2000@126.com"]
-    affiliations: [{ org: baai }]
-
   - id: "whollo"
     name: whollo
     emails: ["128107323+whollo@users.noreply.github.com"]
     affiliations: [{ org: mthreads }]
+
 
   - id: "Winery Washer"
     name: 徐家豪
@@ -1244,6 +1260,12 @@ people:
   - id: "wuhulalala"
     name: 张舒涵
     emails: ["114969601+wuhulalala@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
+
+  - id: "wuwentao"
+    name: 吴文涛
+    emails: ["wuwentao2000@126.com"]
     affiliations: [{ org: baai }]
 
   - id: "wyc202008"
@@ -1352,7 +1374,7 @@ people:
     affiliations: [{ org: baai }]
 
   - id: "yangyang0906c"
-    name: yangyang0906c
+    name: 于杨
     emails: ["108457377+yangyang0906c@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
@@ -1412,7 +1434,7 @@ people:
     affiliations: [{ org: baai }]
 
   - id: "yukun-cui"
-    name: KK
+    name: 崔钰锟
     emails: ["102746679+yukun-cui@users.noreply.github.com"]
     affiliations: [{ org: baai }]
 
