@@ -8,7 +8,7 @@
 
 **SIG:** sig-framework
 
-**Target Version:** Next FlagOS release (original target: FlagOS 2.3)
+**Target Version:** FlagOS 2.4 (original target: FlagOS 2.3)
 
 ---
 
@@ -22,7 +22,7 @@ Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL
 
 GA ships the TE-FL fork with Enflame provider resolution. The separately versioned FL plugin and matching upstream TE release are absent from the manifest. [Provider integration](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
 
-**Next release** — Deliver a separately versioned FL plugin for a pinned upstream TE release and migrate the Megatron-LM-FL and FlagScale configurations. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+**FlagOS 2.4** — Deliver a separately versioned FL plugin for a pinned upstream TE release and migrate the Megatron-LM-FL and FlagScale configurations. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
 
 ## Motivation
 
