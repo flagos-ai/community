@@ -18,7 +18,9 @@ Complete [FlagTree](https://github.com/flagos-ai/FlagTree) TLE Raw integration o
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-The tags include Raw paths for all five targets. The XPU overlay imports `runtime`, `merge` and `source_store`; their implementations are absent from the tagged overlay. The source of those modules in the P800 wheel remains unverified. The Hygon workflow also disables one matrix-multiplication case for intermittent numerical mismatches. [XPU imports](https://github.com/flagos-ai/FlagTree/blob/d88ff461b0a523320bdf961512a42946de676499/third_party/xpu/python/triton/experimental/tle/raw/__init__.py) · [Hygon exclusion](https://github.com/flagos-ai/FlagTree/pull/1685)
+The tags include Raw paths for all five targets. The XPU overlay imports `runtime`, `merge` and `source_store`; their implementations are absent from the tagged overlay. The Hygon workflow also disables one matrix-multiplication case for intermittent numerical mismatches. [XPU imports](https://github.com/flagos-ai/FlagTree/blob/d88ff461b0a523320bdf961512a42946de676499/third_party/xpu/python/triton/experimental/tle/raw/__init__.py) · [Hygon exclusion](https://github.com/flagos-ai/FlagTree/pull/1685)
+
+**Next release follow-up** — Identify which package supplies the three Raw modules on P800 and verify an installed-wheel device-code call. Resolve the Hygon matrix-multiplication mismatch and restore the excluded case. [Tracking #185](https://github.com/flagos-ai/community/issues/185)
 
 ## Goals
 

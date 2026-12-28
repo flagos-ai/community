@@ -20,7 +20,9 @@ Repositories: [FlagTree](https://github.com/flagos-ai/FlagTree) (compiler/build 
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagPrism `v0.1.0`](https://github.com/flagos-ai/FlagPrism/tree/v0.1.0) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-FlagPrism v0.1.0 and FlagTree include Enflame, MetaX and Hygon integration. Equivalent debugger and profiler paths for Kunlunxin and T-Head remain unverified. [Compiler integration](https://github.com/flagos-ai/FlagTree/pull/1661)
+FlagPrism v0.1.0 and FlagTree include Enflame, MetaX and Hygon integration. [Compiler integration](https://github.com/flagos-ai/FlagTree/pull/1661)
+
+**Next release follow-up** — Verify debugger and profiler support on Kunlunxin and T-Head. For each backend, link the debugger’s source-correlated numerical results and the profiler’s device timings. [Tracking #190](https://github.com/flagos-ai/community/issues/190)
 
 ## Motivation
 

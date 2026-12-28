@@ -20,7 +20,9 @@ Provide an offline archive from [build-infra](https://github.com/flagos-ai/build
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0)
 
-The offline installer and launcher are in build-infra. Its [vLLM 0.24 bundle recipe](https://github.com/flagos-ai/build-infra/blob/2da00067df391a0207b752fa0f28d335d781c3d1/packaging/vllm/app-versions.yaml) pins plugin 0.3.0. GA ships v0.3.1; the matching CUDA 12.8 offline archive remains unidentified.
+The offline installer and launcher are in build-infra. Its [vLLM 0.24 bundle recipe](https://github.com/flagos-ai/build-infra/blob/2da00067df391a0207b752fa0f28d335d781c3d1/packaging/vllm/app-versions.yaml) pins plugin 0.3.0. The GA manifest pins v0.3.1.
+
+**Next release follow-up** — Reconcile the CUDA 12.8 archive with the 2.3 manifest. For the next bundle, verify the plugin pin and wheel hashes against its release manifest and serve a local model from a clean offline installation. [Tracking #197](https://github.com/flagos-ai/community/issues/197)
 
 ## Motivation
 

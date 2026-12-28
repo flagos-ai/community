@@ -22,7 +22,9 @@ Repository: https://github.com/flagos-ai/FlagTree
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-Both APIs and their compiler regressions are in Triton 3.6. On HCU, layout propagation across shared-memory operations and loops still requires the backend fix. [HCU layout fix #2075](https://github.com/flagos-ai/FlagTree/pull/2075)
+Both APIs and their compiler regressions are in Triton 3.6.
+
+**Next release follow-up** — Verify HCU layout propagation across shared-memory accesses and loops with the [HCU backend fix](https://github.com/flagos-ai/FlagTree/pull/2075). Record the SM90 alias and layout regression results against the tagged build. [Tracking #79](https://github.com/flagos-ai/community/issues/79)
 
 ## Motivation
 

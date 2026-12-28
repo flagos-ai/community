@@ -20,7 +20,9 @@ Qualify GPTQ, AWQ and native AutoRound in [FlagOS-Compressor](https://github.com
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagOS-Compressor `v0.2.0`](https://github.com/flagos-ai/FlagOS-Compressor/tree/v0.2.0)
 
-The tag implements GPTQ, AWQ, AutoRound and mixed INT4/INT8 policies. Artifact validation checks the export structure. NPU kernel execution and the matched Qwen size and quality comparisons remain unverified. [Validation scope](https://github.com/flagos-ai/FlagOS-Compressor/blob/628a782563ba85c74f86abb257f18931774a2f69/docs/source/explanation/validation-boundaries.md)
+The tag implements GPTQ, AWQ, AutoRound and mixed INT4/INT8 policies. Artifact validation checks the export structure. [Validation scope](https://github.com/flagos-ai/FlagOS-Compressor/blob/628a782563ba85c74f86abb257f18931774a2f69/docs/source/explanation/validation-boundaries.md)
+
+**Next release follow-up** — Verify which kernel executes on the NPU. For the selected Qwen checkpoints, compare INT8 and INT4 weight sizes and quality scores with the corresponding BF16 baselines. [Tracking #198](https://github.com/flagos-ai/community/issues/198)
 
 ## Motivation
 

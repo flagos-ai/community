@@ -22,6 +22,8 @@ Provide Triton and CUDA Flash Sparse Attention (FSA) backends for [TransformerEn
 
 No tagged implementation of both FSA kernels and their TE dispatch selector was identified. The Megatron context-parallel prototype closed without merge. [Megatron-LM-FL#88](https://github.com/flagos-ai/Megatron-LM-FL/pull/88)
 
+**Next release follow-up** — Identify or implement the Triton and CUDA FSA kernels and their TE dispatch selector. Compare outputs and gradients with the independent reference and measure kernel latency and training throughput. [Tracking #202](https://github.com/flagos-ai/community/issues/202)
+
 ## Motivation
 
 Sparse attention needs a defined numerical contract and capability checks before training can safely select an optimized kernel. Kernel speed alone does not establish correct gradients or an end-to-end training benefit.

@@ -20,7 +20,9 @@ Upgrade [SGLang-Plugin-FL](https://github.com/flagos-ai/sglang-plugin-FL) to SGL
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [sglang-plugin-FL `v0.4.0`](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0) · [FlagGems-sglang `v0.2.0`](https://github.com/flagos-ai/FlagGems-sglang/tree/v0.2.0)
 
-The SGLang 0.5.18 plugin contains the ten vendor backends. The selected W8A8 model, NVIDIA throughput gain and second-device result remain unconfirmed. [Platform implementations](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0/sglang_fl/dispatch/backends/vendor) Release testing is complete. [Test closeout #239](https://github.com/flagos-ai/community/issues/239)
+The SGLang 0.5.18 plugin contains the ten vendor backends. [Platform implementations](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0/sglang_fl/dispatch/backends/vendor) Release testing is complete. [Test closeout #239](https://github.com/flagos-ai/community/issues/239)
+
+**Next release follow-up** — Confirm the W8A8 model and report its NVIDIA throughput against the 10% improvement objective, with results on a second accelerator. [Tracking #152](https://github.com/flagos-ai/community/issues/152)
 
 ## Goals
 

@@ -18,7 +18,9 @@ For FlagOS 2.3, extend [FlagTree](https://github.com/flagos-ai/FlagTree) to new 
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagTree `0.8.0+triton3.7`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.7)
 
-EVAS is in the Triton 3.6 tag. The Intellifusion integration targets Triton 3.8, outside the three tagged compiler lines. S600 and BI300 coverage also remain unconfirmed. [EVAS implementation](https://github.com/flagos-ai/FlagTree/pull/1671)
+EVAS is in the Triton 3.6 tag. The Intellifusion integration targets Triton 3.8, outside the three tagged compiler lines. [EVAS implementation](https://github.com/flagos-ai/FlagTree/pull/1671)
+
+**Next release follow-up** — Identify the compiler release for Intellifusion. Verify package installation and operator execution on D-Robotics S600 and Iluvatar BI300. [Tracking #189](https://github.com/flagos-ai/community/issues/189)
 
 ## Motivation
 

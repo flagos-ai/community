@@ -18,7 +18,9 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) compiler optimizations 
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagGems `v5.5.0`](https://github.com/flagos-ai/FlagGems/tree/v5.5.0)
 
-The release includes FlagTune models and layout and scheduling passes. The twenty-pair target remains unverified: each distinct operator/device pair needs a matched correctness and latency result. [FlagTune model packages](https://github.com/flagos-ai/FlagTree/pull/1478)
+The release includes FlagTune models and layout and scheduling passes. [FlagTune model packages](https://github.com/flagos-ai/FlagTree/pull/1478)
+
+**Next release follow-up** — List the twenty distinct operator/device pairs with a matched correctness result and latency comparison for each. For autotuning, record search cost separately from steady-state latency. [Tracking #187](https://github.com/flagos-ai/community/issues/187)
 
 ## Motivation
 

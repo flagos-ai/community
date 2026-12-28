@@ -20,7 +20,9 @@ Release [lightx2v-plugin-FL](https://github.com/flagos-ai/lightx2v-plugin-FL) fo
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [lightx2v-plugin-FL `v0.1.0`](https://github.com/flagos-ai/lightx2v-plugin-FL/tree/v0.1.0)
 
-The plugin ships Wan T2V configurations and attention, normalization and RoPE dispatch. The MiniMax-H3 PPU recipe landed after v0.1.0. Tagged Qwen-Image-2.1 and MiniMax-H3 recipes remain unverified. [MiniMax-H3 recipe #9](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/9)
+The plugin ships Wan T2V configurations and attention, normalization and RoPE dispatch. The MiniMax-H3 PPU recipe landed after v0.1.0. [MiniMax-H3 recipe #9](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/9)
+
+**Next release follow-up** — Identify release recipes for Qwen-Image-2.1 and MiniMax-H3. Compare generation time and output quality on the selected devices with native torch+diffusers. [Tracking #199](https://github.com/flagos-ai/community/issues/199)
 
 ## Motivation
 

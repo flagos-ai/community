@@ -20,7 +20,9 @@ Support ViT colocated training in [Megatron-LM-FL](https://github.com/flagos-ai/
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Megatron-LM-FL `v0.4.0`](https://github.com/flagos-ai/Megatron-LM-FL/tree/v0.4.0) · [FlagScale `v2.2.0`](https://github.com/flagos-ai/FlagScale/tree/v2.2.0)
 
-The Megatron tag includes DSA and CSA attention. The FlagScale scheduler for independent vision and language placement is still an open PR. [FlagScale#1292](https://github.com/flagos-ai/FlagScale/pull/1292)
+The Megatron tag includes DSA and CSA attention.
+
+**Next release follow-up** — Integrate the [FlagScale scheduler](https://github.com/flagos-ai/FlagScale/pull/1292) for independent vision and language placement. Verify gradient exchange and checkpoint resume against the baseline and compare throughput and peak memory. [Tracking #201](https://github.com/flagos-ai/community/issues/201)
 
 ## Motivation
 

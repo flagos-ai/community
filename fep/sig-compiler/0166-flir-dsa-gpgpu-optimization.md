@@ -18,7 +18,9 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://gith
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
 
-Ascend TensorView lowering and lane vectorization are tagged, as is MetaX CommonIR registration. The complete MetaX layout cost model, Warp lowering and the 30% operator comparisons remain unverified. [Ascend lowering](https://github.com/flagos-ai/FlagTree/pull/1426) · [MetaX registration](https://github.com/flagos-ai/FlagTree/pull/1873)
+Ascend TensorView lowering and lane vectorization are tagged, as is MetaX CommonIR registration. [Ascend lowering](https://github.com/flagos-ai/FlagTree/pull/1426) · [MetaX registration](https://github.com/flagos-ai/FlagTree/pull/1873)
+
+**Next release follow-up** — Verify the MetaX layout cost model and Tile Op → Warp Op → TTGIR lowering. For Ascend and MetaX, record correctness and matched timings for the selected operators against the 30% improvement target. [Tracking #186](https://github.com/flagos-ai/community/issues/186)
 
 ## Motivation
 
