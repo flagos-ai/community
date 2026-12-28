@@ -48,12 +48,12 @@ orgs:
 
   - id: kmcompiler
     name: KMCompiler
-    name_cn: KMCompiler
+    name_cn: 卡姆派乐
     domains: [compiler-dev.com]
 
   - id: kubuds
     name: Kubuds
-    name_cn: Kubuds
+    name_cn: 苦芽科技
 
   - id: kunlunxin
     name: Kunlunxin
