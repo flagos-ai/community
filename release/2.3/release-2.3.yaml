@@ -218,7 +218,7 @@ repositories:
     url: https://github.com/flagos-ai/sglang-plugin-FL.git
     version: v0.4.0
     # release-branch: release/v0.4.0
-    # target-commit: 5ef53cb5c8f5cd6c341b18ac1a1b7144e301adb9
+    # target-commit: fc9811e5f2e2a2b6b6ab56735a26253cc9d2c70b
     # tag-status: existing
     # SGLang 0.5.18 compatibility line.
 
@@ -243,7 +243,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagOS-Compressor.git
     version: v0.2.0
     # release-branch: release/v0.2.0
-    # target-commit: 56c12eb5ced93a076ff9838f285398b1dc8fb14c
+    # target-commit: 628a782563ba85c74f86abb257f18931774a2f69
     # tag-status: existing
 
   lightx2v-plugin-fl:
