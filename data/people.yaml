@@ -141,6 +141,11 @@ people:
     emails: ["xuzhch27@mail2.sysu.edu.cn"]
     affiliations: [{ org: qingcheng }]
 
+  - id: "Ada-417"
+    name: 李达
+    emails: ["185173443+Ada-417@users.noreply.github.com"]
+    affiliations: [{ org: baai }]
+
   - id: "AdvancedCompiler"
     name: AdvancedCompiler
     emails: ["pikachu_jun@outlook.com"]
