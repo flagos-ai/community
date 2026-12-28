@@ -22,7 +22,7 @@ Add EVAS Intelligence (`EPOCH100` dual-die LPU) backend support to [FlagGems](ht
 
 G1–G4 are implemented. FlagGems exports 295 default operators, three conditional copy overrides and 17 compatibility operators. FlagGems-vLLM exports 79 operators. Each backend has 73 tuning entries. For G5, the EPOCH100 reports cover [23 compatibility cases](https://github.com/flagos-ai/FlagGems/pull/10830#issuecomment-7574357806) and [36 inference cases](https://github.com/flagos-ai/FlagGems-vllm/pull/1593#issuecomment-7574446937).
 
-**Next release follow-up** — For G5, link the EPOCH100 wheel hashes and CPU-reference results. Verify graph replay with changed inputs and read-only weight replica reuse on the second call. [Tracking #219](https://github.com/flagos-ai/community/issues/219)
+**Known issues** — G5 lacks matched EPOCH100 wheel hashes and complete CPU-reference results, including graph replay with changed inputs and reuse of read-only weight replicas on the second call. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 

@@ -20,7 +20,7 @@ Extend [FlagCX](https://github.com/flagos-ai/FlagCX) for FlagOS 2.3 with multi-b
 
 FlagCX ships Device IR and fused collective benchmarks. [AllGather+GEMM benchmark](https://github.com/flagos-ai/FlagCX/blob/fdb97c5a0d403550f41fc6be34f7e81bff8aabe9/test/perf/host_api/test_allgather_gemm.cpp)
 
-**Next release follow-up** — Compare GLM5.2 prefill/decode on T-Head and Hygon with Mooncake TransferEngine against the ≥3% end-to-end improvement target. Record the Qwen3.6 prefill/decode result on each of the five target platforms. [Tracking #181](https://github.com/flagos-ai/community/issues/181)
+**Known issues** — The GLM5.2 prefill/decode comparison with Mooncake TransferEngine on T-Head and Hygon (≥3% target) and the five-platform Qwen3.6 deployment results are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 

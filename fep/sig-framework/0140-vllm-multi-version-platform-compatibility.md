@@ -14,13 +14,15 @@
 
 ## Summary
 
-Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upstream versions: complete the remaining 0.24 adaptations and deliver 0.32 as the main release version on all supported chips, adding AMD to the vendor roster. The 0.28 version is skipped. Provide matching deployment instructions, dependency versions and model configurations. Include the [operator profiling tool](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/tools/operator_profile/README.md) to identify operators and input shapes exercised during model execution and guide operator adaptation and optimization.
+Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upstream versions: complete the remaining 0.24 adaptations and deliver 0.32 as the main release version on all supported chips, adding AMD to the vendor roster. The 0.28 version is skipped. Provide matching deployment instructions, dependency versions and model configurations. Include the [operator profiling tool](https://github.com/flagos-ai/vllm-plugin-FL/blob/v0.5.0/tools/operator_profile/README.md) to identify operators and input shapes exercised during model execution and guide operator adaptation and optimization.
 
 ## FlagOS 2.3 release
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0) · [FlagGems-vllm `v0.3.0`](https://github.com/flagos-ai/FlagGems-vllm/tree/v0.3.0)
 
-Plugin v0.3.1 includes the five additional vLLM 0.24 backends. Plugin v0.5.0 includes all twelve vLLM 0.32 backends. Both tags ship operator profiling. The exporter records kernel call counts and durations and maps available shape and dtype metadata. [Profiling results](https://github.com/flagos-ai/vllm-plugin-FL/pull/593) Release testing is complete. [Test closeout #239](https://github.com/flagos-ai/community/issues/239)
+Plugin v0.3.1 includes the five additional vLLM 0.24 backends. Plugin v0.5.0 includes all twelve vLLM 0.32 backends. Both tags ship operator profiling. The exporter records kernel call counts and durations and maps available shape and dtype metadata. [Profiling results](https://github.com/flagos-ai/vllm-plugin-FL/pull/593)
+
+**Known issues** — Final per-case results for the eight Ascend and Tsingmicro accuracy and performance checks in the December 28 snapshot are missing. Test execution was closed in [#239](https://github.com/flagos-ai/community/issues/239). [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 
@@ -169,7 +171,7 @@ python -m pytest -q \
 
 **2. Model profiling**
 
-Use Qwen3.6-35B-A3B on the [documented NVIDIA/CUDA setup](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/tools/operator_profile/README.md#start-a-server). Record the device, runtime versions and model revision. Start the plugin graph scenario:
+Use Qwen3.6-35B-A3B on the [documented NVIDIA/CUDA setup](https://github.com/flagos-ai/vllm-plugin-FL/blob/v0.5.0/tools/operator_profile/README.md#start-a-server). Record the device, runtime versions and model revision. Start the plugin graph scenario:
 
 ```bash
 RUN_DIR=/workspace/op_profile/qwen3.6_35b_a3b_plugin_graph_4096_256

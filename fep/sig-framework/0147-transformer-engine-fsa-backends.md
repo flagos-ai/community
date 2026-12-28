@@ -1,6 +1,6 @@
 # FEP-0147: Triton and CUDA FSA Backends for TransformerEngine
 
-**Status:** `Provisional`
+**Status:** `Deferred`
 
 **Created:** 2026-10-14
 
@@ -22,7 +22,7 @@ Provide Triton and CUDA Flash Sparse Attention (FSA) backends for [TransformerEn
 
 No tagged implementation of both FSA kernels and their TE dispatch selector was identified. The Megatron context-parallel prototype closed without merge. [Megatron-LM-FL#88](https://github.com/flagos-ai/Megatron-LM-FL/pull/88)
 
-**Next release follow-up** — Identify or implement the Triton and CUDA FSA kernels and their TE dispatch selector. Compare outputs and gradients with the independent reference and measure kernel latency and training throughput. [Tracking #202](https://github.com/flagos-ai/community/issues/202)
+**Next release** — Deliver the Triton and CUDA FSA kernels and TE selector. Validate forward and backward results and measure training throughput. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
 
 ## Motivation
 

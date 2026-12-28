@@ -18,9 +18,11 @@ For FlagOS 2.3, extend [FlagTree](https://github.com/flagos-ai/FlagTree) to new 
 
 [GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagTree `0.8.0+triton3.7`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.7)
 
-EVAS is in the Triton 3.6 tag. The Intellifusion integration targets Triton 3.8, outside the three tagged compiler lines. [EVAS implementation](https://github.com/flagos-ai/FlagTree/pull/1671)
+EVAS is in the Triton 3.6 tag. [EVAS implementation](https://github.com/flagos-ai/FlagTree/pull/1671)
 
-**Next release follow-up** — Identify the compiler release for Intellifusion. Verify package installation and operator execution on D-Robotics S600 and Iluvatar BI300. [Tracking #189](https://github.com/flagos-ai/community/issues/189)
+**Known issues** — Package and device execution on D-Robotics S600 and Iluvatar BI300 remain unverified. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Integrate Intellifusion on its target Triton 3.8 line. The 2.3 manifest ships Triton 3.5, 3.6 and 3.7 lines. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
 
 ## Motivation
 
@@ -104,7 +106,7 @@ Maintain the item-level migration checklist and documented exceptions for the te
 
 G4.1 adds the required Triton 3.7 interfaces to applicable existing FlagTree lines, including 3.6. It does not require every backend to move to a new 3.7 branch. G1.1 uses `triton_v3.8.x`; G2.1 uses the NVIDIA backend on `main` / Triton 3.6. Other platform configurations must name the compiler line and matching SDK/driver before acceptance.
 
-Use [vLLM FEP-0140](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0140-vllm-multi-version-platform-compatibility.md) and [SGLang FEP-0141](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0141-sglang-multi-platform-upgrade-and-model-support.md) for framework configurations. For vLLM 0.32, start from vLLM-Plugin-FL's [`0.5.0-dev` platform guides](https://github.com/flagos-ai/vllm-plugin-FL/blob/f87abe955bf279bcb406d564b8474fc23cb2a252/README.md#supported-chips); reconcile the guide, image recipe and dependency pins before selecting the acceptance environment. Record the image digest and actual compiler revision/path, including any source overlay. A vendor guide for an earlier chip does not establish support for its G2 device. Framework installation must preserve the candidate as the active `triton` provider.
+Use [vLLM FEP-0140](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0140-vllm-multi-version-platform-compatibility.md) and [SGLang FEP-0141](https://github.com/flagos-ai/community/blob/main/fep/sig-framework/0141-sglang-multi-platform-upgrade-and-model-support.md) for framework configurations. For vLLM 0.32, start from vLLM-Plugin-FL's [`v0.5.0` platform guides](https://github.com/flagos-ai/vllm-plugin-FL/blob/v0.5.0/README.md#supported-chips); reconcile the guide, image recipe and dependency pins before selecting the acceptance environment. Record the image digest and actual compiler revision/path, including any source overlay. A vendor guide for an earlier chip does not establish support for its G2 device. Framework installation must preserve the candidate as the active `triton` provider.
 
 ### Upgrade and rollback
 
@@ -115,7 +117,7 @@ Upgrade through the documented wheel or application-image path and rerun the app
 - S600's integration and BI300's device adaptation remain unconfirmed. EVAS execution requires a separately supplied compatible SDK and hardware, even though its source build does not require the SDK. Confirm operator scope and dependencies for each delivered platform.
 - CModel execution, merged CI configuration and API imports provide partial evidence. Require physical-device results, actual test execution and framework/API invocation evidence for the corresponding support claims.
 
-Final release packages, supported operator/API lists, dependency combinations and workload-specific acceptance limits remain TBD.
+The GA manifest pins the compiler sources. Package identities, operator/API coverage and workload-specific limits remain open for the unverified devices.
 
 ## Packaging
 
@@ -287,7 +289,7 @@ Use [FlagGems' dtype-specific tolerances](https://github.com/flagos-ai/FlagGems/
 
 **Procedure:**
 
-1. Use FEP-0140's vLLM 0.32 deployment with real Qwen3.6-27B and Qwen3.6-35B-A3B weights on its supported configurations. From the matching `0.5.0-dev` plugin checkout, run the existing [adaptation gate cases](https://github.com/flagos-ai/vllm-plugin-FL/tree/f87abe955bf279bcb406d564b8474fc23cb2a252/tools/adaptation-gate-cases). Set TP and `MAX_MODEL_LEN` according to the supplied device configuration; the command below illustrates TP=2:
+1. Use FEP-0140's vLLM 0.32 deployment with real Qwen3.6-27B and Qwen3.6-35B-A3B weights on its supported configurations. From the matching `v0.5.0` plugin checkout, run the existing [adaptation gate cases](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/tools/adaptation-gate-cases). Set TP and `MAX_MODEL_LEN` according to the supplied device configuration; the command below illustrates TP=2:
 
 ```bash
 cd tools/adaptation-gate-cases

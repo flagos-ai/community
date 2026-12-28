@@ -20,7 +20,7 @@ Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Tor
 
 The tag ships the BI-V150 runtime, vendor dispatch and wheel build. The Qwen training smoke test checks finite losses and gradients. The separate vendor comparison requires a Native Host wheel on this backend. [Model comparison](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/benchmarks/qwen3_vendor_parity.py)
 
-**Next release follow-up** — On BI-V150, compare inference outputs, training gradients and optimizer updates from the standard Iluvatar wheel with independent references. Record the wheel and CoreX versions. [Tracking #194](https://github.com/flagos-ai/community/issues/194)
+**Known issues** — Independent inference, gradient and optimizer-update comparisons for the standard BI-V150 wheel are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 

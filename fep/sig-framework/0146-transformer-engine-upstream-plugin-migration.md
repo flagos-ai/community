@@ -1,6 +1,6 @@
 # FEP-0146: Migration from TransformerEngine-FL to the Upstream Plugin Architecture
 
-**Status:** `Provisional`
+**Status:** `Deferred`
 
 **Created:** 2026-10-14
 
@@ -22,7 +22,7 @@ Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL
 
 GA ships the TE-FL fork with Enflame provider resolution. The separately versioned FL plugin and matching upstream TE release are absent from the manifest. [Provider integration](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
 
-**Next release follow-up** — Publish the FL plugin with a pinned upstream TE version. Verify backend selection, training and checkpoint resume with the migrated Megatron-LM-FL and FlagScale configurations. [Tracking #195](https://github.com/flagos-ai/community/issues/195)
+**Next release** — Deliver a separately versioned FL plugin for a pinned upstream TE release and migrate the Megatron-LM-FL and FlagScale configurations. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
 
 ## Motivation
 

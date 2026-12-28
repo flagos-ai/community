@@ -24,7 +24,7 @@ Release [FlagMega v0.1.0](https://github.com/flagos-ai/FlagMega/tree/v0.1.0) for
 
 FlagMega ships Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD. [Models and backends](https://github.com/flagos-ai/FlagMega/blob/d6ebd46796d876379bfbd23bdfec5aca8c297ea5/README.md)
 
-**Next release follow-up** — Verify full-model execution on Iluvatar CoreX 5.0. Compare GLM5.3 Flash BS=1 decode throughput with vLLM on four H800 GPUs against the >5% improvement target. [Tracking #173](https://github.com/flagos-ai/community/issues/173)
+**Known issues** — Full-model validation on Iluvatar CoreX 5.0 and a four-H800 GLM5.3 Flash BS=1 comparison with vLLM against the >5% throughput target are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Goals
 

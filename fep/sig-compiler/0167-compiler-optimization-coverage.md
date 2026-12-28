@@ -20,7 +20,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) compiler optimizations 
 
 The release includes FlagTune models and layout and scheduling passes. [FlagTune model packages](https://github.com/flagos-ai/FlagTree/pull/1478)
 
-**Next release follow-up** — List the twenty distinct operator/device pairs with a matched correctness result and latency comparison for each. For autotuning, record search cost separately from steady-state latency. [Tracking #187](https://github.com/flagos-ai/community/issues/187)
+**Known issues** — The release record lacks matched correctness and latency results for all twenty operator/device pairs and separate autotuning search costs. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 

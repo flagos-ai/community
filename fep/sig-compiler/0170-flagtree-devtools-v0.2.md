@@ -22,7 +22,7 @@ Repositories: [FlagTree](https://github.com/flagos-ai/FlagTree) (compiler/build 
 
 FlagPrism v0.1.0 and FlagTree include Enflame, MetaX and Hygon integration. [Compiler integration](https://github.com/flagos-ai/FlagTree/pull/1661)
 
-**Next release follow-up** — Verify debugger and profiler support on Kunlunxin and T-Head. For each backend, link the debugger’s source-correlated numerical results and the profiler’s device timings. [Tracking #190](https://github.com/flagos-ai/community/issues/190)
+**Known issues** — Source-correlated debugger results and device profiler timings are missing for Kunlunxin and T-Head. Their adapter coverage remains unverified. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 
@@ -103,7 +103,7 @@ python3 -m pip wheel . \
   --no-deps --no-build-isolation --wheel-dir dist/core
 ```
 
-FlagPrism and the bundled Proton build cannot both be enabled. Pin and record **both repository commits**, backend SDK/driver, LLVM/MLIR, Python ABI and backend dependencies; the FlagPrism checkout supplied through `FLAGPRISM_SOURCE_DIR` must match the host ABI. A fresh automatic dependency download is not a release pin. Release commit/dependency selections remain TBD. Backend prerequisites: [Enflame](https://github.com/flagos-ai/FlagPrism/blob/main/docs/enflame.md), [MetaX](https://github.com/flagos-ai/FlagPrism/blob/main/docs/metax.md), [HCU](https://github.com/flagos-ai/FlagPrism/blob/main/docs/hcu.md).
+FlagPrism and the bundled Proton build cannot both be enabled. Record the two manifest revisions, backend SDK/driver, LLVM/MLIR, Python ABI and backend dependencies; the FlagPrism checkout supplied through `FLAGPRISM_SOURCE_DIR` must match the host ABI. For FlagOS 2.3 use FlagPrism `v0.1.0` and FlagTree `0.8.0+triton3.6`. Backend prerequisites: [Enflame](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/enflame.md), [MetaX](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/metax.md), [HCU](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/hcu.md).
 
 ## Test Plan
 
@@ -160,7 +160,7 @@ The runner selects the active backend; Enflame can be selected explicitly with `
 
 **Pass:** output matches the same CPU reference, every actual kernel has debugger records and measured finite positive device timing, reports are readable, and buffers do not overflow. L2 artifacts must have valid shapes and payload sizes; T3 additionally checks captured contents. Host timing fallback cannot establish device timing.
 
-Run `python3 test.py --list` to save the available case inventory, then select the agreed release cases using the [runner instructions](https://github.com/flagos-ai/FlagPrism/blob/main/docs/TESTING.md). Require **actual `PASS` for every mandatory case/stage**: the runner can return success and include `WARNING` in `passed_api_ids` when both collection and an uninstrumented retry fail. Warnings, skips, missing cases and unavailable tooling do not establish acceptance. Preserve `manifest.json`, `summary.json`, per-case results/logs and raw reports.
+Run `python3 test.py --list` to save the available case inventory, then select the agreed release cases using the [runner instructions](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/TESTING.md). Require **actual `PASS` for every mandatory case/stage**: the runner can return success and include `WARNING` in `passed_api_ids` when both collection and an uninstrumented retry fail. Warnings, skips, missing cases and unavailable tooling do not establish acceptance. Preserve `manifest.json`, `summary.json`, per-case results/logs and raw reports.
 
 ### T3 — Validate collection semantics and session recovery (G1, G2)
 

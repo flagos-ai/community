@@ -20,7 +20,7 @@ Extend [FlagTree](https://github.com/flagos-ai/FlagTree) TLE distributed primiti
 
 The tag includes Hygon distributed primitives and cross-rank autotuning. [Distributed tuning](https://github.com/flagos-ai/FlagTree/pull/1446)
 
-**Next release follow-up** — Verify DAMO ACADEMY communication and synchronization. For each of the four target backends, record correctness and matched PyTorch timings for at least two fused operators against the >20% improvement target. [Tracking #184](https://github.com/flagos-ai/community/issues/184)
+**Known issues** — DAMO ACADEMY communication and synchronization remain unverified. The four-backend matrix lacks correctness results and paired PyTorch timings for two fused operators per backend against the >20% improvement target. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Goals
 
