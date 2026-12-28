@@ -100,7 +100,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagFFT.git
     version: v0.3.0
     # release-branch: release/v0.3.0
-    # target-commit: e1791995e9b01f48bc4d092c43f28c8d693334ef
+    # target-commit: e20693bb630ed4ce50ed72c15fe28207c9430996
     # tag-status: existing
 
   flagsparse:
@@ -108,7 +108,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagSparse.git
     version: v0.4.0
     # release-branch: release/v0.4.0
-    # target-commit: d7160c4fb718e1698fabb8aba238b9adde0246cb
+    # target-commit: 8f1c19eed4575accb19746aae638bececc53cc27
     # tag-status: existing
 
   flagdnn:
@@ -124,7 +124,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagBLAS.git
     version: v0.4.0
     # release-branch: release/v0.4.0
-    # target-commit: 33195309435dbf73933c4f25553a5c498c2e4629
+    # target-commit: 829509377632bf67247b0775771d52e6325dccad
     # tag-status: existing
 
   flagtensor:
@@ -132,7 +132,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagTensor.git
     version: v0.4.0
     # release-branch: release/v0.4.0
-    # target-commit: 955c52830e5104f9ac1fe1398ce4b24053b1b8c2
+    # target-commit: 4a35fe9dcca42ad299da4512744c2b2a8710f3e6
     # tag-status: existing
 
   flagattention:
@@ -148,7 +148,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagCV.git
     version: v0.2.0
     # release-branch: release/v0.2.0
-    # target-commit: ac654bc05daf7ae1e08b702a9a099869c62fa909
+    # target-commit: 03f4dd3f8ac38bfdf7d1aca19842b3bbc73a14d9
     # tag-status: existing
 
   flagrand:
@@ -156,7 +156,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagRAND.git
     version: v0.1.0
     # release-branch: release/v0.1.0
-    # target-commit: e1332f70baff726aebd596a234e713e4d587b9d7
+    # target-commit: 77422deb6d1feedf11f516ec3467a9ee1f190ede
     # tag-status: existing
 
   flagaudio:
@@ -164,7 +164,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagAudio.git
     version: v0.4.0
     # release-branch: release/v0.4.0
-    # target-commit: 05aab00a4fb9cdd388877116f2312104c6328b4f
+    # target-commit: dd80dd9da87529371554da81ef2b8c323213fdc8
     # tag-status: existing
 
   flaggems-vllm:
@@ -172,7 +172,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagGems-vllm.git
     version: v0.3.0
     # release-branch: release/v0.3.0
-    # target-commit: a4728b5cb0c6573ffca0c01b1b45700ff606bccf
+    # target-commit: bcea18150dfbdb762cf7fd7aa1deb399f6e3a3de
     # tag-status: existing
 
   flaggems-sglang:
@@ -180,7 +180,7 @@ repositories:
     url: https://github.com/flagos-ai/FlagGems-sglang.git
     version: v0.2.0
     # release-branch: release/v0.2.0
-    # target-commit: 7ead21d2fcba175209f36ede6f206613c6214563
+    # target-commit: 55c8d49b7284acac184342abc4d4feab9fd24608
     # tag-status: existing
 
   # ===========================================================================
