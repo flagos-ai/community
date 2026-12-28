@@ -1,0 +1,217 @@
+# FlagOS 2.3 official release (vcstool)
+
+repositories:
+
+  # L0 — Compilers, communication and tools
+
+  flagtree-triton3.6:
+    type: git
+    url: https://github.com/flagos-ai/FlagTree.git
+    version: 0.8.0+triton3.6
+    # release-branch: release/v0.8.0-triton3.6
+    # target-commit: d88ff461b0a523320bdf961512a42946de676499
+
+  flagtree-triton3.5:
+    type: git
+    url: https://github.com/flagos-ai/FlagTree.git
+    version: 0.8.0+triton3.5
+    # release-branch: release/v0.8.0-triton3.5
+    # target-commit: dbed19e8b579cb32cdd4791132aa0e670b541521
+
+  flagtree-triton3.7:
+    type: git
+    url: https://github.com/flagos-ai/FlagTree.git
+    version: 0.8.0+triton3.7
+    # release-branch: release/v0.8.0-triton3.7
+    # target-commit: c0f59e2a2c0b95da7970c9fab82f72e684f642d3
+
+  flagtree-cpu:
+    type: git
+    url: https://github.com/flagos-ai/flagtree-cpu.git
+    version: v0.2.0
+    # release-branch: release/v0.2.0
+    # target-commit: 10ccfd9962e46c8a7c98c11e346dbdd283818239
+
+  flagcx:
+    type: git
+    url: https://github.com/flagos-ai/FlagCX.git
+    version: v0.15.0
+    # release-branch: release/v0.15.0
+    # target-commit: fdb97c5a0d403550f41fc6be34f7e81bff8aabe9
+
+  flagmega:
+    type: git
+    url: https://github.com/flagos-ai/FlagMega.git
+    version: v0.1.0
+    # release-branch: release/v0.1.0
+    # target-commit: d6ebd46796d876379bfbd23bdfec5aca8c297ea5
+
+  flagprism:
+    type: git
+    url: https://github.com/flagos-ai/FlagPrism.git
+    version: v0.1.0
+    # release-branch: release/v0.1.0
+    # target-commit: a70d28e2462116b4d1dd7db0d2ffc88abd5dab1b
+
+  # L1 — Operator libraries
+
+  flaggems:
+    type: git
+    url: https://github.com/flagos-ai/FlagGems.git
+    version: v5.5.0
+    # release-branch: release/v5.5.0
+    # target-commit: 67e195caeb8d01d0c2ddc29903b6eca6c038a7b4
+
+  flagfft:
+    type: git
+    url: https://github.com/flagos-ai/FlagFFT.git
+    version: v0.3.0
+    # release-branch: release/v0.3.0
+    # target-commit: e20693bb630ed4ce50ed72c15fe28207c9430996
+
+  flagsparse:
+    type: git
+    url: https://github.com/flagos-ai/FlagSparse.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: 8f1c19eed4575accb19746aae638bececc53cc27
+
+  flagdnn:
+    type: git
+    url: https://github.com/flagos-ai/FlagDNN.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: a84bcc18a172fa01597d2fc171ce3af680f3074a
+
+  flagblas:
+    type: git
+    url: https://github.com/flagos-ai/FlagBLAS.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: 829509377632bf67247b0775771d52e6325dccad
+
+  flagtensor:
+    type: git
+    url: https://github.com/flagos-ai/FlagTensor.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: 4a35fe9dcca42ad299da4512744c2b2a8710f3e6
+
+  flagattention:
+    type: git
+    url: https://github.com/flagos-ai/FlagAttention.git
+    version: v0.5.0
+    # release-branch: release/v0.5.0
+    # target-commit: 712f01610d2f598937cb8ecdae6ca8d8c25fc262
+
+  flagcv:
+    type: git
+    url: https://github.com/flagos-ai/FlagCV.git
+    version: v0.2.0
+    # release-branch: release/v0.2.0
+    # target-commit: 03f4dd3f8ac38bfdf7d1aca19842b3bbc73a14d9
+
+  flagrand:
+    type: git
+    url: https://github.com/flagos-ai/FlagRAND.git
+    version: v0.1.0
+    # release-branch: release/v0.1.0
+    # target-commit: 77422deb6d1feedf11f516ec3467a9ee1f190ede
+
+  flagaudio:
+    type: git
+    url: https://github.com/flagos-ai/FlagAudio.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: dd80dd9da87529371554da81ef2b8c323213fdc8
+
+  flaggems-vllm:
+    type: git
+    url: https://github.com/flagos-ai/FlagGems-vllm.git
+    version: v0.3.0
+    # release-branch: release/v0.3.0
+    # target-commit: bcea18150dfbdb762cf7fd7aa1deb399f6e3a3de
+
+  flaggems-sglang:
+    type: git
+    url: https://github.com/flagos-ai/FlagGems-sglang.git
+    version: v0.2.0
+    # release-branch: release/v0.2.0
+    # target-commit: 55c8d49b7284acac184342abc4d4feab9fd24608
+
+  # L2 — Framework adaptation and quantization
+
+  torch-fl:
+    type: git
+    url: https://github.com/flagos-ai/Torch-FL.git
+    version: v2.10.1
+    # release-branch: release/v2.10.1
+    # target-commit: 543f7178a6d2b539e5200bda9c5e0a58aa3fc841
+
+  vllm-plugin-fl:
+    type: git
+    url: https://github.com/flagos-ai/vllm-plugin-FL.git
+    version: v0.3.1
+    # release-branch: release/v0.3.1
+    # target-commit: 7f0e595a1918f72e1692ce3c4c66e93786bf5c68
+    # vLLM 0.24.0
+
+  vllm-plugin-fl-vllm0.32:
+    type: git
+    url: https://github.com/flagos-ai/vllm-plugin-FL.git
+    version: v0.5.0
+    # release-branch: release/v0.5.0
+    # target-commit: e95a7fcd338e943de2f691f002bd772d9b04b25c
+    # vLLM 0.32.0
+
+  sglang-plugin-fl:
+    type: git
+    url: https://github.com/flagos-ai/sglang-plugin-FL.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: fc9811e5f2e2a2b6b6ab56735a26253cc9d2c70b
+    # SGLang 0.5.18
+
+  transformerengine-fl:
+    type: git
+    url: https://github.com/flagos-ai/TransformerEngine-FL.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: 5e41e1a2a26c9129a0d5b2093d80603f28c07d55
+
+  megatron-lm-fl:
+    type: git
+    url: https://github.com/flagos-ai/Megatron-LM-FL.git
+    version: v0.4.0
+    # release-branch: release/v0.4.0
+    # target-commit: 6cbee62724bcd9b6b22c33e35bba0075f0fce9f3
+
+  flagos-compressor:
+    type: git
+    url: https://github.com/flagos-ai/FlagOS-Compressor.git
+    version: v0.2.0
+    # release-branch: release/v0.2.0
+    # target-commit: 628a782563ba85c74f86abb257f18931774a2f69
+
+  lightx2v-plugin-fl:
+    type: git
+    url: https://github.com/flagos-ai/lightx2v-plugin-FL.git
+    version: v0.1.0
+    # release-branch: release/v0.1.0
+    # target-commit: 2f21452d4a5ad090f6aa1b4d0b6a8b4f5cebc9bd
+
+  ggml-fl:
+    type: git
+    url: https://github.com/flagos-ai/ggml-fl.git
+    version: v0.1.0
+    # release-branch: release/v0.1.0
+    # target-commit: 93045a26b7a7564917ee95d22ef26019d30b7296
+
+  # L3 — Applications
+
+  flagscale:
+    type: git
+    url: https://github.com/flagos-ai/FlagScale.git
+    version: v2.2.0
+    # release-branch: release/v2.2.0
+    # target-commit: 017d8acedd3cd010dff2ff51f6192454cb5bd126
