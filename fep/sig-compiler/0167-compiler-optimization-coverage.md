@@ -14,6 +14,14 @@
 
 Extend [FlagTree](https://github.com/flagos-ai/FlagTree) compiler optimizations and FlagTune for key Qwen and DeepSeek operators, targeting configuration-search cost, layout conversion, scheduling, register usage and synchronization. Apply these capabilities to a cumulative twenty operator/device combinations across NVIDIA, T-Head PPU, Hygon, MetaX and Moore Threads.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6) · [FlagGems `v5.5.0`](https://github.com/flagos-ai/FlagGems/tree/v5.5.0)
+
+The release includes FlagTune models and layout and scheduling passes. [FlagTune model packages](https://github.com/flagos-ai/FlagTree/pull/1478)
+
+**Known issues** — The release record lacks matched correctness and latency results for all twenty operator/device pairs and separate autotuning search costs. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Motivation
 
 Compiler optimizations need broader coverage of model operators and domestic accelerators while preserving numerical and synchronization semantics.

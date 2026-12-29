@@ -1,4 +1,4 @@
-# FEP-0163: FlagMega v0.1 Model Compilation, vLLM Integration and Multi-GPU Decode
+# FEP-0163: FlagMega v0.1.0 Model Compilation, vLLM Integration and Multi-GPU Decode
 
 **Status:** `Provisional`
 
@@ -16,13 +16,21 @@
 
 ## Summary
 
-Release [FlagMega v0.1](https://github.com/flagos-ai/FlagTree/tree/feature/flagmega/python/triton/flagmega) for Qwen3.8 and GLM5.3 Flash model-to-MegaKernel compilation, batch-size-one decode and vLLM integration. Target NVIDIA, AMD and Iluvatar CoreX 5.0. Validate single-node multi-GPU decode with GLM5.3 Flash on four H800 GPUs. Ship the compiler and developer skill with FlagTree.
+Release [FlagMega v0.1.0](https://github.com/flagos-ai/FlagMega/tree/v0.1.0) for Qwen3.8 and GLM5.3 Flash model-to-MegaKernel compilation, batch-size-one decode and vLLM integration. Target NVIDIA, AMD and Iluvatar CoreX 5.0. Validate single-node multi-GPU decode with GLM5.3 Flash on four H800 GPUs. Ship the compiler and developer skill with FlagTree.
+
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagMega `v0.1.0`](https://github.com/flagos-ai/FlagMega/tree/v0.1.0) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+FlagMega ships Qwen3.8-27B IQ4_XS examples for NVIDIA and AMD. [Models and backends](https://github.com/flagos-ai/FlagMega/blob/d6ebd46796d876379bfbd23bdfec5aca8c297ea5/README.md)
+
+**Known issues** — Full-model validation on Iluvatar CoreX 5.0 and a four-H800 GLM5.3 Flash BS=1 comparison with vLLM against the >5% throughput target are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Goals
 
 | Goal | Deliverable |
 |---|---|
-| G1 — Release | FlagMega v0.1, matching source, developer skill and reproduction instructions. |
+| G1 — Release | FlagMega v0.1.0, matching source, developer skill and reproduction instructions. |
 | G2 — Model compilation | Compile Qwen3.8 and GLM5.3 Flash from their original checkpoints into complete executable model artifacts. |
 | G3 — vLLM integration | Serve BS=1 requests through vLLM with FlagMega executing decode; validate prefill-to-decode state transfer and repeated requests. |
 | G4 — Backends | Validate the selected model and integration cases on NVIDIA, AMD and Iluvatar CoreX 5.0. |
@@ -30,7 +38,7 @@ Release [FlagMega v0.1](https://github.com/flagos-ai/FlagTree/tree/feature/flagm
 
 Merge `feature/flagmega` into FlagTree `main` before the FlagTree release branch for FlagOS 2.3 is cut on **2026-12-07**. The release branch must include the merged FlagMega changes.
 
-Align vLLM integration, SDK and driver versions with the framework team. Multi-user concurrency is outside the 2.3 scope.
+Record the vLLM, SDK and driver versions used for integration. Multi-user concurrency is outside the 2.3 scope.
 
 ## Packaging
 

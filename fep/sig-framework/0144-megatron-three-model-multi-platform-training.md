@@ -16,6 +16,14 @@
 
 Qualify Qwen3.5-27B, Qwen3.5-35B-A3B and DeepSeek-V4-Flash-Base training on three vendor platforms using [Megatron-LM-FL](https://github.com/flagos-ai/Megatron-LM-FL) and [FlagScale](https://github.com/flagos-ai/FlagScale). Deliver reproducible recipes, numerical acceptance and a performance matrix.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Megatron-LM-FL `v0.4.0`](https://github.com/flagos-ai/Megatron-LM-FL/tree/v0.4.0) · [FlagScale `v2.2.0`](https://github.com/flagos-ai/FlagScale/tree/v2.2.0)
+
+FlagScale includes Qwen3.5-27B and 35B-A3B recipes and a DeepSeek-V4-Flash smoke configuration. The Enflame Flash throughput recipe uses eight layers. [Enflame recipe](https://github.com/flagos-ai/FlagScale/blob/017d8acedd3cd010dff2ff51f6192454cb5bd126/examples/enflame/deepseek_v4/conf/train_throughput_v4_flash_0731_8layer_enflame.yaml) The December 28 Megatron-LM-FL and TE-FL release tally records 60/60 component checks complete, including tensor-parallel training and checkpoint conversion and resume.
+
+**Known issues** — The nine full-model training and checkpoint-resume results lack a complete model/platform mapping with recipes, throughput, step time and peak memory. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Motivation
 
 Full-model training across platforms requires fixed model/data inputs, compatible kernels and communication, and reproducible training and recovery behavior.

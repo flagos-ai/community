@@ -14,6 +14,14 @@
 
 Extend [FlagTree](https://github.com/flagos-ai/FlagTree) and [FLIR](https://github.com/flagos-ai/flir) with Tensor View, L1 reuse and vectorization on Ascend, and layout optimization and Warp lowering on MetaX. Improve key-operator performance and publish optimization templates, Skills and instruction benchmarks.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+Ascend TensorView lowering and lane vectorization are tagged, as is MetaX CommonIR registration. [Ascend lowering](https://github.com/flagos-ai/FlagTree/pull/1426) · [MetaX registration](https://github.com/flagos-ai/FlagTree/pull/1873)
+
+**Known issues** — The MetaX layout cost model and Tile Op → Warp Op → TTGIR path remain unverified. The matched Ascend and MetaX operator timings for the 30% improvement target are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Motivation
 
 Operator authors need better irregular-access, data-reuse and vectorization support on Ascend, and a usable CommonIR layout and lowering path on MetaX. Runnable examples and optimization templates make these capabilities reusable.

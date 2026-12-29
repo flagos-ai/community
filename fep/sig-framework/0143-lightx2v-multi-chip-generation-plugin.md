@@ -16,6 +16,16 @@
 
 Release [lightx2v-plugin-FL](https://github.com/flagos-ai/lightx2v-plugin-FL) for image/video generation with Qwen-Image-2.1, Minimax H3 and Wan2.1/2.2 T2V. Target NVIDIA, T-Head, Hygon, Moore Threads, Huawei Ascend and Kunlunxin, with explicit model/device qualification and native-baseline performance comparisons.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [lightx2v-plugin-FL `v0.1.0`](https://github.com/flagos-ai/lightx2v-plugin-FL/tree/v0.1.0)
+
+The plugin ships Wan T2V configurations and attention, normalization and RoPE dispatch.
+
+**Known issues** — The release record lacks the Qwen-Image-2.1 recipe and device-level quality and generation-time comparisons. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Include the MiniMax-H3 PPU recipe merged after v0.1.0. [LightX2V plugin #9](https://github.com/flagos-ai/lightx2v-plugin-FL/pull/9) [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+
 ## Motivation
 
 Multi-chip generation needs compatible model configurations, device dispatch and operator implementations. A shared plugin interface lets users run the selected workloads without maintaining separate changes to LightX2V for each device.

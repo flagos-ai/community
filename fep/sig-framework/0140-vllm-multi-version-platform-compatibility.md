@@ -1,6 +1,6 @@
 # FEP-0140: Multi-version Platform Compatibility and Operator Profiling for vLLM-Plugin-FL
 
-**Status:** `Implementable`
+**Status:** `Implemented`
 
 **Created:** 2026-10-14
 
@@ -14,7 +14,15 @@
 
 ## Summary
 
-Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upstream versions: complete the remaining 0.24 adaptations and deliver 0.32 as the main release version on all supported chips, adding AMD to the vendor roster. The 0.28 version is skipped. Provide matching deployment instructions, dependency versions and model configurations. Include the [operator profiling tool](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/tools/operator_profile/README.md) to identify operators and input shapes exercised during model execution and guide operator adaptation and optimization.
+Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upstream versions: complete the remaining 0.24 adaptations and deliver 0.32 as the main release version on all supported chips, adding AMD to the vendor roster. The 0.28 version is skipped. Provide matching deployment instructions, dependency versions and model configurations. Include the [operator profiling tool](https://github.com/flagos-ai/vllm-plugin-FL/blob/v0.5.0/tools/operator_profile/README.md) to identify operators and input shapes exercised during model execution and guide operator adaptation and optimization.
+
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0) · [FlagGems-vllm `v0.3.0`](https://github.com/flagos-ai/FlagGems-vllm/tree/v0.3.0)
+
+Plugin v0.3.1 includes the five additional vLLM 0.24 backends. Plugin v0.5.0 includes all twelve vLLM 0.32 backends. Both tags ship operator profiling. The exporter records kernel call counts and durations and maps available shape and dtype metadata. [Profiling results](https://github.com/flagos-ai/vllm-plugin-FL/pull/593)
+
+**Known issues** — Final per-case results for the eight Ascend and Tsingmicro accuracy and performance checks in the December 28 snapshot are missing. Test execution was closed in [#239](https://github.com/flagos-ai/community/issues/239). [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 
@@ -28,26 +36,24 @@ Extend [vLLM-Plugin-FL](https://github.com/flagos-ai/vllm-plugin-FL) across upst
 | G2 — Release 0.32 on all chips | Support the full vendor matrix below — the ten 2.2-cycle vendors plus NVIDIA and AMD — on 0.32 as the main release version. |
 | G3 — Operator profiling | Export operators/kernels, available input shapes and dtypes, call counts and kernel durations for a model-serving workload. |
 
-Complete implementation and cut rc0 by November 30, 2026; complete acceptance by December 25, per the [2.3 release schedule](https://github.com/flagos-ai/community/blob/main/release/2.3/schedule.md).
-
 ## Vendor matrix
 
 The 0.24 baseline covers Moore Threads, T-Head, Hygon, MetaX and Iluvatar. G1 completes coverage of the same ten-vendor roster. G2 releases 0.32 on the full matrix — the ten vendors plus NVIDIA and AMD.
 
-| Vendor | 0.24 scope and integration | 0.32 integration (release version) |
+| Vendor | vLLM 0.24 (v0.3.1) | vLLM 0.32 (v0.5.0) |
 |---|---|---|
-| Huawei Ascend | Merged ([#606](https://github.com/flagos-ai/vllm-plugin-FL/pull/606)) | Adapting ([#703](https://github.com/flagos-ai/vllm-plugin-FL/pull/703), [#700](https://github.com/flagos-ai/vllm-plugin-FL/pull/700)) |
-| T-Head | 2.2 baseline | Adapting ([#706](https://github.com/flagos-ai/vllm-plugin-FL/pull/706)) |
-| Hygon | 2.2 baseline | Adapting ([#711](https://github.com/flagos-ai/vllm-plugin-FL/pull/711)) |
-| Moore Threads | 2.2 baseline | Adapting ([#715](https://github.com/flagos-ai/vllm-plugin-FL/pull/715)) |
-| MetaX | 2.2 baseline | Adapting ([#693](https://github.com/flagos-ai/vllm-plugin-FL/pull/693)) |
-| Kunlunxin | Merged ([#516](https://github.com/flagos-ai/vllm-plugin-FL/pull/516), [#561](https://github.com/flagos-ai/vllm-plugin-FL/pull/561)) | Adapting ([#726](https://github.com/flagos-ai/vllm-plugin-FL/pull/726)) |
-| Iluvatar | 2.2 baseline | Adapting ([#674](https://github.com/flagos-ai/vllm-plugin-FL/pull/674)) |
-| Enflame | Merged ([#464](https://github.com/flagos-ai/vllm-plugin-FL/pull/464)) | Adapting ([#675](https://github.com/flagos-ai/vllm-plugin-FL/pull/675), [#667](https://github.com/flagos-ai/vllm-plugin-FL/pull/667)) |
-| Tsingmicro | Merged ([#447](https://github.com/flagos-ai/vllm-plugin-FL/pull/447)) | Adapting ([#696](https://github.com/flagos-ai/vllm-plugin-FL/pull/696)) |
-| Sunrise | Merged ([#391](https://github.com/flagos-ai/vllm-plugin-FL/pull/391)) | Adapting ([#697](https://github.com/flagos-ai/vllm-plugin-FL/pull/697)) |
-| NVIDIA (additional) | Existing support | Merged ([#615](https://github.com/flagos-ai/vllm-plugin-FL/pull/615)) |
-| AMD (new in 2.3) | — | Adapting ([#659](https://github.com/flagos-ai/vllm-plugin-FL/pull/659)) |
+| Huawei Ascend | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1/vllm_fl/dispatch/backends/vendor/ascend) | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/ascend) |
+| T-Head | 2.2 baseline | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/thead) |
+| Hygon | 2.2 baseline | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/hygon) |
+| Moore Threads | 2.2 baseline | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/musa) |
+| MetaX | 2.2 baseline | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/metax) |
+| Kunlunxin | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1/vllm_fl/dispatch/backends/vendor/kunlunxin) | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/kunlunxin) |
+| Iluvatar | 2.2 baseline | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/iluvatar) |
+| Enflame | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1/vllm_fl/dispatch/backends/vendor/gcu) | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/gcu) |
+| Tsingmicro | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1/vllm_fl/dispatch/backends/vendor/txda) | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/txda) |
+| Sunrise | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1/vllm_fl/dispatch/backends/vendor/sunrise) | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/sunrise) |
+| NVIDIA | Existing support | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/cuda) |
+| AMD | Outside G1 | [Adapter](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0/vllm_fl/dispatch/backends/vendor/amd) |
 
 ## G3: operator profiling
 
@@ -165,7 +171,7 @@ python -m pytest -q \
 
 **2. Model profiling**
 
-Use Qwen3.6-35B-A3B on the [documented NVIDIA/CUDA setup](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/tools/operator_profile/README.md#start-a-server). Record the device, runtime versions and model revision. Start the plugin graph scenario:
+Use Qwen3.6-35B-A3B on the [documented NVIDIA/CUDA setup](https://github.com/flagos-ai/vllm-plugin-FL/blob/v0.5.0/tools/operator_profile/README.md#start-a-server). Record the device, runtime versions and model revision. Start the plugin graph scenario:
 
 ```bash
 RUN_DIR=/workspace/op_profile/qwen3.6_35b_a3b_plugin_graph_4096_256

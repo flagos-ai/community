@@ -14,6 +14,14 @@
 
 Extend [FlagCX](https://github.com/flagos-ai/FlagCX) for FlagOS 2.3 with multi-backend Device API support, reproducible CI/PyTorch validation, communication-compute fusion and model-level prefill/decode (PD) integration. GIN (GPU-initiated networking) and INC (in-network computing) have separate, conditional qualification scopes.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagCX `v0.15.0`](https://github.com/flagos-ai/FlagCX/tree/v0.15.0)
+
+FlagCX ships Device IR and fused collective benchmarks. [AllGather+GEMM benchmark](https://github.com/flagos-ai/FlagCX/blob/fdb97c5a0d403550f41fc6be34f7e81bff8aabe9/test/perf/host_api/test_allgather_gemm.cpp)
+
+**Known issues** — The GLM5.2 prefill/decode comparison with Mooncake TransferEngine on T-Head and Hygon (≥3% target) and the five-platform Qwen3.6 deployment results are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Motivation
 
 FlagCX `v0.14.0` (`d1cf5cb9ae375198437a98622573443b363b1c44`), the [FlagOS 2.2 baseline][baseline], includes PPU Host API/Torch integration, Unified IR, Kunlunxin Device API, P2P/KV-transfer facilities and wheel/optional-bitcode packaging. FlagOS 2.3 extends backend coverage and qualifies the device, operator and model paths specified below.

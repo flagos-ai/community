@@ -1,6 +1,6 @@
 # FEP-0146: Migration from TransformerEngine-FL to the Upstream Plugin Architecture
 
-**Status:** `Provisional`
+**Status:** `Deferred`
 
 **Created:** 2026-10-14
 
@@ -8,13 +8,21 @@
 
 **SIG:** sig-framework
 
-**Target Version:** FlagOS 2.3
+**Target Version:** FlagOS 2.4 (original target: FlagOS 2.3)
 
 ---
 
 ## Summary
 
 Migrate [TransformerEngine-FL](https://github.com/flagos-ai/TransformerEngine-FL) to upstream TransformerEngine plus a separately versioned FL plugin. Move common functionality upstream, retain FL dispatch and backend implementations in the plugin, and validate the package pair with Megatron-LM-FL and FlagScale.
+
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [TransformerEngine-FL `v0.4.0`](https://github.com/flagos-ai/TransformerEngine-FL/tree/v0.4.0)
+
+GA ships the TE-FL fork with Enflame provider resolution. The separately versioned FL plugin and matching upstream TE release are absent from the manifest. [Provider integration](https://github.com/flagos-ai/TransformerEngine-FL/pull/165)
+
+**FlagOS 2.4** — Deliver a separately versioned FL plugin for a pinned upstream TE release and migrate the Megatron-LM-FL and FlagScale configurations. [2.4 tracker #243](https://github.com/flagos-ai/community/issues/243)
 
 ## Motivation
 
@@ -125,11 +133,9 @@ python tools/gen_vendor_ops.py --check
 
 ### Release acceptance
 
-G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are usable, and unresolved scope is handled explicitly through the FEP process. Record commands, failures and acceptance results in [#195](https://github.com/flagos-ai/community/issues/195).
+G1-G3 pass for the agreed matrix, the artifacts and migration/rollback guide are usable, and unresolved scope is handled explicitly through the FEP process. Record commands, failures and acceptance results in [#243](https://github.com/flagos-ai/community/issues/243).
 
 ## Related PRs
-
-The release branch contains the existing TE-FL fork. No RC implementation PR was verified for the separately packaged upstream plugin.
 
 ### TransformerEngine-FL
 

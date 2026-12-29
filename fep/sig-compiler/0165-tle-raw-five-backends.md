@@ -14,6 +14,16 @@
 
 Complete [FlagTree](https://github.com/flagos-ai/FlagTree) TLE Raw integration on at least five domestic backends: Enflame GCU400, Iluvatar BI150, Huawei Ascend 910B, Hygon BW1000 and Kunlunxin P800. Enable Triton/TLE kernels to call vendor device code and exchange data with it. Use these calls to supplement TLE in operator workloads, prioritizing Hygon.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.5`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.5) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+The tags include Raw paths for all five targets. The XPU overlay imports `runtime`, `merge` and `source_store`; their implementations are absent from the tagged overlay. [XPU imports](https://github.com/flagos-ai/FlagTree/blob/d88ff461b0a523320bdf961512a42946de676499/third_party/xpu/python/triton/experimental/tle/raw/__init__.py)
+
+**Known issues** — The P800 wheel dependency that supplies the three XPU Raw imports remains unidentified. No installed-wheel device-call result resolves that gap. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Resolve the intermittent Hygon matrix-multiplication mismatch and restore the excluded case. [Hygon exclusion](https://github.com/flagos-ai/FlagTree/pull/1685) [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+
 ## Goals
 
 | Goal | Deliverable |

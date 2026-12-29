@@ -1,4 +1,4 @@
-# FEP-0170: FlagPrism v0.2 Multi-Backend Debugging and Profiling
+# FEP-0170: FlagPrism Multi-Backend Debugging and Profiling
 
 **Status:** `Provisional`
 
@@ -12,9 +12,17 @@
 
 ## Summary
 
-Extend FlagTree's FlagPrism debugging and profiling tools to Enflame, MetaX, Kunlunxin, T-Head and Hygon for v0.2. Provide source/IR-correlated debugging, profiling reports and machine-readable execution data while retaining a core-only FlagTree build.
+Extend FlagTree's FlagPrism debugging and profiling tools to Enflame, MetaX, Kunlunxin, T-Head and Hygon. Provide source/IR-correlated debugging, profiling reports and machine-readable execution data while retaining a core-only FlagTree build.
 
 Repositories: [FlagTree](https://github.com/flagos-ai/FlagTree) (compiler/build integration) and [FlagPrism](https://github.com/flagos-ai/FlagPrism) (debugger/profiler components).
+
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagPrism `v0.1.0`](https://github.com/flagos-ai/FlagPrism/tree/v0.1.0) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+FlagPrism v0.1.0 and FlagTree include Enflame, MetaX and Hygon integration. [Compiler integration](https://github.com/flagos-ai/FlagTree/pull/1661)
+
+**Known issues** — Source-correlated debugger results and device profiler timings are missing for Kunlunxin and T-Head. Their adapter coverage remains unverified. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
 
 ## Motivation
 
@@ -22,7 +30,7 @@ Cross-chip kernel development needs a consistent way to connect source and IR op
 
 ### Goals
 
-- **G1:** Deliver the agreed v0.2 capability checklist on Enflame, MetaX, Kunlunxin, T-Head and Hygon, with device-specific validation and a documented delta from v0.1.
+- **G1:** Deliver the agreed capability checklist on Enflame, MetaX, Kunlunxin, T-Head and Hygon, with device-specific validation and a documented delta from the v0.1.0 baseline.
 - **G2:** Preserve source/operation IDs and collect numerical/memory summaries, optional full values, execution context and timing through the current FlagPrism interfaces.
 - **G3:** Build FlagTree with FlagPrism enabled or disabled, preserving ordinary kernel execution in both configurations.
 - **G4:** Provide backend usage instructions and readable example reports for the supported debugging/profiling workflows.
@@ -56,7 +64,7 @@ Debugger reports retain source/operation IDs, numerical summaries, supported mem
 
 | Backend | Integration boundary | Limits to preserve in the capability checklist |
 |---|---|---|
-| Enflame | GCU compiler/launcher, TOPS transfers and TOPSPTI device activity | Preserve v0.1 behavior and define the v0.2 increment. GCU300 address collection has SDK limitations; the common smoke test uses `addr_level=0`. Hardware counters are not advertised. |
+| Enflame | GCU compiler/launcher, TOPS transfers and TOPSPTI device activity | Define the required additions to the v0.1.0 baseline. GCU300 address collection has SDK limitations; the common smoke test uses `addr_level=0`. Hardware counters are not advertised. |
 | MetaX | MACA launcher/runtime and MCPTI collection | Device activity timing is available in the implementation; instruction timelines and achieved occupancy are unavailable. Explicit hardware-counter ranges are session ranges, not per-kernel values. |
 | Kunlunxin | Planned XPU instrumentation, runtime and profiling integration | FlagPrism-enabled XPU builds are not yet accepted by the current build allowlist. Adapter and test commands remain TBD. |
 | T-Head | Planned PPU instrumentation, runtime and profiling integration | FlagPrism-enabled PPU builds are not yet accepted by the current build allowlist. Adapter and test commands remain TBD. |
@@ -64,7 +72,7 @@ Debugger reports retain source/operation IDs, numerical summaries, supported mem
 
 For MetaX and HCU, theoretical occupancy is a resource bound; IR-derived logical bytes are not hardware DRAM traffic. Their meanings must remain explicit in reports.
 
-**Pending design inputs:** the mandatory per-backend v0.2 checklist, exact device/SDK configurations, workload/parameter inventory and any required counter subset. Classify each entry as supported, unavailable or pending; an unavailable or pending mandatory entry prevents acceptance. AI-facing schema/consumer requirements and instrumentation-overhead limits remain TBD. The five backend names do not establish support for every device model.
+**Pending design inputs:** the mandatory per-backend checklist, exact device/SDK configurations, workload/parameter inventory and any required counter subset. Classify each entry as supported, unavailable or pending; an unavailable or pending mandatory entry prevents acceptance. AI-facing schema/consumer requirements and instrumentation-overhead limits remain TBD. The five backend names do not establish support for every device model.
 
 ### Reports and documentation
 
@@ -95,7 +103,7 @@ python3 -m pip wheel . \
   --no-deps --no-build-isolation --wheel-dir dist/core
 ```
 
-FlagPrism and the bundled Proton build cannot both be enabled. Pin and record **both repository commits**, backend SDK/driver, LLVM/MLIR, Python ABI and backend dependencies; the FlagPrism checkout supplied through `FLAGPRISM_SOURCE_DIR` must match the host ABI. A fresh automatic dependency download is not a release pin. Release commit/dependency selections remain TBD. Backend prerequisites: [Enflame](https://github.com/flagos-ai/FlagPrism/blob/main/docs/enflame.md), [MetaX](https://github.com/flagos-ai/FlagPrism/blob/main/docs/metax.md), [HCU](https://github.com/flagos-ai/FlagPrism/blob/main/docs/hcu.md).
+FlagPrism and the bundled Proton build cannot both be enabled. Record the two manifest revisions, backend SDK/driver, LLVM/MLIR, Python ABI and backend dependencies; the FlagPrism checkout supplied through `FLAGPRISM_SOURCE_DIR` must match the host ABI. For FlagOS 2.3 use FlagPrism `v0.1.0` and FlagTree `0.8.0+triton3.6`. Backend prerequisites: [Enflame](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/enflame.md), [MetaX](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/metax.md), [HCU](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/hcu.md).
 
 ## Test Plan
 
@@ -152,7 +160,7 @@ The runner selects the active backend; Enflame can be selected explicitly with `
 
 **Pass:** output matches the same CPU reference, every actual kernel has debugger records and measured finite positive device timing, reports are readable, and buffers do not overflow. L2 artifacts must have valid shapes and payload sizes; T3 additionally checks captured contents. Host timing fallback cannot establish device timing.
 
-Run `python3 test.py --list` to save the available case inventory, then select the agreed release cases using the [runner instructions](https://github.com/flagos-ai/FlagPrism/blob/main/docs/TESTING.md). Its default minimum count is a runner policy, not the v0.2 requirement. Require **actual `PASS` for every mandatory case/stage**: the runner can return success and include `WARNING` in `passed_api_ids` when both collection and an uninstrumented retry fail. Warnings, skips, missing cases and unavailable tooling do not establish acceptance. Preserve `manifest.json`, `summary.json`, per-case results/logs and raw reports.
+Run `python3 test.py --list` to save the available case inventory, then select the agreed release cases using the [runner instructions](https://github.com/flagos-ai/FlagPrism/blob/v0.1.0/docs/TESTING.md). Require **actual `PASS` for every mandatory case/stage**: the runner can return success and include `WARNING` in `passed_api_ids` when both collection and an uninstrumented retry fail. Warnings, skips, missing cases and unavailable tooling do not establish acceptance. Preserve `manifest.json`, `summary.json`, per-case results/logs and raw reports.
 
 ### T3 — Validate collection semantics and session recovery (G1, G2)
 
@@ -170,7 +178,7 @@ For every mandatory mode, check source/scope/operation IDs against the known ker
 
 ### T4 — Follow the documentation and compare with the baseline (G3, G4)
 
-Follow each backend guide to reproduce T1–T3 and read the resulting debugger/profiler files. Verify identifiers, units, field origins and unsupported-metric descriptions against the captured workload. Retain the v0.1 regression scope for NVIDIA, Iluvatar, Ascend, MThreads and Enflame on agreed devices. Existing Ascend examples are demonstrations: they are not portable five-backend acceptance tests, and a printed comparison is not an assertion.
+Follow each backend guide to reproduce T1–T3 and read the resulting debugger/profiler files. Verify identifiers, units, field origins and unsupported-metric descriptions against the captured workload. Retain the v0.1.0 regression scope for NVIDIA, Iluvatar, Ascend, MThreads and Enflame on agreed devices. Existing Ascend examples are demonstrations: they are not portable five-backend acceptance tests, and a printed comparison is not an assertion.
 
 For an existing supported deployment, save its results, install the candidate wheel in a separate environment, repeat the same workload, then verify that restoring the previous environment restores baseline behavior. Keep hardware, inputs and dependencies fixed where possible; identify necessary full-stack changes. Measure collection overhead separately from ordinary execution and first-use compilation; acceptance limits remain TBD.
 
@@ -188,12 +196,10 @@ All mandatory entries in the agreed five-backend checklist must have usable pack
 
 ## Related PRs
 
-The FlagOS 2.3 manifest selects FlagPrism v0.1.0. The v0.2 feature set remains unverified.
-
 ### FlagPrism
 
-- `release/v0.1.0` · v0.1 baseline: Enflame, MetaX and Hygon profiling/debugging — [#12](https://github.com/flagos-ai/FlagPrism/pull/12), [#17](https://github.com/flagos-ai/FlagPrism/pull/17), [#18](https://github.com/flagos-ai/FlagPrism/pull/18), [#19](https://github.com/flagos-ai/FlagPrism/pull/19).
-- `release/v0.1.0` · v0.1 baseline: operator tests, vendor instructions and host dialect compatibility — [#13](https://github.com/flagos-ai/FlagPrism/pull/13), [#20](https://github.com/flagos-ai/FlagPrism/pull/20), [#21](https://github.com/flagos-ai/FlagPrism/pull/21).
+- `release/v0.1.0` · v0.1.0 baseline: Enflame, MetaX and Hygon profiling/debugging — [#12](https://github.com/flagos-ai/FlagPrism/pull/12), [#17](https://github.com/flagos-ai/FlagPrism/pull/17), [#18](https://github.com/flagos-ai/FlagPrism/pull/18), [#19](https://github.com/flagos-ai/FlagPrism/pull/19).
+- `release/v0.1.0` · v0.1.0 baseline: operator tests, vendor instructions and host dialect compatibility — [#13](https://github.com/flagos-ai/FlagPrism/pull/13), [#20](https://github.com/flagos-ai/FlagPrism/pull/20), [#21](https://github.com/flagos-ai/FlagPrism/pull/21).
 
 ### FlagTree
 

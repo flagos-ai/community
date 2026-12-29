@@ -16,13 +16,19 @@
 
 Upgrade [SGLang-Plugin-FL](https://github.com/flagos-ai/sglang-plugin-FL) to SGLang 0.5.18, complete the remaining Empty-mode adaptations from the 0.5.11 line, and finish basic-functionality validation on MetaX and Tsingmicro. Support and optimize selected W8A8 models on 0.5.18.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [sglang-plugin-FL `v0.4.0`](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0) · [FlagGems-sglang `v0.2.0`](https://github.com/flagos-ai/FlagGems-sglang/tree/v0.2.0)
+
+The SGLang 0.5.18 plugin contains the ten vendor backends. [Platform implementations](https://github.com/flagos-ai/sglang-plugin-FL/tree/v0.4.0/sglang_fl/dispatch/backends/vendor) Release testing is complete. [Test closeout #239](https://github.com/flagos-ai/community/issues/239)
+
+**Known issues** — The selected W8A8 model, NVIDIA throughput gain against the 10% objective and the second-accelerator result are undocumented. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Goals
 
 - **G1 — Platform support:** Support 0.5.18 on NVIDIA, Huawei Ascend, Moore Threads, T-Head, MetaX, Hygon, Iluvatar, Enflame, Kunlunxin and Tsingmicro. Validate MetaX's integrated runtime and complete Tsingmicro's configuration-compatibility and basic-functionality regressions.
 - **G2 — Empty mode:** Complete the remaining vendor adaptations for Qwen3.6-27B and Qwen3.6-35B-A3B. Integrate the required FlagGems / FlagGems-sglang operators with verified coverage and accuracy. Use the 0.5.11 baseline, recording any retained 0.5.12 configuration explicitly.
 - **G3 — W8A8 models:** Start with DeepSeek-V4-Flash and DeepSeek-V4-Pro as candidate models; confirm the final selection in [issue #152](https://github.com/flagos-ai/community/issues/152). Optimize NVIDIA throughput with a 10% improvement objective and extend the work to at least one additional accelerator vendor.
-
-Complete implementation and cut rc0 by November 30, 2026; complete acceptance by December 25, per the [2.3 release schedule](https://github.com/flagos-ai/community/blob/main/release/2.3/schedule.md).
 
 ## Packaging
 

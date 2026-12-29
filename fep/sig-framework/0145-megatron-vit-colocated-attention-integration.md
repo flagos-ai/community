@@ -16,6 +16,16 @@
 
 Support ViT colocated training in [Megatron-LM-FL](https://github.com/flagos-ai/Megatron-LM-FL) and [FlagScale](https://github.com/flagos-ai/FlagScale), including module placement, activation/gradient exchange, applicable CSA/HCA/DSA integration and checkpoint save/resume.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Megatron-LM-FL `v0.4.0`](https://github.com/flagos-ai/Megatron-LM-FL/tree/v0.4.0) · [FlagScale `v2.2.0`](https://github.com/flagos-ai/FlagScale/tree/v2.2.0)
+
+The Megatron tag includes DSA and CSA attention.
+
+**Known issues** — Colocated-training gradient exchange, checkpoint resume, throughput and peak memory lack release-revision results. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Integrate independent vision/language placement in FlagScale. [Scheduler #1292](https://github.com/flagos-ai/FlagScale/pull/1292) [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+
 ## Motivation
 
 Vision and language modules have different compute and batching requirements. Colocated execution needs module-specific parallel groups and correct gradient scaling to improve utilization without changing the training result.

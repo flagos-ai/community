@@ -18,6 +18,16 @@ FlagTree TLE GPU Buffer Aliasing and Layout Control introduces two complementary
 
 Repository: https://github.com/flagos-ai/FlagTree
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [FlagTree `0.8.0+triton3.6`](https://github.com/flagos-ai/FlagTree/tree/0.8.0+triton3.6)
+
+Both APIs and their compiler regressions are in Triton 3.6.
+
+**Known issues** — The tagged SM90 run for alias bounds, layout propagation and ordinary allocations is missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Carry the [HCU layout fix](https://github.com/flagos-ai/FlagTree/pull/2075) through shared-memory accesses and loops. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+
 ## Motivation
 
 Shared-memory consumption and layout conversions are common performance bottlenecks in pipelined and warp-specialized GPU kernels.

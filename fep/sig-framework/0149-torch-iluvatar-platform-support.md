@@ -14,6 +14,14 @@
 
 Deliver Iluvatar platform support in [Torch-FL](https://github.com/flagos-ai/Torch-FL), covering the device runtime, selected operator and model workloads, and an installable wheel with a documented capability matrix. BI-V150 with CoreX 4.5.0 is the existing integration baseline.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [Torch-FL `v2.10.1`](https://github.com/flagos-ai/Torch-FL/tree/v2.10.1)
+
+The tag ships the BI-V150 runtime, vendor dispatch and wheel build. The Qwen training smoke test checks finite losses and gradients. The separate vendor comparison requires a Native Host wheel on this backend. [Model comparison](https://github.com/flagos-ai/Torch-FL/blob/543f7178a6d2b539e5200bda9c5e0a58aa3fc841/benchmarks/qwen3_vendor_parity.py)
+
+**Known issues** — Independent inference, gradient and optimizer-update comparisons for the standard BI-V150 wheel are missing. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
 ## Motivation
 
 Torch-FL already has an Iluvatar build target, independent CoreX runtime, FlagGems and native vendor routes, and a hardware CI lane. Release support requires qualifying these components together against the delivered wheel and selected workloads.

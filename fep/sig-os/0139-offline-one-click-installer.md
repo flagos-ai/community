@@ -16,6 +16,16 @@
 
 Provide an offline archive from [build-infra](https://github.com/flagos-ai/build-infra) that installs the FlagOS runtime and application Python layers without network access. The first target is vLLM on Linux x86_64 with the NVIDIA CUDA 12.8 backend. The host supplies the compatible driver and model weights.
 
+## FlagOS 2.3 release
+
+[GA manifest](https://github.com/flagos-ai/community/blob/main/release/2.3/release-2.3.yaml) · [vllm-plugin-FL `v0.3.1`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.3.1) · [vllm-plugin-FL `v0.5.0`](https://github.com/flagos-ai/vllm-plugin-FL/tree/v0.5.0)
+
+The offline installer and launcher are in build-infra. The vLLM 0.24 offline bundle recipe now matches the GA plugin pin, v0.3.1. [Merged pin correction](https://github.com/flagos-ai/build-infra/pull/2508)
+
+**Known issues** — The CUDA 12.8 archive, its wheel hashes and a local-model serving result with plugin 0.3.1 have not been identified. [Acceptance #240](https://github.com/flagos-ai/community/issues/240)
+
+**Next release** — Publish the CUDA 12.8 offline archive built with the corrected pin. [Follow-up #241](https://github.com/flagos-ai/community/issues/241)
+
 ## Motivation
 
 Hosts without package-index access need a complete local dependency set, a Python runtime and an application launcher. Reusing the runtime/application build configuration keeps the offline distribution aligned with the container stack defined by [FEP-0019](0019-unified-package-integration.md).
@@ -47,7 +57,7 @@ The prefix must be writable by the installing user. The installer consumes the l
 
 ### G1–G2: Bundle construction and integrity
 
-Resolve the runtime from `configs.yaml` and application pins from `packaging/vllm/app-versions.yaml`. Include only versions also present in the backend's matching `deps_app` entries. The current application manifest contains vLLM 0.24.0; additional versions require explicit pins and independent offline validation.
+Resolve the runtime from `configs.yaml` and application pins from `packaging/vllm/app-versions.yaml`. Include only versions also present in the backend's matching `deps_app` entries. Validate the bundle dependency pins for each supported vLLM version against its GA plugin tag.
 
 The archive contains `install.sh`, `meta.env`, `MANIFEST`, runtime and per-version requirements, `wheelhouse/` and Python/bootstrap payloads. `MANIFEST` records each wheel's filename, SHA-256 and source index. Reuse a shared wheel only when its hash matches; matching filenames or package pins alone do not prove artifact identity.
 
@@ -138,4 +148,4 @@ For every bundled version, require dependency/integrity checks, T1–T3 results 
 
 ## Related PRs
 
-No installer implementation PR verified on a FlagOS 2.3 RC branch.
+build-infra `main` · Offline bundle creation, launcher smoke test and per-version environment selection — [build-infra#1348](https://github.com/flagos-ai/build-infra/pull/1348), [build-infra#1365](https://github.com/flagos-ai/build-infra/pull/1365), [build-infra#2443](https://github.com/flagos-ai/build-infra/pull/2443).

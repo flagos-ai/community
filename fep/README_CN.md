@@ -16,15 +16,17 @@ FEP (FlagOS Enhancement Proposal) 是 FlagOS 的特性管理机制。每个跨�
 
 [![FlagOS 2.1](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/1?label=FlagOS%202.1&color=brightgreen)](https://github.com/flagos-ai/community/milestone/1)
 [![FlagOS 2.2](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/2?label=FlagOS%202.2&color=brightgreen)](https://github.com/flagos-ai/community/milestone/2)
-[![FlagOS 2.3](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/3?label=FlagOS%202.3&color=blue)](https://github.com/flagos-ai/community/milestone/3)
+[![FlagOS 2.3](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/3?label=FlagOS%202.3&color=brightgreen)](https://github.com/flagos-ai/community/milestone/3)
+[![FlagOS 2.4](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/4?label=FlagOS%202.4&color=blue)](https://github.com/flagos-ai/community/milestone/4)
 
 | 版本 | 截止 | 状态 | FEP Milestone |
 |------|------|------|---------------|
 | **FlagOS 2.1** | 2026-06-11 | ✅ 已发布 — FEP 全部合入 | [milestone/1](https://github.com/flagos-ai/community/milestone/1) |
 | **FlagOS 2.2** | 2026-09-28 | ✅ 已发布 | [milestone/2](https://github.com/flagos-ai/community/milestone/2) |
-| **FlagOS 2.3** | 2026-12-30 | 🔵 进行中 — 接受 FEP | [milestone/3](https://github.com/flagos-ai/community/milestone/3) |
+| **FlagOS 2.3** | 2026-12-30 | [已发布](../release/2.3/release-2.3.yaml) | [milestone/3](https://github.com/flagos-ai/community/milestone/3) |
+| **FlagOS 2.4** | 待定 | [接受 FEP](../release/2.4/schedule_CN.md) | [milestone/4](https://github.com/flagos-ai/community/milestone/4) |
 
-> **FlagOS 2.3 关键日期** — FEP 合入截止:**2026-11-13** · 特性冻结 + rc0:**2026-11-30** · rc1:12-07 · rc2:12-14 · 封板:12-25 · GA:**2026-12-30**。完整时间表与冻结规则:[release/2.3/schedule_CN.md](../release/2.3/schedule_CN.md)。
+[FlagOS 2.4 路线图](https://github.com/flagos-ai/community/issues/245) · [发布跟踪](https://github.com/flagos-ai/community/issues/242)
 
 ## SIG 分组
 
