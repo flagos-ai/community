@@ -18,15 +18,17 @@ Live FEP progress per FlagOS release. Badges read from the GitHub Milestones API
 
 [![FlagOS 2.1](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/1?label=FlagOS%202.1&color=brightgreen)](https://github.com/flagos-ai/community/milestone/1)
 [![FlagOS 2.2](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/2?label=FlagOS%202.2&color=brightgreen)](https://github.com/flagos-ai/community/milestone/2)
-[![FlagOS 2.3](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/3?label=FlagOS%202.3&color=blue)](https://github.com/flagos-ai/community/milestone/3)
+[![FlagOS 2.3](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/3?label=FlagOS%202.3&color=brightgreen)](https://github.com/flagos-ai/community/milestone/3)
+[![FlagOS 2.4](https://img.shields.io/github/milestones/progress-percent/flagos-ai/community/4?label=FlagOS%202.4&color=blue)](https://github.com/flagos-ai/community/milestone/4)
 
 | Release | Due | Status | FEP Milestone |
 |---------|-----|--------|---------------|
 | **FlagOS 2.1** | 2026-06-11 | ✅ Released — all FEPs merged | [milestone/1](https://github.com/flagos-ai/community/milestone/1) |
 | **FlagOS 2.2** | 2026-09-28 | ✅ Released | [milestone/2](https://github.com/flagos-ai/community/milestone/2) |
 | **FlagOS 2.3** | 2026-12-30 | [Released](../release/2.3/release-2.3.yaml) | [milestone/3](https://github.com/flagos-ai/community/milestone/3) |
+| **FlagOS 2.4** | TBD | [Accepting FEPs](../release/2.4/schedule.md) | [milestone/4](https://github.com/flagos-ai/community/milestone/4) |
 
-> **FlagOS 2.3 planned dates** — FEP Merge Deadline: **2026-11-13** · Feature Freeze + rc0: **2026-11-30** · rc1: 12-07 · rc2: 12-14 · Code lock: 12-25 · GA: **2026-12-30**. Full schedule and freeze rules: [release/2.3/schedule.md](../release/2.3/schedule.md).
+[FlagOS 2.4 roadmap](https://github.com/flagos-ai/community/issues/245) · [Release tracker](https://github.com/flagos-ai/community/issues/242)
 
 ## SIG Groups
 
